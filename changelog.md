@@ -609,3 +609,8 @@
   - `com.bdcorp.survive`, `versionCode='8'`, `versionName='5.1.0'`, `targetSdkVersion:'37'`
   - Size: `2,792,880` bytes; SHA-256: `2019C126715FE771A0E329A10917664FE789C400574D9788843971F34D586B97`
   - `apksigner`: `Verifies` (`v1: false`, `v2: true`, `v3: true`); `aapt2`: only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+
+## [2026-12-22 23:42:10 +06:00]
+**Summary:** Fixed GitHub Pages workflow checkout failure on the SHA-256 repository by upgrading `actions/checkout` to `v5` and explicitly checking out `refs/heads/main`.
+**Changes:**
+- Modified `.github/workflows/deploy-pages.yml`: Upgraded `actions/checkout@v4` to `actions/checkout@v5` with `ref: refs/heads/main`.

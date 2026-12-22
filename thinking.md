@@ -515,3 +515,9 @@
 2. Type-check, build web bundle, sync Capacitor Android, and assemble the signed `v5.1.0` APK.
 3. Archive `SurviveTheCorporateCulture-5.0.0.apk` to `archive/5.0.0/`, verify the new `v5.1.0` APK (`aapt2`, `apksigner`, SHA-256), and replace the audit APK in `G:\audit\project 1\`.
 4. Log in `changelog.md`, commit, create tag `v5.1.0`, and push `main` + `v5.1.0` to `origin`.
+
+## [2026-12-22 23:41:50 +06:00]
+**Intent:** Fix the GitHub Pages workflow failure (`couldn't find remote ref <sha256>`) caused by `actions/checkout@v4` trying to fetch a bare SHA-256 commit hash instead of the branch ref.
+**Planned Approach:**
+1. Update `.github/workflows/deploy-pages.yml` to pass `ref: refs/heads/main` (and upgrade `actions/checkout@v4` to `actions/checkout@v5`).
+2. Commit and push to `origin/main` so GitHub Actions triggers a fresh Pages deploy automatically.
