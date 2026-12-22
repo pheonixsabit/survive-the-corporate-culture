@@ -521,3 +521,9 @@
 **Planned Approach:**
 1. Update `.github/workflows/deploy-pages.yml` to pass `ref: refs/heads/main` (and upgrade `actions/checkout@v4` to `actions/checkout@v5`).
 2. Commit and push to `origin/main` so GitHub Actions triggers a fresh Pages deploy automatically.
+
+## [2026-12-22 23:42:40 +06:00]
+**Intent:** Bump the GitHub Pages workflow Node.js version to `24`.
+**Planned Approach:**
+1. Update `node-version` from `'22'` to `'24'` in `.github/workflows/deploy-pages.yml`.
+2. Commit and push to `origin/main`, then log in `changelog.md`.

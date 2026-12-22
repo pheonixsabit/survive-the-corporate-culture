@@ -614,3 +614,8 @@
 **Summary:** Fixed GitHub Pages workflow checkout failure on the SHA-256 repository by upgrading `actions/checkout` to `v5` and explicitly checking out `refs/heads/main`.
 **Changes:**
 - Modified `.github/workflows/deploy-pages.yml`: Upgraded `actions/checkout@v4` to `actions/checkout@v5` with `ref: refs/heads/main`.
+
+## [2026-12-22 23:42:55 +06:00]
+**Summary:** Bumped GitHub Pages workflow Node.js version from `22` to `24`.
+**Changes:**
+- Modified `.github/workflows/deploy-pages.yml`: Set `node-version: '24'`.
