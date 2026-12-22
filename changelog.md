@@ -599,3 +599,13 @@
   - Size: `2,792,876` bytes; SHA-256: `928827C79C1ED1BFC5B56E80E78AF23CEFEDAF3C6F1F6C0DFA7EACD6589597E9`
   - `apksigner`: `Verifies` (`v1: false`, `v2: true`, `v3: true`); `aapt2`: `versionCode='7'`, `versionName='5.0.0'`, only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
 - Updated `G:\audit\project 1\AUDIT-CONTEXT-5.0.0.md` with new hash and remediation summary (`V5-01`–`V5-05`).
+
+## [2026-12-22 23:41:15 +06:00]
+**Summary:** Bumped release to `v5.1.0` (`versionCode 8`), archived `v5.0.0`, rebuilt & verified the signed `v5.1.0` APK, synced to `G:\audit\project 1\`, tagged `v5.1.0`, and pushed to GitHub.
+**Changes:**
+- Updated version markers to `5.1.0` (`versionCode 8`) in `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+- Archived `SurviveTheCorporateCulture-5.0.0.apk` to `archive/5.0.0/SurviveTheCorporateCulture-5.0.0.apk`.
+- Built & verified signed R8-minified APK (`SurviveTheCorporateCulture-5.1.0.apk`, `SurviveTheCorporateCulture.apk`, and `G:\audit\project 1\SurviveTheCorporateCulture-5.1.0.apk`):
+  - `com.bdcorp.survive`, `versionCode='8'`, `versionName='5.1.0'`, `targetSdkVersion:'37'`
+  - Size: `2,792,880` bytes; SHA-256: `2019C126715FE771A0E329A10917664FE789C400574D9788843971F34D586B97`
+  - `apksigner`: `Verifies` (`v1: false`, `v2: true`, `v3: true`); `aapt2`: only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.

@@ -507,3 +507,11 @@
 3. Update `src/App.tsx`: restrict `<UpdateModal />` rendering to `phase === 'title'` (`V5-02`), and pass `force: true` on manual retry.
 4. Update `README.md` with a concise Privacy Notice disclosing the GitHub Releases version check (`V5-04`).
 5. Type-check, build, sync Android, rebuild signed `v5.0.0` APK, copy to `G:\audit\project 1\`, update `AUDIT-CONTEXT-5.0.0.md`, log in `changelog.md`, and push to `origin/main`.
+
+## [2026-12-22 23:39:45 +06:00]
+**Intent:** Bump the release version from `5.0.0` (`versionCode 7`) to `5.1.0` (`versionCode 8`), rebuild and verify the signed APK, archive `v5.0.0`, sync to `G:\audit\project 1\`, commit, tag `v5.1.0`, and push to GitHub.
+**Planned Approach:**
+1. Update version markers in `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+2. Type-check, build web bundle, sync Capacitor Android, and assemble the signed `v5.1.0` APK.
+3. Archive `SurviveTheCorporateCulture-5.0.0.apk` to `archive/5.0.0/`, verify the new `v5.1.0` APK (`aapt2`, `apksigner`, SHA-256), and replace the audit APK in `G:\audit\project 1\`.
+4. Log in `changelog.md`, commit, create tag `v5.1.0`, and push `main` + `v5.1.0` to `origin`.

@@ -213,7 +213,7 @@ export function App() {
                 boxShadow: '0 3px 10px rgba(46, 196, 182, 0.28)',
               }}
             >
-              Bangladesh Edition • v5.0.0 • {totalRanks} Ranks
+              Bangladesh Edition • v5.1.0 • {totalRanks} Ranks
             </span>
             <h1
               className="font-heading"
