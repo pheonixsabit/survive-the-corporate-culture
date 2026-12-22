@@ -15,4 +15,5 @@ android/keystore.properties
 *.keystore
 *.apk
 archive/
+hand over/
 Transcript_Application_Form_Blank.*
