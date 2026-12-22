@@ -8,7 +8,9 @@ import {
 
 const SKIPPED_VERSION_KEY = 'survive_corp_bd_skipped_version_v1';
 const LAST_KNOWN_RELEASE_KEY = 'survive_corp_bd_latest_release_v1';
+const LAST_CHECK_AT_KEY = 'survive_corp_bd_last_update_check_v1';
 const REQUEST_TIMEOUT_MS = 6000;
+const CHECK_COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 export type UpdatePolicy = 'up_to_date' | 'optional' | 'required';
 
@@ -30,7 +32,7 @@ export interface ReleaseInfo {
 }
 
 export interface VersionCheckResult {
-  status: 'unconfigured' | 'checked' | 'offline';
+  status: 'unconfigured' | 'checked' | 'cached' | 'offline';
   policy: UpdatePolicy;
   currentVersion: string;
   release: ReleaseInfo | null;
@@ -43,6 +45,7 @@ interface CachedReleaseState {
 
 interface GitHubReleaseAsset {
   name?: unknown;
+  content_type?: unknown;
   browser_download_url?: unknown;
 }
 
@@ -57,9 +60,13 @@ interface GitHubReleaseResponse {
   assets?: unknown;
 }
 
+export interface CheckUpdateOptions {
+  force?: boolean;
+}
+
 export function parseVersion(input: string): ParsedVersion | null {
   const cleaned = input.trim().replace(/^v/i, '');
-  const match = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(cleaned);
+  const match = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(cleaned);
   if (!match) return null;
   const major = Number(match[1]);
   const minor = match[2] !== undefined ? Number(match[2]) : 0;
@@ -105,10 +112,23 @@ export function evaluateUpdatePolicyFromHistory(
   return 'optional';
 }
 
-function isSafeGitHubUrl(url: string): boolean {
+function normalizeRepoSlug(repo: string): string {
+  return repo.trim().replace(/^\/+|\/+$/g, '');
+}
+
+function isSafeGitHubUrl(url: string, repo: string = GITHUB_REPO): boolean {
+  const cleanedRepo = normalizeRepoSlug(repo);
+  if (!cleanedRepo) return false;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && parsed.hostname === 'github.com';
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'github.com' &&
+      parsed.port === '' &&
+      parsed.username === '' &&
+      parsed.password === '' &&
+      parsed.pathname.startsWith(`/${cleanedRepo}/releases/`)
+    );
   } catch {
     return false;
   }
@@ -139,18 +159,44 @@ export function setSkippedVersion(version: string): void {
   }
 }
 
-function isValidReleaseInfo(value: unknown): value is ReleaseInfo {
+function loadLastCheckTimestamp(): number {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const raw = window.localStorage.getItem(LAST_CHECK_AT_KEY);
+    const parsed = raw ? Number(raw) : 0;
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveLastCheckTimestamp(ts: number): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(LAST_CHECK_AT_KEY, String(Math.floor(ts)));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function isValidReleaseInfo(
+  value: unknown,
+  repo: string = GITHUB_REPO
+): value is ReleaseInfo {
   if (!value || typeof value !== 'object') return false;
   const r = value as Partial<ReleaseInfo>;
   return (
     typeof r.version === 'string' &&
     parseVersion(r.version) !== null &&
     typeof r.releaseUrl === 'string' &&
-    isSafeGitHubUrl(r.releaseUrl)
+    isSafeGitHubUrl(r.releaseUrl, repo)
   );
 }
 
-function normalizeCachedRelease(raw: ReleaseInfo): ReleaseInfo {
+function normalizeCachedRelease(
+  raw: ReleaseInfo,
+  repo: string = GITHUB_REPO
+): ReleaseInfo {
   return {
     version: raw.version,
     tagName: typeof raw.tagName === 'string' ? raw.tagName : `v${raw.version}`,
@@ -158,29 +204,31 @@ function normalizeCachedRelease(raw: ReleaseInfo): ReleaseInfo {
     notes: typeof raw.notes === 'string' ? raw.notes : '',
     releaseUrl: raw.releaseUrl,
     downloadUrl:
-      typeof raw.downloadUrl === 'string' && isSafeGitHubUrl(raw.downloadUrl)
+      typeof raw.downloadUrl === 'string' && isSafeGitHubUrl(raw.downloadUrl, repo)
         ? raw.downloadUrl
         : raw.releaseUrl,
     publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : undefined,
   };
 }
 
-function loadCachedReleaseState(): CachedReleaseState | null {
+function loadCachedReleaseState(
+  repo: string = GITHUB_REPO
+): CachedReleaseState | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = window.localStorage.getItem(LAST_KNOWN_RELEASE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CachedReleaseState & ReleaseInfo>;
-    if (isValidReleaseInfo(parsed.latest)) {
+    if (isValidReleaseInfo(parsed.latest, repo)) {
       return {
-        latest: normalizeCachedRelease(parsed.latest),
-        previous: isValidReleaseInfo(parsed.previous)
-          ? normalizeCachedRelease(parsed.previous)
+        latest: normalizeCachedRelease(parsed.latest, repo),
+        previous: isValidReleaseInfo(parsed.previous, repo)
+          ? normalizeCachedRelease(parsed.previous, repo)
           : null,
       };
     }
-    if (isValidReleaseInfo(parsed)) {
-      return { latest: normalizeCachedRelease(parsed), previous: null };
+    if (isValidReleaseInfo(parsed, repo)) {
+      return { latest: normalizeCachedRelease(parsed, repo), previous: null };
     }
     return null;
   } catch {
@@ -210,7 +258,7 @@ function extractReleaseInfo(
   const fallbackPage = getReleasesPageUrl(repo);
   const rawHtmlUrl =
     typeof payload.html_url === 'string' ? payload.html_url.trim() : fallbackPage;
-  const releaseUrl = isSafeGitHubUrl(rawHtmlUrl) ? rawHtmlUrl : fallbackPage;
+  const releaseUrl = isSafeGitHubUrl(rawHtmlUrl, repo) ? rawHtmlUrl : fallbackPage;
   if (!releaseUrl) return null;
 
   let downloadUrl = releaseUrl;
@@ -218,9 +266,11 @@ function extractReleaseInfo(
     const apkAsset = (payload.assets as GitHubReleaseAsset[]).find(
       (a) =>
         typeof a?.name === 'string' &&
+        a.name.startsWith('SurviveTheCorporateCulture-') &&
         a.name.toLowerCase().endsWith('.apk') &&
+        a.content_type === 'application/vnd.android.package-archive' &&
         typeof a?.browser_download_url === 'string' &&
-        isSafeGitHubUrl(a.browser_download_url)
+        isSafeGitHubUrl(a.browser_download_url, repo)
     );
     if (apkAsset && typeof apkAsset.browser_download_url === 'string') {
       downloadUrl = apkAsset.browser_download_url;
@@ -244,7 +294,8 @@ function extractReleaseInfo(
 
 export async function checkForAppUpdate(
   repo: string = GITHUB_REPO,
-  currentVersion: string = APP_VERSION
+  currentVersion: string = APP_VERSION,
+  options: CheckUpdateOptions = {}
 ): Promise<VersionCheckResult> {
   // Web builds (GitHub Pages) always serve the latest version directly;
   // only enforce APK update prompts inside the native Android app.
@@ -267,6 +318,32 @@ export async function checkForAppUpdate(
     };
   }
 
+  // Client-side cooldown (V5-04) to limit outbound requests & avoid rate limits
+  const now = Date.now();
+  const lastCheckAt = loadLastCheckTimestamp();
+  const cached = loadCachedReleaseState(repo);
+  if (!options.force && lastCheckAt > 0 && now - lastCheckAt < CHECK_COOLDOWN_MS) {
+    if (cached) {
+      const cachedPolicy = evaluateUpdatePolicyFromHistory(
+        currentVersion,
+        cached.latest.version,
+        cached.previous?.version ?? null
+      );
+      return {
+        status: 'cached',
+        policy: cachedPolicy,
+        currentVersion,
+        release: cached.latest,
+      };
+    }
+    return {
+      status: 'cached',
+      policy: 'up_to_date',
+      currentVersion,
+      release: null,
+    };
+  }
+
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -277,6 +354,8 @@ export async function checkForAppUpdate(
         Accept: 'application/vnd.github+json',
       },
       cache: 'no-store',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
       signal: controller.signal,
     });
     if (!response.ok) {
@@ -302,6 +381,8 @@ export async function checkForAppUpdate(
       if (!pa || !pb) return 0;
       return compareVersions(pb, pa);
     });
+
+    saveLastCheckTimestamp(now);
 
     if (releases.length === 0) {
       return {
@@ -330,7 +411,6 @@ export async function checkForAppUpdate(
   } catch {
     // Offline or API error: fail open for optional/unseen releases,
     // but enforce a previously cached mandatory (N-2+) update.
-    const cached = loadCachedReleaseState();
     if (cached) {
       const cachedPolicy = evaluateUpdatePolicyFromHistory(
         currentVersion,

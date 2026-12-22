@@ -480,3 +480,30 @@
 2. Create `.github/workflows/deploy-pages.yml` to build and deploy `dist/` to GitHub Pages on pushes to `main`.
 3. Guard `checkForAppUpdate()` using `Capacitor.isNativePlatform()` so the N-1 APK updater runs on Android while web players on GitHub Pages play seamlessly.
 4. Update `README.md` with the GitHub Pages play link, commit locally, and verify the production build.
+
+## [2026-12-22 23:17:55 +06:00]
+**Intent:** Remove the `hand over/` folder from GitHub tracking (while keeping local copies intact) and add it to `.gitignore`.
+**Planned Approach:**
+1. Append `hand over/` to `.gitignore`.
+2. Run `git rm -r --cached "hand over"` to untrack without deleting local files.
+3. Commit and push to `origin/main`, then log in `changelog.md`.
+
+## [2026-12-22 23:26:16 +06:00]
+**Intent:** Copy the verified `v5.0.0` release APK to `G:\audit\project 1\` and provide a concise audit context document explaining the new release and why `INTERNET` permission + `api.github.com` CSP were re-enabled.
+**Planned Approach:**
+1. Inspect `G:\audit\project 1\` contents.
+2. Replace `SurviveTheCorporateCulture-4.0.0.apk` with `SurviveTheCorporateCulture-5.0.0.apk` (leaving existing audit reports untouched) and verify SHA-256 parity.
+3. Write `G:\audit\project 1\AUDIT-CONTEXT-5.0.0.md` summarizing changes since `v4.0.0`, the exact `INTERNET` / CSP delta (`I-01`), security controls preserved, and known metadata/hashes.
+4. Log completion in `G:\game c2\changelog.md`.
+
+## [2026-12-22 23:37:31 +06:00]
+**Intent:** Remediate all `v5.0.0` security audit findings (`V5-01` through `V5-04`), disclose `V5-05` dynamic verification requirement, rebuild & verify the signed `v5.0.0` APK, sync to `G:\audit\project 1\`, and push to GitHub.
+**Planned Approach:**
+1. Update `src/config/appVersion.ts`: switch `getReleasesListApiUrl()` to `?per_page=100`.
+2. Update `src/engine/versionCheck.ts`:
+   - `V5-01`: tighten `isSafeGitHubUrl()` to require `https:`, `github.com`, empty `port`/`username`/`password`, and `pathname.startsWith('/<repo>/releases/')`.
+   - `V5-03`: anchor semver regex with `$`, match `SurviveTheCorporateCulture-*.apk` + `application/vnd.android.package-archive`, and add `credentials: 'omit'` + `referrerPolicy: 'no-referrer'` to `fetch()`.
+   - `V5-04`: add a 6-hour cooldown (`survive_corp_bd_last_update_check_v1`) with `force` bypass for manual **Check Again**.
+3. Update `src/App.tsx`: restrict `<UpdateModal />` rendering to `phase === 'title'` (`V5-02`), and pass `force: true` on manual retry.
+4. Update `README.md` with a concise Privacy Notice disclosing the GitHub Releases version check (`V5-04`).
+5. Type-check, build, sync Android, rebuild signed `v5.0.0` APK, copy to `G:\audit\project 1\`, update `AUDIT-CONTEXT-5.0.0.md`, log in `changelog.md`, and push to `origin/main`.

@@ -564,3 +564,38 @@
 - Created `.github/workflows/deploy-pages.yml`: Builds `dist/` via Node 22 (`npm ci && npm run build`) and deploys to GitHub Pages on every push to `main` (and manual `workflow_dispatch`).
 - Modified `src/engine/versionCheck.ts`: Guarded `checkForAppUpdate()` with `Capacitor.isNativePlatform()` so GitHub Pages players don't see Android APK update prompts while the Android app keeps the full any-version N-1 update check.
 - Modified `README.md`: Added the GitHub Pages play link (`https://pheonixsabit.github.io/survive-the-corporate-culture/`).
+
+## [2026-12-22 23:14:15 +06:00]
+**Summary:** Re-initialized `G:\game c2\.git` with project-only `sha256` object format (global Git config untouched) and pushed `main` to `https://github.com/pheonixsabit/survive-the-corporate-culture.git`.
+**Changes:**
+- Re-initialized local `.git` with `git init --object-format=sha256 -b main`.
+- Committed `Release v5.0.0: difficulty XP, promotion freeze fix, N-1 GitHub updater, and GitHub Pages` and pushed `origin/main` cleanly (`branch 'main' set up to track 'origin/main'`).
+
+## [2026-12-22 23:18:30 +06:00]
+**Summary:** Removed `hand over/` from GitHub (`origin/main`) and added it to `.gitignore` while keeping local copies intact.
+**Changes:**
+- Modified `.gitignore`: Added `hand over/`.
+- Untracked `hand over/security fix hand over.md`, `hand over/till 3.5.1 hand over.md`, and `hand over/v4 hand over.md` via `git rm -r --cached "hand over"`.
+- Committed `d7759b0` (`Stop tracking handover files and add to .gitignore`) and pushed to `origin/main` (`8accfe1..d7759b0`).
+
+## [2026-12-22 23:27:00 +06:00]
+**Summary:** Replaced the audit APK in `G:\audit\project 1\` with `SurviveTheCorporateCulture-5.0.0.apk` (SHA-256 verified) and added `AUDIT-CONTEXT-5.0.0.md` for the re-audit.
+**Changes:**
+- Removed superseded `G:\audit\project 1\SurviveTheCorporateCulture-4.0.0.apk` (existing audit reports untouched).
+- Copied `G:\game c2\SurviveTheCorporateCulture-5.0.0.apk` to `G:\audit\project 1\SurviveTheCorporateCulture-5.0.0.apk` (`2,789,212` bytes, SHA-256 `0B99C20D6AC754A53DDF7B45E468E90A565F33F070445C04445768775E7543A2`).
+- Created `G:\audit\project 1\AUDIT-CONTEXT-5.0.0.md` documenting why the re-audit is needed (`INTERNET` permission + `https://api.github.com` CSP for the any-version N-1 GitHub Releases check), all `v5.0.0` changes, preserved security controls, and recommended audit focus areas.
+
+## [2026-12-22 23:39:15 +06:00]
+**Summary:** Remediated `v5.0.0` security audit findings `V5-01` through `V5-04`, rebuilt & verified the hardened signed `v5.0.0` APK (`versionCode 7`), synced it to `G:\audit\project 1\`, updated `AUDIT-CONTEXT-5.0.0.md`, and pushed to GitHub.
+**Changes:**
+- Modified `src/config/appVersion.ts`: Changed `getReleasesListApiUrl()` from `?per_page=30` to `?per_page=100` (`V5-02`).
+- Modified `src/engine/versionCheck.ts`:
+  - `V5-01`: Tightened `isSafeGitHubUrl()` to require `https:`, `github.com`, empty `port`/`username`/`password`, and `pathname.startsWith('/<repo>/releases/')`.
+  - `V5-03`: Anchored semver regex with `$`, matched `SurviveTheCorporateCulture-*.apk` + `application/vnd.android.package-archive`, and passed `credentials: 'omit'` + `referrerPolicy: 'no-referrer'` to `fetch()`.
+  - `V5-04`: Added 6-hour client-side cooldown (`survive_corp_bd_last_update_check_v1`) with `force: true` bypass for manual **Check Again**.
+- Modified `src/App.tsx`: Restricted `<UpdateModal />` rendering to `phase === 'title'` (`V5-02`) and passed `force: true` on manual retry.
+- Modified `README.md`: Added Privacy Notice disclosing the 6-hour unauthenticated GitHub Releases check (`V5-04`).
+- Rebuilt & verified signed R8-minified APK (`SurviveTheCorporateCulture-5.0.0.apk`, `SurviveTheCorporateCulture.apk`, and `G:\audit\project 1\SurviveTheCorporateCulture-5.0.0.apk`):
+  - Size: `2,792,876` bytes; SHA-256: `928827C79C1ED1BFC5B56E80E78AF23CEFEDAF3C6F1F6C0DFA7EACD6589597E9`
+  - `apksigner`: `Verifies` (`v1: false`, `v2: true`, `v3: true`); `aapt2`: `versionCode='7'`, `versionName='5.0.0'`, only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+- Updated `G:\audit\project 1\AUDIT-CONTEXT-5.0.0.md` with new hash and remediation summary (`V5-01`–`V5-05`).

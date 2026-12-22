@@ -132,10 +132,10 @@ export function App() {
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [updateDismissed, setUpdateDismissed] = useState(false);
 
-  const runUpdateCheck = useCallback(async () => {
+  const runUpdateCheck = useCallback(async (force: boolean = false) => {
     setIsCheckingUpdate(true);
     try {
-      const result = await checkForAppUpdate();
+      const result = await checkForAppUpdate(undefined, undefined, { force });
       setUpdateCheck(result);
     } finally {
       setIsCheckingUpdate(false);
@@ -143,18 +143,21 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    void runUpdateCheck();
+    void runUpdateCheck(false);
   }, [runUpdateCheck]);
 
   const isUpdateRequired =
     updateCheck?.policy === 'required' && updateCheck.release !== null;
 
-  const isOptionalUpdateVisible =
+  const isUpdateModalVisible =
+    phase === 'title' &&
     !showIntro &&
-    updateCheck?.policy === 'optional' &&
-    updateCheck.release !== null &&
-    !updateDismissed &&
-    getSkippedVersion() !== updateCheck.release.version;
+    updateCheck?.release !== null &&
+    updateCheck !== null &&
+    (isUpdateRequired ||
+      (updateCheck.policy === 'optional' &&
+        !updateDismissed &&
+        getSkippedVersion() !== updateCheck.release.version));
 
   const handleResetProgress = () => {
     if (window.confirm('Reset all career progress, upgrades, rank, wallet, and Office Diary entries?')) {
@@ -1830,8 +1833,8 @@ export function App() {
         </div>
       )}
 
-      {/* N-1 GitHub Releases Update Modal */}
-      {(isUpdateRequired || isOptionalUpdateVisible) && updateCheck?.release && (
+      {/* N-1 GitHub Releases Update Modal (title screen only so mid-game play is never interrupted) */}
+      {isUpdateModalVisible && updateCheck?.release && (
         <UpdateModal
           required={isUpdateRequired}
           currentVersion={updateCheck.currentVersion}
@@ -1845,7 +1848,7 @@ export function App() {
             setUpdateDismissed(true);
           }}
           onRetryCheck={() => {
-            void runUpdateCheck();
+            void runUpdateCheck(true);
           }}
         />
       )}

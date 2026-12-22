@@ -13,7 +13,7 @@ export function getLatestReleaseApiUrl(repo: string = GITHUB_REPO): string {
 export function getReleasesListApiUrl(repo: string = GITHUB_REPO): string {
   const cleaned = repo.trim().replace(/^\/+|\/+$/g, '');
   return cleaned
-    ? `https://api.github.com/repos/${cleaned}/releases?per_page=30`
+    ? `https://api.github.com/repos/${cleaned}/releases?per_page=100`
     : '';
 }
 
