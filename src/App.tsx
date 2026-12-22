@@ -1,0 +1,1856 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useGameEngine } from './engine/useGameEngine';
+import {
+  checkForAppUpdate,
+  getSkippedVersion,
+  setSkippedVersion,
+  type VersionCheckResult,
+} from './engine/versionCheck';
+import { NORMAL_TASKS } from './data/tasks';
+import { RANKS } from './data/ranks';
+import { PixelStage } from './components/PixelStage';
+import { HudBar } from './components/HudBar';
+import { DialogueBox } from './components/DialogueBox';
+import { EndingModal } from './components/EndingModal';
+import { AlmanacModal } from './components/AlmanacModal';
+import { TutorialModal } from './components/TutorialModal';
+import { IntroSlideshow } from './components/IntroSlideshow';
+import { UpdateModal } from './components/UpdateModal';
+
+const CONFETTI_COLORS = ['#5B6CFF', '#2EC4B6', '#FFC145', '#FF6B6B', '#B8B5FF'];
+
+function formatOrdinalCo(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th Co.`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st Co.`;
+    case 2:
+      return `${n}nd Co.`;
+    case 3:
+      return `${n}rd Co.`;
+    default:
+      return `${n}th Co.`;
+  }
+}
+
+export function App() {
+  const {
+    phase,
+    stats,
+    day,
+    rankIndex,
+    xp,
+    promotionChance,
+    canAttemptPromotion,
+    regenLevel,
+    luckLevel,
+    regenCost,
+    luckCost,
+    regenPerTick,
+    luckBonus,
+    almanacBonus,
+    statBonus,
+    lastFiredRankIndex,
+    interviewScenario,
+    interviewNode,
+    currentRank,
+    nextRank,
+    totalRanks,
+    currentScenario,
+    currentNode,
+    isDialogueOpen,
+    companyNumber,
+    completedTaskIds,
+    totalTasksCompleted,
+    deskTasks,
+    sleepingDesks,
+    promotionSequence,
+    history,
+    unlockedEndings,
+    endingTriggerCounts,
+    allEndings,
+    activeEnding,
+    lastNotice,
+    isMuted,
+    bgmTrackIndex,
+    bgmTrackName,
+    bgmTrackCount,
+    startGame,
+    selectChoice,
+    doNormalTask,
+    doPartTimeJob,
+    collectDeskTask,
+    wakeSleepingDesk,
+    openDialogue,
+    closeDialogue,
+    attemptPromotion,
+    dismissPromotionSequence,
+    buyRegenUpgrade,
+    buyLuckUpgrade,
+    selectInterviewChoice,
+    restartGame,
+    goToTitle,
+    resetProgression,
+    toggleMute,
+    cycleBgmTrack,
+    inspectPositionEasterEgg,
+    isTutorialOpen,
+    tutorialEnabled,
+    openTutorial,
+    closeTutorial,
+    toggleTutorialEnabled,
+    currentCompany,
+    dayPhase,
+    shiftMinutes,
+    shiftTimeLabel,
+    activeTapTask,
+    tapWorkTask,
+    workSpeed,
+    workSpeedCost,
+    isMaxWorkSpeed,
+    buyWorkSpeedUpgrade,
+    taskQueue,
+    maxQueueSize,
+    queueUpgradeCost,
+    isMaxQueueSize,
+    buyQueueUpgrade,
+    morningWeather,
+    morningSummary,
+    beginNewDay,
+    isRepeatCompany,
+    currentCompanyPastFailures,
+    repeatCompanyNote,
+  } = useGameEngine();
+
+  const [showIntro, setShowIntro] = useState(true);
+  const [isAlmanacOpen, setIsAlmanacOpen] = useState(false);
+  const [isTasksOpen, setIsTasksOpen] = useState(false);
+  const [isSkillOpen, setIsSkillOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const [updateCheck, setUpdateCheck] = useState<VersionCheckResult | null>(null);
+  const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
+
+  const runUpdateCheck = useCallback(async () => {
+    setIsCheckingUpdate(true);
+    try {
+      const result = await checkForAppUpdate();
+      setUpdateCheck(result);
+    } finally {
+      setIsCheckingUpdate(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void runUpdateCheck();
+  }, [runUpdateCheck]);
+
+  const isUpdateRequired =
+    updateCheck?.policy === 'required' && updateCheck.release !== null;
+
+  const isOptionalUpdateVisible =
+    !showIntro &&
+    updateCheck?.policy === 'optional' &&
+    updateCheck.release !== null &&
+    !updateDismissed &&
+    getSkippedVersion() !== updateCheck.release.version;
+
+  const handleResetProgress = () => {
+    if (window.confirm('Reset all career progress, upgrades, rank, wallet, and Office Diary entries?')) {
+      setIsAlmanacOpen(false);
+      setIsTasksOpen(false);
+      setIsSkillOpen(false);
+      resetProgression();
+    }
+  };
+
+  const handleQuickTask = () => {
+    const nextTask =
+      NORMAL_TASKS.find((t) => !completedTaskIds.includes(t.id)) ??
+      NORMAL_TASKS[0];
+    if (nextTask) doNormalTask(nextTask);
+  };
+
+  return (
+    <div className="portrait-shell">
+      {showIntro ? (
+        <IntroSlideshow onComplete={() => setShowIntro(false)} />
+      ) : phase === 'title' ? (
+        <main
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            padding: '0.9rem',
+            gap: '0.8rem',
+            overflowY: 'auto',
+            backgroundColor: '#FFF7EC',
+          }}
+        >
+          {/* Friendly Logo Header */}
+          <div
+            className="card"
+            style={{
+              padding: '1rem 1rem 0.9rem',
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '0.45rem',
+            }}
+          >
+            <span
+              className="pill"
+              style={{
+                background: 'linear-gradient(135deg, #2EC4B6 0%, #1E9E92 100%)',
+                color: '#FFFFFF',
+                fontSize: '0.72rem',
+                padding: '0.28rem 0.85rem',
+                boxShadow: '0 3px 10px rgba(46, 196, 182, 0.28)',
+              }}
+            >
+              Bangladesh Edition • v5.0.0 • {totalRanks} Ranks
+            </span>
+            <h1
+              className="font-heading"
+              style={{
+                margin: 0,
+                fontSize: '1.52rem',
+                lineHeight: 1.18,
+                color: '#2B2D42',
+                fontWeight: 700,
+              }}
+            >
+              Survive the Corporate Culture
+            </h1>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.92rem',
+                color: '#8D99AE',
+                fontWeight: 600,
+              }}
+            >
+              Climb from Intern to Chairman in Dhaka without getting fired.
+            </p>
+          </div>
+
+          {/* Soft Illustrated Office Hero */}
+          <div
+            className="card"
+            style={{
+              flex: 1,
+              minHeight: '240px',
+              overflow: 'hidden',
+              display: 'flex',
+              padding: 0,
+            }}
+          >
+            <PixelStage
+              context="office"
+              weather="sunny"
+              speaker="boss"
+              isSpeaking
+              rankIndex={0}
+              totalRanks={totalRanks}
+              deskTasks={{ dgm: 'yellow', md: 'red' }}
+              sleepingDesks={[]}
+            />
+          </div>
+
+          {/* Primary Actions */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.55rem',
+            }}
+          >
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%', padding: '0.85rem', fontSize: '1.05rem' }}
+              disabled={isUpdateRequired}
+              onClick={() => {
+                if (!isUpdateRequired) startGame();
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+              {isUpdateRequired ? 'Update Required to Play' : 'Start Career'}
+            </button>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr auto auto',
+                gap: '0.5rem',
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-sunny"
+                onClick={() => setIsAlmanacOpen(true)}
+              >
+                Collection ({unlockedEndings.length}/{allEndings.length})
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={toggleMute}
+                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+              >
+                {isMuted ? 'Audio Off' : 'Audio On'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-coral btn-sm"
+                onClick={handleResetProgress}
+              >
+                Reset Progress
+              </button>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr auto auto',
+                gap: '0.5rem',
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                style={{
+                  backgroundColor: '#EEF0FF',
+                  color: '#3F4BD8',
+                }}
+                onClick={openTutorial}
+              >
+                Tutorial
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                style={{
+                  backgroundColor: '#F3EEFF',
+                  color: '#5B48E0',
+                }}
+                onClick={cycleBgmTrack}
+                title={`BGM ${bgmTrackIndex + 1}/${bgmTrackCount}: ${bgmTrackName}`}
+                aria-label={`Switch BGM track: ${bgmTrackName}`}
+              >
+                ♪ BGM {bgmTrackIndex + 1}/{bgmTrackCount}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setShowIntro(true)}
+              >
+                Replay Intro
+              </button>
+            </div>
+          </div>
+        </main>
+      ) : phase === 'interview' && interviewNode ? (
+        <main
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            padding: '0.8rem',
+            gap: '0.65rem',
+            overflowY: 'auto',
+            backgroundColor: '#FFF7EC',
+          }}
+        >
+          {/* Level 0 Interview Header */}
+          <div
+            className="card"
+            style={{
+              padding: '0.75rem 0.9rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.45rem',
+            }}
+          >
+            <div>
+              <div
+                className="font-heading"
+                style={{ fontSize: '0.96rem', fontWeight: 700, color: '#2B2D42' }}
+              >
+                Level 0: Job Interview
+              </div>
+              <div style={{ fontSize: '0.84rem', color: '#5B6CFF', fontWeight: 700 }}>
+                {formatOrdinalCo(companyNumber)} • {currentCompany.name}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#8D99AE', fontWeight: 600 }}>
+                {interviewScenario.title}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.3rem' }}>
+                <span
+                  className="pill"
+                  style={{
+                    backgroundColor: '#EEF0FF',
+                    color: '#3F4BD8',
+                    fontSize: '0.68rem',
+                    padding: '2px 8px',
+                  }}
+                >
+                  {currentCompany.sector}
+                </span>
+                {currentCompany.cultureTier === 'heaven' && (
+                  <span
+                    className="pill"
+                    style={{
+                      background: 'linear-gradient(135deg, #2EC4B6 0%, #FFC145 100%)',
+                      color: '#2B2D42',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                      boxShadow: '0 2px 10px rgba(46, 196, 182, 0.35)',
+                    }}
+                  >
+                    HEAVEN CULTURE — Supportive Team!
+                  </span>
+                )}
+                {currentCompany.cultureTier === 'hell' && (
+                  <span
+                    className="pill"
+                    style={{
+                      background: 'linear-gradient(135deg, #FF6B6B 0%, #DC4B4B 100%)',
+                      color: '#FFFFFF',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                      boxShadow: '0 2px 10px rgba(255, 107, 107, 0.4)',
+                    }}
+                  >
+                    HELL CULTURE — Toxic Nightmare!
+                  </span>
+                )}
+                {isRepeatCompany && repeatCompanyNote && (
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#FFF8E1',
+                      color: '#D97706',
+                      border: '1px solid rgba(255, 193, 69, 0.5)',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                    }}
+                  >
+                    {repeatCompanyNote}
+                  </span>
+                )}
+              </div>
+            </div>
+            <span
+              className="pill"
+              style={{
+                backgroundColor: '#E6F9F7',
+                color: '#1E9E92',
+                fontSize: '0.72rem',
+              }}
+            >
+              Target:{' '}
+              {lastFiredRankIndex !== null
+                ? RANKS[Math.max(0, lastFiredRankIndex - 3)].title
+                : 'Intern'}
+            </span>
+          </div>
+
+          {/* Office Preview */}
+          <div
+            className="card"
+            style={{
+              height: '175px',
+              overflow: 'hidden',
+              display: 'flex',
+              flexShrink: 0,
+            }}
+          >
+            <PixelStage
+              context={interviewNode.context}
+              weather={interviewNode.weather ?? 'sunny'}
+              speaker={interviewNode.speaker}
+              rankIndex={
+                lastFiredRankIndex !== null
+                  ? Math.max(0, lastFiredRankIndex - 3)
+                  : 0
+              }
+              totalRanks={totalRanks}
+              deskTasks={{}}
+              sleepingDesks={[]}
+            />
+          </div>
+
+          {lastNotice && (
+            <div
+              className="font-heading"
+              style={
+                lastNotice.startsWith('Resisted')
+                  ? {
+                      backgroundColor: '#E6F9F7',
+                      border: '1px solid rgba(46, 196, 182, 0.35)',
+                      borderRadius: '12px',
+                      color: '#0F766E',
+                      fontSize: '0.84rem',
+                      fontWeight: 600,
+                      padding: '0.45rem 0.7rem',
+                      textAlign: 'center',
+                    }
+                  : {
+                      backgroundColor: '#FFF0F0',
+                      border: '1px solid rgba(255, 107, 107, 0.35)',
+                      borderRadius: '12px',
+                      color: '#DC4B4B',
+                      fontSize: '0.84rem',
+                      fontWeight: 600,
+                      padding: '0.45rem 0.7rem',
+                      textAlign: 'center',
+                    }
+              }
+            >
+              {lastNotice}
+            </div>
+          )}
+
+          {/* Interview Question & No-Clue Choices */}
+          <div
+            className="card"
+            style={{
+              padding: '0.85rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.65rem',
+              flex: 1,
+            }}
+          >
+            <div className="card-inset" style={{ padding: '0.7rem 0.85rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                <span
+                  className="pill"
+                  style={{
+                    fontSize: '0.7rem',
+                    backgroundColor: '#FFEAEA',
+                    color: '#DC4B4B',
+                  }}
+                >
+                  {interviewNode.speakerName}
+                </span>
+                <span style={{ fontSize: '0.82rem', color: '#8D99AE', fontWeight: 600 }}>
+                  {interviewNode.speakerRole}
+                </span>
+              </div>
+              <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.4, color: '#2B2D42', fontWeight: 600 }}>
+                {interviewNode.text}
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {interviewNode.choices.map((choice, idx) => (
+                <button
+                  key={choice.id}
+                  type="button"
+                  className="choice-btn"
+                  onClick={() => selectInterviewChoice(choice)}
+                >
+                  <span
+                    className="font-heading"
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '999px',
+                      backgroundColor: '#EEF0FF',
+                      color: '#5B6CFF',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '0.76rem',
+                      fontWeight: 700,
+                      flexShrink: 0,
+                      marginTop: '1px',
+                    }}
+                  >
+                    {idx + 1}
+                  </span>
+                  <span>{choice.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </main>
+      ) : (
+        <>
+          <HudBar
+            day={day}
+            companyNumber={companyNumber}
+            companyName={currentCompany.name}
+            department={currentCompany.department}
+            shiftTimeLabel={shiftTimeLabel}
+            dayPhase={dayPhase}
+            xp={xp}
+            promotionChance={promotionChance}
+            canAttemptPromotion={canAttemptPromotion}
+            currentRank={currentRank}
+            nextRank={nextRank}
+            totalRanks={totalRanks}
+            stats={stats}
+            isMuted={isMuted}
+            bgmTrackIndex={bgmTrackIndex}
+            bgmTrackName={bgmTrackName}
+            bgmTrackCount={bgmTrackCount}
+            onAttemptPromotion={attemptPromotion}
+            onQuickTask={handleQuickTask}
+            onOpenDialogue={openDialogue}
+            onToggleMute={toggleMute}
+            onCycleBgmTrack={cycleBgmTrack}
+            onInspectPosition={inspectPositionEasterEgg}
+            onGoTitle={goToTitle}
+            onOpenTutorial={openTutorial}
+          />
+
+          {/* Office Floor Stage + Floating Notice */}
+          <div
+            style={{
+              position: 'relative',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: 0,
+            }}
+          >
+            {currentNode ? (
+              <PixelStage
+                context={currentNode.context}
+                weather={currentNode.weather ?? morningWeather}
+                speaker={currentNode.speaker}
+                speakerName={currentNode.speakerName}
+                isSpeaking={isTyping}
+                sanity={stats.sanity}
+                rankIndex={rankIndex}
+                totalRanks={totalRanks}
+                deskTasks={deskTasks}
+                sleepingDesks={sleepingDesks}
+                hasActiveTapTask={Boolean(activeTapTask)}
+                onTapWork={tapWorkTask}
+                onCollectDeskTask={collectDeskTask}
+                onWakeSleepingDesk={wakeSleepingDesk}
+                onOpenDialogue={openDialogue}
+              />
+            ) : (
+              <PixelStage
+                context="office"
+                weather={morningWeather}
+                speaker="boss"
+                rankIndex={rankIndex}
+                totalRanks={totalRanks}
+                deskTasks={deskTasks}
+                sleepingDesks={sleepingDesks}
+                hasActiveTapTask={Boolean(activeTapTask)}
+                onTapWork={tapWorkTask}
+                onCollectDeskTask={collectDeskTask}
+                onWakeSleepingDesk={wakeSleepingDesk}
+              />
+            )}
+
+            {/* Compact Toast Banner for Day / Notice */}
+            {lastNotice && !activeTapTask && (
+              <div
+                className="font-heading"
+                style={{
+                  position: 'absolute',
+                  bottom: '10px',
+                  left: '10px',
+                  right: '10px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                  backdropFilter: 'blur(6px)',
+                  border: '1px solid rgba(43, 45, 66, 0.1)',
+                  borderRadius: '12px',
+                  boxShadow: 'var(--shadow-card)',
+                  color: '#2B2D42',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  lineHeight: 1.35,
+                  padding: '0.45rem 0.7rem',
+                  textAlign: 'center',
+                  pointerEvents: 'none',
+                }}
+              >
+                Day {day}: {lastNotice}
+              </div>
+            )}
+          </div>
+
+          {/* Active Work Progress Card */}
+          {dayPhase === 'workday' && activeTapTask && (
+            <div
+              className="card"
+              style={{
+                margin: '0 0.55rem 0.5rem',
+                padding: '0.65rem 0.8rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.45rem',
+                backgroundColor: '#FFFFFF',
+                border: '1.5px solid rgba(91, 108, 255, 0.25)',
+                boxShadow: '0 -4px 18px rgba(43, 45, 66, 0.12)',
+                flexShrink: 0,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <span
+                      className="pill"
+                      style={{
+                        backgroundColor:
+                          activeTapTask.category === 'heavy'
+                            ? '#FFF0F0'
+                            : activeTapTask.category === 'medium'
+                            ? '#FFF8E1'
+                            : '#E6F9F7',
+                        color:
+                          activeTapTask.category === 'heavy'
+                            ? '#DC4B4B'
+                            : activeTapTask.category === 'medium'
+                            ? '#D97706'
+                            : '#1E9E92',
+                        fontSize: '0.66rem',
+                        padding: '2px 7px',
+                      }}
+                    >
+                      {activeTapTask.categoryLabel}
+                    </span>
+                    <span
+                      className="font-heading"
+                      style={{
+                        fontSize: '0.88rem',
+                        fontWeight: 700,
+                        color: '#2B2D42',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {activeTapTask.title}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: '#8D99AE', fontWeight: 700, marginTop: '2px' }}>
+                    Assigned by {activeTapTask.assignedBy} • +{activeTapTask.xpReward} XP
+                  </div>
+                </div>
+                <span
+                  className="pill"
+                  style={{
+                    backgroundColor: shiftMinutes < 480 ? '#E6F9F7' : '#FFF0F0',
+                    color: shiftMinutes < 480 ? '#1E9E92' : '#DC4B4B',
+                    fontSize: '0.7rem',
+                    flexShrink: 0,
+                  }}
+                >
+                  {Math.min(activeTapTask.pointsRequired, Math.floor(activeTapTask.pointsDone))} / {activeTapTask.pointsRequired} pts
+                </span>
+              </div>
+
+              <div
+                style={{
+                  height: '10px',
+                  backgroundColor: '#F3E9DC',
+                  borderRadius: '999px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${Math.min(
+                      100,
+                      Math.round((activeTapTask.pointsDone / activeTapTask.pointsRequired) * 100)
+                    )}%`,
+                    background:
+                      shiftMinutes < 480
+                        ? 'linear-gradient(90deg, #5B6CFF 0%, #2EC4B6 100%)'
+                        : 'linear-gradient(90deg, #FFC145 0%, #FF6B6B 100%)',
+                    borderRadius: '999px',
+                    transition: 'width 0.18s linear',
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.45rem',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#EEF0FF',
+                      color: '#3F4BD8',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                    }}
+                  >
+                    Speed: {workSpeed} pt/s
+                  </span>
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#FFF8E1',
+                      color: '#D97706',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                    }}
+                  >
+                    Pay: +৳{activeTapTask.moneyReward.toLocaleString()}
+                  </span>
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor:
+                        taskQueue.length >= maxQueueSize ? '#FFF0F0' : '#EEF0FF',
+                      color:
+                        taskQueue.length >= maxQueueSize ? '#DC4B4B' : '#3F4BD8',
+                      fontSize: '0.68rem',
+                      padding: '2px 8px',
+                    }}
+                  >
+                    Queue: {taskQueue.length}/{maxQueueSize}
+                  </span>
+                </div>
+
+                {!isMaxWorkSpeed || !isMaxQueueSize ? (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    onClick={() => setIsSkillOpen(true)}
+                    style={{ flexShrink: 0 }}
+                  >
+                    Speed / Queue
+                  </button>
+                ) : (
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#E6F9F7',
+                      color: '#1E9E92',
+                      fontSize: '0.68rem',
+                      flexShrink: 0,
+                    }}
+                  >
+                    MAX Speed &amp; Queue
+                  </span>
+                )}
+              </div>
+
+              {taskQueue.length > 1 && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    flexWrap: 'wrap',
+                    paddingTop: '0.2rem',
+                    borderTop: '1px dashed rgba(43, 45, 66, 0.12)',
+                  }}
+                >
+                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#8D99AE' }}>
+                    Paused Tasks:
+                  </span>
+                  {taskQueue.slice(1).map((qt, i) => (
+                    <span
+                      key={`${qt.deskId}-${i}`}
+                      className="pill"
+                      style={{
+                        backgroundColor: '#FFF7EC',
+                        color: '#2B2D42',
+                        border: '1px solid rgba(43, 45, 66, 0.14)',
+                        fontSize: '0.65rem',
+                        padding: '1px 7px',
+                      }}
+                    >
+                      #{i + 2} {qt.categoryLabel.replace(' Task', '')} • {qt.assignedBy}
+                      {qt.pointsDone > 0
+                        ? ` (${Math.floor(qt.pointsDone)}/${qt.pointsRequired})`
+                        : ''}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Bottom 4-Tile Dock */}
+          <nav className="bottom-dock" aria-label="Office Actions">
+            {/* 1. Challenge -> Daily Desk Task List */}
+            <button
+              type="button"
+              className="dock-tile"
+              onClick={() => setIsTasksOpen(true)}
+            >
+              <span className="dock-badge">{totalTasksCompleted}</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B6CFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span className="dock-tile-label">Challenge</span>
+            </button>
+
+            {/* 2. Skill -> Promotion Factors & Politics */}
+            <button
+              type="button"
+              className="dock-tile"
+              onClick={() => setIsSkillOpen(true)}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2EC4B6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span className="dock-tile-label">Skill</span>
+            </button>
+
+            {/* 3. Collection -> Almanac */}
+            <button
+              type="button"
+              className="dock-tile"
+              onClick={() => setIsAlmanacOpen(true)}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E09F1F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span className="dock-tile-label">Collection</span>
+            </button>
+
+            {/* 4. Part-time job -> doPartTimeJob() */}
+            <button
+              type="button"
+              className="dock-tile"
+              onClick={doPartTimeJob}
+            >
+              <span className="dock-badge">!</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              <span className="dock-tile-label">Part-time job</span>
+            </button>
+          </nav>
+        </>
+      )}
+
+      {/* New Day Morning Arrival Overlay */}
+      {phase === 'playing' && dayPhase === 'new_day' && promotionSequence.phase === 'idle' && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div
+            className="modal-sheet"
+            style={{
+              padding: '1.25rem 1.15rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.85rem',
+              backgroundColor: '#FFF7EC',
+              textAlign: 'center',
+            }}
+          >
+            <span
+              className="pill"
+              style={{
+                alignSelf: 'center',
+                background: 'linear-gradient(135deg, #FFC145 0%, #E09F1F 100%)',
+                color: '#2B2D42',
+                fontSize: '0.74rem',
+                padding: '0.28rem 0.85rem',
+              }}
+            >
+              NEW DAY • DAY {String(day).padStart(2, '0')}
+            </span>
+
+            <div>
+              <h2
+                className="font-heading"
+                style={{
+                  margin: 0,
+                  fontSize: '1.22rem',
+                  color: '#2B2D42',
+                  lineHeight: 1.25,
+                }}
+              >
+                {currentCompany.name}
+              </h2>
+              <div
+                className="font-heading"
+                style={{
+                  fontSize: '0.84rem',
+                  color: '#5B6CFF',
+                  marginTop: '0.15rem',
+                }}
+              >
+                {formatOrdinalCo(companyNumber)} • {currentCompany.department} • {currentCompany.location}
+              </div>
+              <div style={{ marginTop: '0.4rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.35rem' }}>
+                <span
+                  className="pill"
+                  style={{
+                    backgroundColor: '#EEF0FF',
+                    color: '#3F4BD8',
+                    fontSize: '0.72rem',
+                  }}
+                >
+                  {currentCompany.sector}
+                </span>
+                {currentCompany.cultureTier === 'heaven' && (
+                  <span
+                    className="pill"
+                    style={{
+                      background: 'linear-gradient(135deg, #2EC4B6 0%, #FFC145 100%)',
+                      color: '#2B2D42',
+                      fontSize: '0.72rem',
+                      boxShadow: '0 2px 10px rgba(46, 196, 182, 0.35)',
+                    }}
+                  >
+                    HEAVEN CULTURE — Supportive Team!
+                  </span>
+                )}
+                {currentCompany.cultureTier === 'hell' && (
+                  <span
+                    className="pill"
+                    style={{
+                      background: 'linear-gradient(135deg, #FF6B6B 0%, #DC4B4B 100%)',
+                      color: '#FFFFFF',
+                      fontSize: '0.72rem',
+                      boxShadow: '0 2px 10px rgba(255, 107, 107, 0.4)',
+                    }}
+                  >
+                    HELL CULTURE — Toxic Nightmare!
+                  </span>
+                )}
+              </div>
+              {isRepeatCompany && repeatCompanyNote && (
+                <div style={{ marginTop: '0.45rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#FFF8E1',
+                      color: '#D97706',
+                      border: '1px solid rgba(255, 193, 69, 0.5)',
+                      fontSize: '0.74rem',
+                    }}
+                  >
+                    {repeatCompanyNote}
+                  </span>
+                  {currentCompanyPastFailures > 0 && (
+                    <span style={{ fontSize: '0.76rem', color: '#DC4B4B', fontWeight: 700 }}>
+                      Past failures at this company: {currentCompanyPastFailures}×
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div
+              className="card"
+              style={{
+                padding: '0.85rem 0.95rem',
+                fontSize: '0.94rem',
+                lineHeight: 1.45,
+                color: '#2B2D42',
+                fontWeight: 600,
+              }}
+            >
+              {morningSummary}
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%', padding: '0.85rem', fontSize: '1rem' }}
+              onClick={beginNewDay}
+            >
+              Clock In (9:00 AM)
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Conversation Modal (!! Senior Event) */}
+      {phase === 'playing' && isDialogueOpen && currentNode && currentScenario && (
+        <DialogueBox
+          scenarioTitle={currentScenario.title}
+          node={currentNode}
+          phaseBanner={
+            dayPhase === 'onboarding'
+              ? 'DAY 1 • DEPT INTRODUCTION'
+              : dayPhase === 'five_pm_twist'
+              ? `${shiftTimeLabel} • LEAVING-TIME TWIST!`
+              : undefined
+          }
+          lastHistory={history[history.length - 1]}
+          onSelectChoice={selectChoice}
+          onClose={dayPhase === 'workday' ? closeDialogue : undefined}
+          onTypingChange={setIsTyping}
+        />
+      )}
+
+      {/* Daily Desk Task List Modal (Challenge) */}
+      {phase === 'playing' && isTasksOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsTasksOpen(false);
+          }}
+        >
+          <div
+            className="modal-sheet"
+            style={{
+              padding: '1.1rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.75rem',
+              backgroundColor: '#FFF7EC',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingBottom: '0.5rem',
+                borderBottom: '1px solid rgba(43, 45, 66, 0.1)',
+              }}
+            >
+              <div>
+                <h2
+                  className="font-heading"
+                  style={{ margin: 0, fontSize: '1.1rem', color: '#2B2D42' }}
+                >
+                  Daily Desk Task List
+                </h2>
+                <div style={{ fontSize: '0.84rem', color: '#8D99AE', fontWeight: 600 }}>
+                  Tasks Done: {totalTasksCompleted} • Senior events trigger randomly
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm btn-coral"
+                onClick={() => setIsTasksOpen(false)}
+                aria-label="Close tasks"
+              >
+                Close
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {NORMAL_TASKS.map((task) => {
+                const isDone = completedTaskIds.includes(task.id);
+                return (
+                  <button
+                    key={task.id}
+                    type="button"
+                    className="choice-btn"
+                    style={{
+                      backgroundColor: isDone ? '#E6F9F7' : '#FFFFFF',
+                      borderColor: isDone ? '#2EC4B6' : 'rgba(43, 45, 66, 0.1)',
+                      alignItems: 'center',
+                    }}
+                    onClick={() => {
+                      doNormalTask(task);
+                      setIsTasksOpen(false);
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '22px',
+                        height: '22px',
+                        borderRadius: '999px',
+                        backgroundColor: isDone ? '#2EC4B6' : '#F3E9DC',
+                        color: isDone ? '#FFFFFF' : '#8D99AE',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {isDone ? (
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      ) : (
+                        <span style={{ width: '6px', height: '6px', borderRadius: '999px', backgroundColor: '#8D99AE' }} />
+                      )}
+                    </span>
+                    <span style={{ fontSize: '0.92rem', color: '#2B2D42' }}>
+                      {task.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Promotion Factors / Skill Modal */}
+      {phase === 'playing' && isSkillOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsSkillOpen(false);
+          }}
+        >
+          <div
+            className="modal-sheet"
+            style={{
+              padding: '1.1rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.75rem',
+              backgroundColor: '#FFF7EC',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingBottom: '0.5rem',
+                borderBottom: '1px solid rgba(43, 45, 66, 0.1)',
+              }}
+            >
+              <h2
+                className="font-heading"
+                style={{ margin: 0, fontSize: '1.1rem', color: '#2B2D42' }}
+              >
+                Promotion Factors
+              </h2>
+              <button
+                type="button"
+                className="btn btn-sm btn-coral"
+                onClick={() => setIsSkillOpen(false)}
+                aria-label="Close skill modal"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="card" style={{ padding: '0.85rem' }}>
+              <div className="font-heading" style={{ fontSize: '0.78rem', color: '#8D99AE' }}>
+                {currentRank.title} → {nextRank ? nextRank.title : 'Max Rank'}
+              </div>
+              <div
+                className="font-heading"
+                style={{
+                  fontSize: '1.25rem',
+                  fontWeight: 700,
+                  color: '#1E9E92',
+                  marginTop: '0.2rem',
+                }}
+              >
+                Promotion Chance: {promotionChance}%
+              </div>
+              <div style={{ fontSize: '0.82rem', color: '#8D99AE', fontWeight: 600, marginTop: '0.2rem' }}>
+                Base: 0% + Promotion Luck (+{luckBonus}%) + Office Diary (+{almanacBonus}%) + Politics &amp; Boss Favor Bonus (+{statBonus}%).
+              </div>
+            </div>
+
+            {/* Interactive Wallet Upgrades & Almanac Bonus */}
+            <div
+              className="card"
+              style={{
+                padding: '0.8rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.55rem',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                }}
+              >
+                <div>
+                  <span className="font-heading" style={{ fontSize: '0.82rem', color: '#2B2D42', display: 'block' }}>
+                    Wallet Upgrades
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: '#8D99AE', fontWeight: 600 }}>
+                    Wallet &amp; upgrades carry forward across companies
+                  </span>
+                </div>
+                <span className="pill" style={{ backgroundColor: '#E6F9F7', color: '#1E9E92' }}>
+                  ৳{stats.walletBdt.toLocaleString()}
+                </span>
+              </div>
+
+              <div
+                className="card-inset"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  padding: '0.55rem 0.7rem',
+                }}
+              >
+                <div>
+                  <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
+                    Work Speed ({workSpeed} / 10 pts/sec)
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
+                    {isMaxWorkSpeed ? 'Max speed reached!' : 'Finish Light/Medium/Heavy tasks faster'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  disabled={isMaxWorkSpeed || stats.walletBdt < workSpeedCost}
+                  onClick={buyWorkSpeedUpgrade}
+                >
+                  {isMaxWorkSpeed ? 'MAXED' : `UPGRADE +1 pt/s (৳${workSpeedCost.toLocaleString()})`}
+                </button>
+              </div>
+
+              <div
+                className="card-inset"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  padding: '0.55rem 0.7rem',
+                }}
+              >
+                <div>
+                  <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
+                    Task Queue ({maxQueueSize} / 15 slots)
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
+                    {isMaxQueueSize
+                      ? 'Max task queue reached!'
+                      : `Newest task runs first (${taskQueue.length}/${maxQueueSize})`}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  disabled={isMaxQueueSize || stats.walletBdt < queueUpgradeCost}
+                  onClick={buyQueueUpgrade}
+                >
+                  {isMaxQueueSize ? 'MAXED' : `+1 Slot (৳${queueUpgradeCost.toLocaleString()})`}
+                </button>
+              </div>
+
+              <div
+                className="card-inset"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  padding: '0.55rem 0.7rem',
+                }}
+              >
+                <div>
+                  <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
+                    Auto Health Regen (Lv.{regenLevel})
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#FF6B6B', fontWeight: 700 }}>
+                    +{regenPerTick} HP / 4s
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-mint"
+                  disabled={stats.walletBdt < regenCost}
+                  onClick={buyRegenUpgrade}
+                >
+                  ৳{regenCost.toLocaleString()}
+                </button>
+              </div>
+
+              <div
+                className="card-inset"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  padding: '0.55rem 0.7rem',
+                }}
+              >
+                <div>
+                  <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
+                    Promotion Luck (Lv.{luckLevel})
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
+                    +{luckBonus}% (Base 0%)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-sunny"
+                  disabled={stats.walletBdt < luckCost}
+                  onClick={buyLuckUpgrade}
+                >
+                  +5% (৳{luckCost.toLocaleString()})
+                </button>
+              </div>
+
+              <div
+                className="card-inset"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  padding: '0.55rem 0.7rem',
+                }}
+              >
+                <div>
+                  <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
+                    Office Diary: {unlockedEndings.length}/{allEndings.length} (+{almanacBonus}% Promo)
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
+                    +2% promotion chance per unlocked ending
+                  </div>
+                </div>
+                <span
+                  className="pill"
+                  style={{
+                    backgroundColor: '#EEF0FF',
+                    color: '#5B6CFF',
+                    fontSize: '0.68rem',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  PASSIVE
+                </span>
+              </div>
+            </div>
+
+            {/* Progress Rows */}
+            <div className="card" style={{ padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              {[
+                { label: 'Sanity (Health)', val: stats.sanity, color: '#2EC4B6' },
+                { label: 'Office Politics', val: stats.politics, color: '#B8B5FF' },
+                { label: 'Boss Favor', val: stats.bossFavor, color: '#5B6CFF' },
+              ].map((item) => (
+                <div key={item.label}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      marginBottom: '0.25rem',
+                    }}
+                  >
+                    <span className="font-heading" style={{ fontSize: '0.78rem', color: '#2B2D42' }}>
+                      {item.label}
+                    </span>
+                    <span className="font-heading" style={{ fontSize: '0.78rem', color: '#8D99AE' }}>
+                      {item.val}/100
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      height: '10px',
+                      backgroundColor: '#F3E9DC',
+                      borderRadius: '999px',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${item.val}%`,
+                        backgroundColor: item.color,
+                        borderRadius: '999px',
+                        transition: 'width 0.3s ease',
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {canAttemptPromotion && nextRank && (
+              <button
+                type="button"
+                className="btn btn-mint"
+                onClick={() => {
+                  attemptPromotion();
+                  setIsSkillOpen(false);
+                }}
+              >
+                Attempt Promotion ({promotionChance}%)
+              </button>
+            )}
+
+            <div
+              style={{
+                paddingTop: '0.45rem',
+                borderTop: '1px solid rgba(43, 45, 66, 0.08)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '0.45rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                style={{
+                  backgroundColor: '#EEF0FF',
+                  color: '#3F4BD8',
+                }}
+                onClick={() => {
+                  setIsSkillOpen(false);
+                  openTutorial();
+                }}
+              >
+                Tutorial
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${tutorialEnabled ? 'btn-mint' : 'btn-ghost'}`}
+                onClick={toggleTutorialEnabled}
+              >
+                Auto-Show: {tutorialEnabled ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-coral"
+                onClick={handleResetProgress}
+              >
+                Reset Progress
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {phase === 'ending' && activeEnding && (
+        <EndingModal
+          ending={activeEnding}
+          day={day}
+          currentRank={currentRank}
+          walletBdt={stats.walletBdt}
+          unlockedCount={unlockedEndings.length}
+          totalEndings={allEndings.length}
+          triggerCount={endingTriggerCounts[activeEnding.id] ?? 1}
+          onPlayAgain={restartGame}
+          onOpenAlmanac={() => setIsAlmanacOpen(true)}
+          onGoTitle={goToTitle}
+        />
+      )}
+
+      {isAlmanacOpen && (
+        <AlmanacModal
+          allEndings={allEndings}
+          unlockedEndings={unlockedEndings}
+          endingTriggerCounts={endingTriggerCounts}
+          onClose={() => setIsAlmanacOpen(false)}
+        />
+      )}
+
+      {isTutorialOpen && (
+        <TutorialModal
+          tutorialEnabled={tutorialEnabled}
+          onClose={() => closeTutorial(true)}
+          onToggleTutorialEnabled={toggleTutorialEnabled}
+        />
+      )}
+
+      {/* Promotion Cutscene Overlay */}
+      {promotionSequence.phase !== 'idle' && (
+        <div
+          className={`promo-cutscene-overlay ${
+            promotionSequence.phase === 'flashing'
+              ? 'promo-flash-overlay'
+              : promotionSequence.phase === 'blackout'
+              ? 'promo-blackout-overlay'
+              : ''
+          }`}
+          style={
+            promotionSequence.phase === 'promoted' ||
+            promotionSequence.phase === 'not_promoted' ||
+            promotionSequence.phase === 'fired'
+              ? { backgroundColor: 'rgba(27, 29, 46, 0.92)', backdropFilter: 'blur(6px)' }
+              : undefined
+          }
+          role="dialog"
+          aria-modal="true"
+        >
+          {promotionSequence.phase === 'promoted' && (
+            <>
+              {Array.from({ length: 18 }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className="confetti-piece"
+                  style={{
+                    left: `${(idx * 5.7) % 100}%`,
+                    backgroundColor: CONFETTI_COLORS[idx % CONFETTI_COLORS.length],
+                    animationDelay: `${(idx % 6) * 0.28}s`,
+                    animationDuration: `${2.1 + (idx % 4) * 0.35}s`,
+                  }}
+                />
+              ))}
+              <div
+                className="card"
+                style={{
+                  width: '100%',
+                  maxWidth: '360px',
+                  padding: '1.35rem 1.1rem',
+                  textAlign: 'center',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.85rem',
+                  position: 'relative',
+                  zIndex: 2,
+                }}
+              >
+                <span
+                  className="pill"
+                  style={{
+                    alignSelf: 'center',
+                    backgroundColor: '#E6F9F7',
+                    color: '#1E9E92',
+                  }}
+                >
+                  Appraisal Passed
+                </span>
+                <h2
+                  className="font-heading"
+                  style={{
+                    margin: 0,
+                    fontSize: '1.45rem',
+                    lineHeight: 1.2,
+                    color: '#1E9E92',
+                  }}
+                >
+                  You Are Promoted!
+                </h2>
+                <div className="card-inset" style={{ padding: '0.85rem' }}>
+                  <div
+                    className="font-heading"
+                    style={{ fontSize: '1.1rem', fontWeight: 700, color: '#2B2D42' }}
+                  >
+                    {promotionSequence.newRankTitle}
+                  </div>
+                  {promotionSequence.newSalaryBdt !== undefined && (
+                    <div
+                      className="font-heading"
+                      style={{
+                        fontSize: '0.92rem',
+                        color: '#5B6CFF',
+                        marginTop: '0.25rem',
+                      }}
+                    >
+                      Salary: ৳{promotionSequence.newSalaryBdt.toLocaleString()}/mo
+                    </div>
+                  )}
+                  {promotionSequence.promotionBonusBdt !== undefined &&
+                    promotionSequence.promotionBonusBdt > 0 && (
+                      <div
+                        className="pill"
+                        style={{
+                          marginTop: '0.5rem',
+                          backgroundColor: '#FFF8E1',
+                          color: '#D97706',
+                          border: '1px solid rgba(255, 193, 69, 0.55)',
+                          fontSize: '0.84rem',
+                          padding: '0.28rem 0.75rem',
+                          display: 'inline-flex',
+                        }}
+                      >
+                        Promotion Bonus: +৳{promotionSequence.promotionBonusBdt.toLocaleString()}
+                      </div>
+                    )}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-mint"
+                  onClick={dismissPromotionSequence}
+                >
+                  Continue
+                </button>
+              </div>
+            </>
+          )}
+
+          {promotionSequence.phase === 'not_promoted' && (
+            <div
+              className="card"
+              style={{
+                width: '100%',
+                maxWidth: '360px',
+                padding: '1.35rem 1.1rem',
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem',
+              }}
+            >
+              <span
+                className="pill"
+                style={{
+                  alignSelf: 'center',
+                  backgroundColor: '#FFF8E1',
+                  color: '#D97706',
+                }}
+              >
+                Appraisal Failed
+              </span>
+              <h2
+                className="font-heading"
+                style={{
+                  margin: 0,
+                  fontSize: '1.4rem',
+                  lineHeight: 1.2,
+                  color: '#D97706',
+                }}
+              >
+                Not Promoted
+              </h2>
+              <div
+                className="card-inset"
+                style={{
+                  padding: '0.8rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.45rem',
+                  alignItems: 'center',
+                }}
+              >
+                <p style={{ margin: 0, fontSize: '0.94rem', color: '#8D99AE', fontWeight: 600 }}>
+                  Better luck next appraisal.
+                </p>
+                {promotionSequence.resistedNotice && (
+                  <span
+                    className="pill"
+                    style={{
+                      backgroundColor: '#E6F9F7',
+                      color: '#0F766E',
+                      border: '1px solid rgba(46, 196, 182, 0.35)',
+                      fontSize: '0.78rem',
+                      padding: '0.24rem 0.7rem',
+                    }}
+                  >
+                    {promotionSequence.resistedNotice}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="btn btn-sunny"
+                onClick={dismissPromotionSequence}
+              >
+                Continue
+              </button>
+            </div>
+          )}
+
+          {promotionSequence.phase === 'fired' && (
+            <div
+              className="card"
+              style={{
+                width: '100%',
+                maxWidth: '360px',
+                padding: '1.35rem 1.1rem',
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem',
+                backgroundColor: '#FFF7EC',
+              }}
+            >
+              <div
+                className="stamp-slam font-heading"
+                style={{
+                  alignSelf: 'center',
+                  border: '4px solid #FF6B6B',
+                  borderRadius: '12px',
+                  backgroundColor: '#FFF0F0',
+                  color: '#FF6B6B',
+                  padding: '0.4rem 1rem',
+                  fontSize: '1.4rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  boxShadow: '0 4px 12px rgba(255, 107, 107, 0.25)',
+                }}
+              >
+                FIRED!
+              </div>
+              <div
+                className="card-inset"
+                style={{ padding: '0.8rem', backgroundColor: '#FFF0F0' }}
+              >
+                <p style={{ margin: 0, fontSize: '0.95rem', color: '#B91C1C', fontWeight: 700 }}>
+                  {promotionSequence.firedReason ??
+                    'HR has deactivated your biometric badge.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-coral"
+                onClick={dismissPromotionSequence}
+              >
+                Continue
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* N-1 GitHub Releases Update Modal */}
+      {(isUpdateRequired || isOptionalUpdateVisible) && updateCheck?.release && (
+        <UpdateModal
+          required={isUpdateRequired}
+          currentVersion={updateCheck.currentVersion}
+          release={updateCheck.release}
+          isChecking={isCheckingUpdate}
+          onLater={() => setUpdateDismissed(true)}
+          onSkipVersion={() => {
+            if (updateCheck.release) {
+              setSkippedVersion(updateCheck.release.version);
+            }
+            setUpdateDismissed(true);
+          }}
+          onRetryCheck={() => {
+            void runUpdateCheck();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;
