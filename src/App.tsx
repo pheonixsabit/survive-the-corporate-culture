@@ -228,7 +228,7 @@ export function App() {
                 boxShadow: '0 3px 10px rgba(46, 196, 182, 0.28)',
               }}
             >
-              Bangladesh Edition • v6.0.0 • {totalRanks} Ranks
+              Bangladesh Edition • v6.1.0 • {totalRanks} Ranks
             </span>
             <h1
               className="font-heading"
@@ -730,218 +730,136 @@ export function App() {
                 Day {day}: {lastNotice}
               </div>
             )}
-          </div>
 
-          {/* Active Work Progress Card */}
-          {dayPhase === 'workday' && activeTapTask && (
-            <div
-              className="card"
-              style={{
-                margin: '0 0.55rem 0.5rem',
-                padding: '0.65rem 0.8rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.45rem',
-                backgroundColor: '#FFFFFF',
-                border: '1.5px solid rgba(91, 108, 255, 0.25)',
-                boxShadow: '0 -4px 18px rgba(43, 45, 66, 0.12)',
-                flexShrink: 0,
-              }}
-            >
+            {/* Minimal Floating Active Task Bar (never shrinks office stage) */}
+            {dayPhase === 'workday' && activeTapTask && (
               <div
                 style={{
+                  position: 'absolute',
+                  left: '0.5rem',
+                  right: '0.5rem',
+                  bottom: '0.45rem',
+                  padding: '0.42rem 0.6rem',
+                  borderRadius: '12px',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.5rem',
-                }}
-              >
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                    <span
-                      className="pill"
-                      style={{
-                        backgroundColor:
-                          activeTapTask.category === 'heavy'
-                            ? '#FFF0F0'
-                            : activeTapTask.category === 'medium'
-                            ? '#FFF8E1'
-                            : '#E6F9F7',
-                        color:
-                          activeTapTask.category === 'heavy'
-                            ? '#DC4B4B'
-                            : activeTapTask.category === 'medium'
-                            ? '#D97706'
-                            : '#1E9E92',
-                        fontSize: '0.66rem',
-                        padding: '2px 7px',
-                      }}
-                    >
-                      {activeTapTask.categoryLabel}
-                    </span>
-                    <span
-                      className="font-heading"
-                      style={{
-                        fontSize: '0.88rem',
-                        fontWeight: 700,
-                        color: '#2B2D42',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {activeTapTask.title}
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: '#8D99AE', fontWeight: 700, marginTop: '2px' }}>
-                    Assigned by {activeTapTask.assignedBy} • +{activeTapTask.xpReward} XP
-                  </div>
-                </div>
-                <span
-                  className="pill"
-                  style={{
-                    backgroundColor: shiftMinutes < 480 ? '#E6F9F7' : '#FFF0F0',
-                    color: shiftMinutes < 480 ? '#1E9E92' : '#DC4B4B',
-                    fontSize: '0.7rem',
-                    flexShrink: 0,
-                  }}
-                >
-                  {Math.min(activeTapTask.pointsRequired, Math.floor(activeTapTask.pointsDone))} / {activeTapTask.pointsRequired} pts
-                </span>
-              </div>
-
-              <div
-                style={{
-                  height: '10px',
-                  backgroundColor: '#F3E9DC',
-                  borderRadius: '999px',
-                  overflow: 'hidden',
+                  flexDirection: 'column',
+                  gap: '0.3rem',
+                  backgroundColor: 'rgba(255, 255, 255, 0.93)',
+                  backdropFilter: 'blur(6px)',
+                  border: '1.5px solid rgba(91, 108, 255, 0.25)',
+                  boxShadow: '0 6px 18px rgba(43, 45, 66, 0.18)',
+                  zIndex: 4,
                 }}
               >
                 <div
                   style={{
-                    height: '100%',
-                    width: `${Math.min(
-                      100,
-                      Math.round((activeTapTask.pointsDone / activeTapTask.pointsRequired) * 100)
-                    )}%`,
-                    background:
-                      shiftMinutes < 480
-                        ? 'linear-gradient(90deg, #5B6CFF 0%, #2EC4B6 100%)'
-                        : 'linear-gradient(90deg, #FFC145 0%, #FF6B6B 100%)',
-                    borderRadius: '999px',
-                    transition: 'width 0.18s linear',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    minWidth: 0,
                   }}
-                />
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.45rem',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                >
                   <span
                     className="pill"
                     style={{
-                      backgroundColor: '#EEF0FF',
-                      color: '#3F4BD8',
-                      fontSize: '0.68rem',
-                      padding: '2px 8px',
+                      backgroundColor:
+                        activeTapTask.category === 'heavy'
+                          ? '#FFF0F0'
+                          : activeTapTask.category === 'medium'
+                          ? '#FFF8E1'
+                          : '#E6F9F7',
+                      color:
+                        activeTapTask.category === 'heavy'
+                          ? '#DC4B4B'
+                          : activeTapTask.category === 'medium'
+                          ? '#D97706'
+                          : '#1E9E92',
+                      fontSize: '0.62rem',
+                      padding: '1px 6px',
+                      flexShrink: 0,
                     }}
                   >
-                    Speed: {workSpeed} pt/s
+                    {activeTapTask.category === 'heavy'
+                      ? 'H'
+                      : activeTapTask.category === 'medium'
+                      ? 'M'
+                      : 'L'}
+                  </span>
+                  <span
+                    className="font-heading"
+                    style={{
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      color: '#2B2D42',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    {activeTapTask.title}
                   </span>
                   <span
                     className="pill"
                     style={{
-                      backgroundColor: '#FFF8E1',
-                      color: '#D97706',
-                      fontSize: '0.68rem',
-                      padding: '2px 8px',
+                      backgroundColor: shiftMinutes < 480 ? '#E6F9F7' : '#FFF0F0',
+                      color: shiftMinutes < 480 ? '#1E9E92' : '#DC4B4B',
+                      fontSize: '0.62rem',
+                      padding: '1px 6px',
+                      flexShrink: 0,
                     }}
                   >
-                    Pay: +৳{activeTapTask.moneyReward.toLocaleString()}
+                    {Math.min(activeTapTask.pointsRequired, Math.floor(activeTapTask.pointsDone))}/{activeTapTask.pointsRequired}
                   </span>
-                  <span
+                  <button
+                    type="button"
                     className="pill"
+                    onClick={() => setIsSkillOpen(true)}
+                    title={`Speed ${workSpeed} pt/s • +৳${activeTapTask.moneyReward.toLocaleString()} • +${activeTapTask.xpReward} XP`}
                     style={{
                       backgroundColor:
                         taskQueue.length >= maxQueueSize ? '#FFF0F0' : '#EEF0FF',
                       color:
                         taskQueue.length >= maxQueueSize ? '#DC4B4B' : '#3F4BD8',
-                      fontSize: '0.68rem',
-                      padding: '2px 8px',
-                    }}
-                  >
-                    Queue: {taskQueue.length}/{maxQueueSize}
-                  </span>
-                </div>
-
-                {!isMaxWorkSpeed || !isMaxQueueSize ? (
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-primary"
-                    onClick={() => setIsSkillOpen(true)}
-                    style={{ flexShrink: 0 }}
-                  >
-                    Speed / Queue
-                  </button>
-                ) : (
-                  <span
-                    className="pill"
-                    style={{
-                      backgroundColor: '#E6F9F7',
-                      color: '#1E9E92',
-                      fontSize: '0.68rem',
+                      border: 'none',
+                      fontSize: '0.62rem',
+                      padding: '1px 6px',
+                      cursor: 'pointer',
                       flexShrink: 0,
                     }}
                   >
-                    MAX Speed &amp; Queue
-                  </span>
-                )}
-              </div>
+                    Q {taskQueue.length}/{maxQueueSize}
+                  </button>
+                </div>
 
-              {taskQueue.length > 1 && (
                 <div
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.3rem',
-                    flexWrap: 'wrap',
-                    paddingTop: '0.2rem',
-                    borderTop: '1px dashed rgba(43, 45, 66, 0.12)',
+                    height: '6px',
+                    backgroundColor: '#F3E9DC',
+                    borderRadius: '999px',
+                    overflow: 'hidden',
                   }}
                 >
-                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#8D99AE' }}>
-                    Paused Tasks:
-                  </span>
-                  {taskQueue.slice(1).map((qt, i) => (
-                    <span
-                      key={`${qt.deskId}-${i}`}
-                      className="pill"
-                      style={{
-                        backgroundColor: '#FFF7EC',
-                        color: '#2B2D42',
-                        border: '1px solid rgba(43, 45, 66, 0.14)',
-                        fontSize: '0.65rem',
-                        padding: '1px 7px',
-                      }}
-                    >
-                      #{i + 2} {qt.categoryLabel.replace(' Task', '')} • {qt.assignedBy}
-                      {qt.pointsDone > 0
-                        ? ` (${Math.floor(qt.pointsDone)}/${qt.pointsRequired})`
-                        : ''}
-                    </span>
-                  ))}
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${Math.min(
+                        100,
+                        Math.round((activeTapTask.pointsDone / activeTapTask.pointsRequired) * 100)
+                      )}%`,
+                      background:
+                        shiftMinutes < 480
+                          ? 'linear-gradient(90deg, #5B6CFF 0%, #2EC4B6 100%)'
+                          : 'linear-gradient(90deg, #FFC145 0%, #FF6B6B 100%)',
+                      borderRadius: '999px',
+                      transition: 'width 0.18s linear',
+                    }}
+                  />
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
 
           {/* Bottom 4-Tile Dock */}
           <nav className="bottom-dock" aria-label="Office Actions">

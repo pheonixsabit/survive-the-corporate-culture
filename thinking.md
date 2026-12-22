@@ -614,3 +614,22 @@
 3. Create and push annotated tag `v6.0.0`.
 4. Publish the GitHub Release `v6.0.0` with `SurviveTheCorporateCulture-6.0.0.apk` (if `gh` is available & authenticated), otherwise give exact manual release instructions.
 5. Update `changelog.md`.
+
+
+## [2026-12-23 00:53:00 +06:00]
+**Intent:** Prevent the active task management bar and bottom taskbar dock from shrinking the office background art by converting the active task bar into a minimal floating bottom overlay and tightening the dock padding.
+**Planned Approach:**
+1. Move the Active Work Progress Card inside the `position: 'relative'` stage container in `src/App.tsx` so it floats over the bottom of `<PixelStage />` without shrinking it.
+2. Compress the active task card to a minimal single-row header + slim 6px progress bar (~46px tall), replacing the tall multi-row pills and wrapping paused-tasks list with a compact clickable queue pill (`Q x/y`).
+3. Slightly trim `.bottom-dock` vertical padding in `src/index.css` for maximum stage visibility.
+4. Verify with `npx.cmd tsc --noEmit` and `npm.cmd run build`, then update `changelog.md`.
+
+
+## [2026-12-23 00:54:00 +06:00]
+**Intent:** Bump the minimal floating task bar + slimmer dock update to `v6.1.0` (`versionCode 10`), compile/verify the signed release APK, and commit/tag/push `v6.1.0` to Git.
+**Planned Approach:**
+1. Update version strings across `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md` to `6.1.0` (`versionCode 10`).
+2. Run `npm.cmd run build` and `npx.cmd cap sync android`.
+3. Compile signed release APK via `gradlew.bat assembleRelease`, copy to `SurviveTheCorporateCulture-6.1.0.apk` and `SurviveTheCorporateCulture.apk`, verify via `aapt2` and `apksigner`.
+4. Commit, tag `v6.1.0`, and push to `origin main` and `origin v6.1.0`.
+5. Update `changelog.md`.

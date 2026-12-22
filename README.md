@@ -7,7 +7,7 @@ Built with **React 18**, **TypeScript**, **Vite**, **Web Audio**, and **Capacito
 ## Play & Download
 
 - **Play in Browser (GitHub Pages):** https://pheonixsabit.github.io/survive-the-corporate-culture/
-- **Android APK (`v6.0.0`, `versionCode 9`):** Grab the latest signed `.apk` from [GitHub Releases](https://github.com/pheonixsabit/survive-the-corporate-culture/releases/latest).
+- **Android APK (`v6.1.0`, `versionCode 10`):** Grab the latest signed `.apk` from [GitHub Releases](https://github.com/pheonixsabit/survive-the-corporate-culture/releases/latest).
 - **Progress Preservation:** Installing a newer signed APK directly over an older version preserves your Wallet, Skill upgrades, Office Diary, Resistance Log, and company history.
 
 ## Update Policy (N-1)

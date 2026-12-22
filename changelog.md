@@ -678,3 +678,18 @@
 - Modified `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md` to `6.0.0` (`versionCode 9`).
 - Built signed release APK via `gradlew.bat assembleRelease` (`2,782,528` bytes, SHA-256 `110B7BD4B3BDCD02BBA7EAE8A2C9B54B549855416A69A50BEB9CD3B3179E09A1`).
 - Verified via `aapt2` (`com.bdcorp.survive`, `versionCode='9'`, `versionName='6.0.0'`, `targetSdkVersion:'37'`, only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) and `apksigner` (`Verifies`, `v1: false`, `v2: true`, `v3: true`).
+
+
+## [2026-12-23 00:44:30 +06:00]
+**Summary:** Committed and pushed `v6.0.0` release bump (`a11c4f7`) and pushed annotated tag `v6.0.0`. `gh` CLI is not installed locally, so ready-to-publish GitHub Release instructions were provided with `SurviveTheCorporateCulture-6.0.0.apk`.
+**Changes:**
+- Pushed `40ecc9e..a11c4f7` (`main -> main`) and tag `v6.0.0` to `https://github.com/pheonixsabit/survive-the-corporate-culture.git`.
+
+
+## [2026-12-23 00:56:00 +06:00]
+**Summary:** Released `v6.1.0` (`versionCode 10`) with a minimal floating active task bar and slimmer bottom dock so the office background stays full-size during active tasks. Built/verified signed APK and prepared commit + `v6.1.0` tag push.
+**Changes:**
+- Modified `G:\game c2\src\App.tsx`: Moved the Active Work Progress Bar inside the relative stage container as a slim floating bottom overlay (~46px tall, single-line header + clickable `Q x/y` pill + 6px progress bar) so it never shrinks `<PixelStage />`.
+- Modified `G:\game c2\src\index.css`: Tightened `.bottom-dock` and `.dock-tile` vertical padding for more office stage breathing room.
+- Bumped version to `6.1.0` (`versionCode 10`) in `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+- Built & verified signed APK `SurviveTheCorporateCulture-6.1.0.apk` / `SurviveTheCorporateCulture.apk` (`2,782,304` bytes, SHA-256 `87B22F8FC74D176BC01336392D568C3216237CEA82B506CB46EA8ED4FFF8BF36`, `v2`/`v3` verified).
