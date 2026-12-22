@@ -533,3 +533,9 @@
 **Planned Approach:**
 1. Replace the `actions/checkout@v5` step in `.github/workflows/deploy-pages.yml` with a shell step that initializes a `sha256` repo and shallow-fetches `refs/heads/main`.
 2. Commit and push to `origin/main` to trigger a clean GitHub Pages deploy, and log in `changelog.md`.
+
+## [2026-12-22 23:51:40 +06:00]
+**Intent:** Fix the GitHub Actions TypeScript build failure caused by unanchored `data/` in `.gitignore` excluding `src/data/`.
+**Planned Approach:**
+1. Change `data/` to `/data/` in `.gitignore` so only the root `data/` folder is ignored and `src/data/` is tracked.
+2. Stage `src/data/` and `.gitignore`, commit, and push to `origin/main`.

@@ -624,3 +624,9 @@
 **Summary:** Replaced `actions/checkout@v5` in `.github/workflows/deploy-pages.yml` with explicit `git init --object-format=sha256` shallow fetch to fix `mismatched algorithms: client sha1; server sha256`.
 **Changes:**
 - Modified `.github/workflows/deploy-pages.yml`: Used explicit `git init --object-format=sha256 -b main` + shallow fetch of `refs/heads/main`.
+
+## [2026-12-22 23:51:55 +06:00]
+**Summary:** Fixed `.gitignore` (`data/` -> `/data/`) so `src/data/*.ts` modules are tracked on GitHub and the GitHub Pages build passes.
+**Changes:**
+- Modified `.gitignore`: Anchored `data/` to `/data/` so root `data/` remains ignored while `src/data/` is committed.
+- Committed all `src/data/*.ts` files and pushed to `origin/main`.
