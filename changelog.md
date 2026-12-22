@@ -619,3 +619,8 @@
 **Summary:** Bumped GitHub Pages workflow Node.js version from `22` to `24`.
 **Changes:**
 - Modified `.github/workflows/deploy-pages.yml`: Set `node-version: '24'`.
+
+## [2026-12-22 23:49:25 +06:00]
+**Summary:** Replaced `actions/checkout@v5` in `.github/workflows/deploy-pages.yml` with explicit `git init --object-format=sha256` shallow fetch to fix `mismatched algorithms: client sha1; server sha256`.
+**Changes:**
+- Modified `.github/workflows/deploy-pages.yml`: Used explicit `git init --object-format=sha256 -b main` + shallow fetch of `refs/heads/main`.

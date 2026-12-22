@@ -18,10 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: refs/heads/main
+      - name: Checkout (SHA-256 repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 -b main
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin refs/heads/main
+          git checkout --force FETCH_HEAD
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

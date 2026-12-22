@@ -527,3 +527,9 @@
 **Planned Approach:**
 1. Update `node-version` from `'22'` to `'24'` in `.github/workflows/deploy-pages.yml`.
 2. Commit and push to `origin/main`, then log in `changelog.md`.
+
+## [2026-12-22 23:49:10 +06:00]
+**Intent:** Fix `mismatched algorithms: client sha1; server sha256` in GitHub Actions by replacing `actions/checkout@v5` with an explicit `git init --object-format=sha256` shallow fetch of `main`.
+**Planned Approach:**
+1. Replace the `actions/checkout@v5` step in `.github/workflows/deploy-pages.yml` with a shell step that initializes a `sha256` repo and shallow-fetches `refs/heads/main`.
+2. Commit and push to `origin/main` to trigger a clean GitHub Pages deploy, and log in `changelog.md`.
