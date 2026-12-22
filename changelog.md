@@ -630,3 +630,8 @@
 **Changes:**
 - Modified `.gitignore`: Anchored `data/` to `/data/` so root `data/` remains ignored while `src/data/` is committed.
 - Committed all `src/data/*.ts` files and pushed to `origin/main`.
+
+## [2026-12-22 23:53:55 +06:00]
+**Summary:** Upgraded GitHub Actions in `.github/workflows/deploy-pages.yml` to Node 24-native versions to clear the Node.js 20 deprecation warnings.
+**Changes:**
+- Modified `.github/workflows/deploy-pages.yml`: `actions/setup-node@v5`, `actions/upload-pages-artifact@v4`, and `actions/deploy-pages@v5`.

@@ -539,3 +539,9 @@
 **Planned Approach:**
 1. Change `data/` to `/data/` in `.gitignore` so only the root `data/` folder is ignored and `src/data/` is tracked.
 2. Stage `src/data/` and `.gitignore`, commit, and push to `origin/main`.
+
+## [2026-12-22 23:53:40 +06:00]
+**Intent:** Clear the Node.js 20 deprecation warnings in `.github/workflows/deploy-pages.yml` by bumping GitHub Actions to Node 24-native versions.
+**Planned Approach:**
+1. Upgrade `actions/setup-node@v4` -> `v5`, `actions/upload-pages-artifact@v3` -> `v4`, and `actions/deploy-pages@v4` -> `v5` in `.github/workflows/deploy-pages.yml`.
+2. Commit and push to `origin/main`, then log in `changelog.md`.
