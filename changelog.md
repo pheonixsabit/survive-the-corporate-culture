@@ -664,3 +664,17 @@
 **Summary:** Fixed Level 0 Interview layout so the background `PixelStage` no longer shrinks/squishes, turning the interview question card into a floating bottom sheet that smoothly drops out when a choice is pressed. Verified with `tsc` + Vite web build only; no APK compiled and no git push performed.
 **Changes:**
 - Modified `G:\game c2\src\App.tsx`: Removed the fixed `175px` preview container in `phase === 'interview'`, expanded `<PixelStage />` to fill the full stage (`flex: 1`, `minHeight: 0`, `position: 'relative'`), floated the interview question/choices card over the bottom of the stage with soft blur and shadow, and added a 190ms drop-out slide animation (`isInterviewDropping`) before advancing via `selectInterviewChoice()`.
+
+
+## [2026-12-23 00:38:00 +06:00]
+**Summary:** Committed and pushed v6 preview updates (`40ecc9e`) to `origin main` for web verification on GitHub Pages; no APK compiled yet.
+**Changes:**
+- Pushed `8d7e8ae..40ecc9e` (`main -> main`) to `https://github.com/pheonixsabit/survive-the-corporate-culture.git`.
+
+
+## [2026-12-23 00:43:00 +06:00]
+**Summary:** Bumped version to `v6.0.0` (`versionCode 9`), rebuilt web bundle, synced Capacitor Android, and compiled/verified the signed release APK (`SurviveTheCorporateCulture-6.0.0.apk` and `SurviveTheCorporateCulture.apk`).
+**Changes:**
+- Modified `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md` to `6.0.0` (`versionCode 9`).
+- Built signed release APK via `gradlew.bat assembleRelease` (`2,782,528` bytes, SHA-256 `110B7BD4B3BDCD02BBA7EAE8A2C9B54B549855416A69A50BEB9CD3B3179E09A1`).
+- Verified via `aapt2` (`com.bdcorp.survive`, `versionCode='9'`, `versionName='6.0.0'`, `targetSdkVersion:'37'`, only `INTERNET` + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) and `apksigner` (`Verifies`, `v1: false`, `v2: true`, `v3: true`).

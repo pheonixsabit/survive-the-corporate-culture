@@ -594,3 +594,23 @@
 2. Stage the modified/added source and log files (respecting `.gitignore`).
 3. Commit with a clear message describing the v6 web preview updates and push to `origin main`.
 4. Confirm clean working tree and updated `changelog.md`.
+
+
+## [2026-12-23 00:40:30 +06:00]
+**Intent:** Bump the app version to `v6.0.0` (`versionCode 9`), build the web bundle, sync Capacitor Android, and compile the signed release APK (`SurviveTheCorporateCulture-6.0.0.apk` and `SurviveTheCorporateCulture.apk`).
+**Planned Approach:**
+1. Read and update version strings across `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+2. Run `npx.cmd tsc --noEmit && npm.cmd run build`.
+3. Run `npx.cmd cap sync android`.
+4. Compile release APK via `android\gradlew.bat assembleRelease` and copy the signed APK to `SurviveTheCorporateCulture-6.0.0.apk` and `SurviveTheCorporateCulture.apk`.
+5. Verify APK metadata/signature/SHA-256 and update `changelog.md`.
+
+
+## [2026-12-23 00:43:30 +06:00]
+**Intent:** Release `v6.0.0` by committing and pushing the version bump to `origin main`, tagging and pushing `v6.0.0`, and publishing the GitHub Release with `SurviveTheCorporateCulture-6.0.0.apk` attached.
+**Planned Approach:**
+1. Check `git status` and whether `gh` CLI is installed and authenticated.
+2. Commit and push the `v6.0.0` version-bump files + logs to `origin main`.
+3. Create and push annotated tag `v6.0.0`.
+4. Publish the GitHub Release `v6.0.0` with `SurviveTheCorporateCulture-6.0.0.apk` (if `gh` is available & authenticated), otherwise give exact manual release instructions.
+5. Update `changelog.md`.
