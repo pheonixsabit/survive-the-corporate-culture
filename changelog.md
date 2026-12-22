@@ -635,3 +635,32 @@
 **Summary:** Upgraded GitHub Actions in `.github/workflows/deploy-pages.yml` to Node 24-native versions to clear the Node.js 20 deprecation warnings.
 **Changes:**
 - Modified `.github/workflows/deploy-pages.yml`: `actions/setup-node@v5`, `actions/upload-pages-artifact@v4`, and `actions/deploy-pages@v5`.
+
+## [2026-12-23 00:07:10 +06:00]
+**Summary:** Created the local handover document `hand over/v4 to 5.1 hand over.md` covering all changes, security audit fixes (`V5-01`–`V5-05`), GitHub SHA-256 repo setup, GitHub Pages deployment, and verified `v5.1.0` release artifacts.
+**Changes:**
+- Created `hand over/v4 to 5.1 hand over.md` (gitignored, stays strictly local).
+
+
+## [2026-12-23 00:15:30 +06:00]
+**Summary:** Implemented v6 onboarding/UX polish changes (faster intro slideshow, need-to-know role-based tutorial popups, shorter witty interview questions across all 3 pools, and automatic non-popup company intro). Verified with `tsc` + Vite web build only; no APK compiled and no git push performed.
+**Changes:**
+- Modified `G:\game c2\src\components\IntroSlideshow.tsx`: Sped up slideshow from 2.0s/slide (8s total) to 1.25s/slide (5s total) with slightly snappier slide animation (`0.24s`).
+- Modified `G:\game c2\src\components\TutorialModal.tsx`: Added need-to-know single-card milestone mode (`interview`, `intern_basics`, `first_promotion`, `am_leadership`, `manager_leadership`, `exec_row`) with interactive tap demo on Intern Basics, `Auto-Tips: ON/OFF` toggle, and optional `Full Guide` button; kept full 7-step guide accessible manually.
+- Modified `G:\game c2\src\engine\useGameEngine.ts`: Added persistent milestone tracking (`survive_corp_bd_tutorial_milestones_v1`), replaced full-tutorial dump at interview start with contextual need-to-know triggers at interview start, Day 1 workday start, and promotions (`first_promotion`, `am_leadership`, `manager_leadership`, `exec_row`); made Day 1 company intro automatic via notice banner (no blocking `onboarding` dialogue popup); cleared milestone key in `resetProgression()`.
+- Modified `G:\game c2\src\App.tsx`: Passed `activeTutorialMilestone` and `openFullTutorialGuide` into `<TutorialModal />`.
+- Modified `G:\game c2\src\data\scenarios.ts`, `G:\game c2\src\data\factualInterviews.ts`, `G:\game c2\src\data\ethicalInterviews.ts`: Rewrote all interview questions and choice labels to be short, punchy, and witty while keeping IDs, rewards, effects, and factual/ethical pass-fail logic intact.
+
+
+## [2026-12-23 00:31:30 +06:00]
+**Summary:** Implemented the 6:00 PM uniform 3-way end-of-day randomizer (leave at 6:00 PM, stay to 7:00 PM, or stay to 8:00 PM) plus 6 rigid time-valuing companies that exit at 6:00 PM sharp except on rare emergencies with overtime compensation. Verified with `tsc` + Vite web build only; no APK compiled and no git push performed.
+**Changes:**
+- Created `G:\game c2\src\data\overtimeEvents.ts`: Added strict uniform 3-way `rollSixPmOutcome()` (`'leave_6pm' | 'stay_7pm' | 'stay_8pm'`) and `buildOvertimeScenario()` supporting standard/forced 7:00 PM (+1 hr) and 8:00 PM (+2 hrs) overtime popups plus rigid-company paid emergency variants (`+৳500` for 1 hr, `+৳1,000` for 2 hrs, zero penalty to decline).
+- Modified `G:\game c2\src\engine\useGameEngine.ts`: Added persistent 6-company rigid time-valuing set (`survive_corp_bd_time_rigid_companies_v1`, always includes Heaven company `co_chayapoth_heaven`, excludes Hell company `co_kironmala_hell`, prefers factual merit companies), raised `formatShiftTime()` clamp from `540` to `660` (8:00 PM), extracted `finishDayToNextMorning()` and `triggerSixPmEndOfDay()`, wired both the 6:00 PM clock tick and early task-completion trigger to the new randomizer, and cleared the new storage key in `resetProgression()`.
+- Modified `G:\game c2\src\components\HudBar.tsx`: Updated late-shift clock highlight regex to include 7:00 PM and 8:00 PM (`/^(5|6|7|8):/`).
+
+
+## [2026-12-23 00:36:00 +06:00]
+**Summary:** Fixed Level 0 Interview layout so the background `PixelStage` no longer shrinks/squishes, turning the interview question card into a floating bottom sheet that smoothly drops out when a choice is pressed. Verified with `tsc` + Vite web build only; no APK compiled and no git push performed.
+**Changes:**
+- Modified `G:\game c2\src\App.tsx`: Removed the fixed `175px` preview container in `phase === 'interview'`, expanded `<PixelStage />` to fill the full stage (`flex: 1`, `minHeight: 0`, `position: 'relative'`), floated the interview question/choices card over the bottom of the stage with soft blur and shadow, and added a 190ms drop-out slide animation (`isInterviewDropping`) before advancing via `selectInterviewChoice()`.

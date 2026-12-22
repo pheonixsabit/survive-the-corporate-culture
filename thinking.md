@@ -545,3 +545,52 @@
 **Planned Approach:**
 1. Upgrade `actions/setup-node@v4` -> `v5`, `actions/upload-pages-artifact@v3` -> `v4`, and `actions/deploy-pages@v4` -> `v5` in `.github/workflows/deploy-pages.yml`.
 2. Commit and push to `origin/main`, then log in `changelog.md`.
+
+## [2026-12-23 00:06:44 +06:00]
+**Intent:** Create a comprehensive handover document covering all changes, security audit fixes, GitHub publishing, GitHub Pages deployment, and verified release artifacts from `v4.0.0` to `v5.1.0`.
+**Planned Approach:**
+1. Write `G:\game c2\hand over\v4 to 5.1 hand over.md` (local-only, gitignored).
+2. Log completion in `G:\game c2\changelog.md`.
+
+
+## [2026-12-23 00:12:00 +06:00]
+**Intent:** Implement the v6 polish changes (faster intro slideshow, need-to-know role-based tutorial popups, tighter witty interview questions, and automatic non-popup company intro) without compiling an APK or pushing to git.
+**Planned Approach:**
+1. Load context from `G:\game c2\hand over\v4 to 5.1 hand over.md` and inspect `IntroSlideshow.tsx`, `TutorialModal.tsx`, `introEvents.ts`, `scenarios.ts`, `factualInterviews.ts`, `ethicalInterviews.ts`, `useGameEngine.ts`, and `App.tsx`.
+2. Speed up `IntroSlideshow.tsx` slightly so the 4 slides feel brisk and snappy.
+3. Convert `TutorialModal.tsx` and tutorial triggers in `useGameEngine.ts` to need-to-know, role-based contextual popups (starting with only Intern basics on career start, then showing leadership/Zzz when promoted to Assistant Manager / Manager, etc., while keeping the full manual guide accessible via the Tutorial button).
+4. Trim and sharpen interview question prompts and choices across `scenarios.ts`, `factualInterviews.ts`, and `ethicalInterviews.ts` into quick, witty questions.
+5. Make company introduction automatic (non-blocking, no modal/dialogue popup event on Day 1) so players go straight into their workday with an automatic banner/notice.
+6. Verify with TypeScript / Vite build (`npm run build` check only—no APK compile, no git push) and update `changelog.md`.
+
+
+## [2026-12-23 00:29:00 +06:00]
+**Intent:** Implement the 6:00 PM end-of-day full randomizer (leave at 6:00 PM, stay to 7:00 PM, or stay to 8:00 PM) with 6 rigid time-valuing companies that normally exit on time and only ask to stay late during emergencies with overtime compensation.
+**Planned Approach:**
+1. Inspect `src/engine/useGameEngine.ts`, `src/data/companies.ts`, `src/types/game.ts`, and `src/components/HudBar.tsx`.
+2. Add `TIME_RIGID_COMPANY_COUNT = 6` persisted in `localStorage` (`survive_corp_bd_time_rigid_companies_v1`), always including `co_chayapoth_heaven` and excluding `co_kironmala_hell` (preferring factual merit companies).
+3. Raise `formatShiftTime()` clamp from `540` (6:00 PM) to `660` (8:00 PM).
+4. Add a uniform 3-way randomizer helper (`rollSixPmOutcome()`): `'leave_6pm' | 'stay_7pm' | 'stay_8pm'` (equal 1/3 each, no biased weights).
+5. Create punchy scenario builders for 7:00 PM (+1 hr) and 8:00 PM (+2 hrs) overtime requests (both standard manager ask/force and rigid-company emergency-with-compensation variants).
+6. Extract `completeWorkdayToNextDay()` in `useGameEngine.ts` so leaving at 6:00 PM directly transitions to Day `day + 1` with salary payout, bankruptcy check, and morning commute roll.
+7. Wire 6:00 PM hit into both the shift clock tick and early task-completion trigger.
+8. Verify with `tsc` + Vite web build only (no APK compile, no git push) and update `changelog.md`.
+
+
+## [2026-12-23 00:34:00 +06:00]
+**Intent:** Fix the Level 0 Interview screen so the background office `PixelStage` renders at full un-squished size and the interview question card floats over it as a bottom window that drops out smoothly when pressed.
+**Planned Approach:**
+1. Inspect `src/components/DialogueBox.tsx` and the interview section of `src/App.tsx`.
+2. Change the `phase === 'interview'` layout in `src/App.tsx` so the `<PixelStage />` container fills the full stage (`flex: 1`, `minHeight: 0`, `position: 'relative'`) without a squished `175px` height.
+3. Float the interview question & choices card over the bottom of the stage (matching `DialogueBox.tsx` styling).
+4. Add a smooth drop-out animation when a choice is pressed (brief ~200ms slide-down/fade before calling `selectInterviewChoice(choice)`), resetting cleanly when the next question appears.
+5. Verify with `npx.cmd tsc --noEmit` and `npm.cmd run build`, then update `changelog.md`.
+
+
+## [2026-12-23 00:37:00 +06:00]
+**Intent:** Stage, commit, and push the v6 updates (faster intro, role-based need-to-know tutorial, shorter witty interviews, automatic company intro, 6 PM uniform overtime randomizer, and floating interview question window) to `origin main` so the user can verify on the live web build before compiling an APK.
+**Planned Approach:**
+1. Check `git status`, branch, and remote in `G:\game c2`.
+2. Stage the modified/added source and log files (respecting `.gitignore`).
+3. Commit with a clear message describing the v6 web preview updates and push to `origin main`.
+4. Confirm clean working tree and updated `changelog.md`.

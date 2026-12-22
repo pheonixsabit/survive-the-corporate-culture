@@ -77,7 +77,7 @@ export const HudBar: React.FC<HudBarProps> = ({
   const healthPct = Math.max(0, Math.min(100, stats.sanity));
   const isLateShift =
     dayPhase === 'five_pm_twist' ||
-    Boolean(shiftTimeLabel && /^(5|6):/.test(shiftTimeLabel) && shiftTimeLabel.includes('PM'));
+    Boolean(shiftTimeLabel && /^(5|6|7|8):/.test(shiftTimeLabel) && shiftTimeLabel.includes('PM'));
 
   const roundBtnStyle: React.CSSProperties = {
     width: '30px',

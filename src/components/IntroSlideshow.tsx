@@ -4,8 +4,8 @@ interface IntroSlideshowProps {
   onComplete: () => void;
 }
 
-const SLIDE_DURATION_MS = 2000;
-const TOTAL_DURATION_MS = 8000;
+const SLIDE_DURATION_MS = 1250;
+const TOTAL_DURATION_MS = 5000;
 
 interface IntroSlide {
   badge: string;
@@ -224,7 +224,7 @@ export const IntroSlideshow: React.FC<IntroSlideshowProps> = ({ onComplete }) =>
           alignItems: 'center',
           textAlign: 'center',
           gap: '0.85rem',
-          animation: 'sheetSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+          animation: 'sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
         {renderSlideSvg()}

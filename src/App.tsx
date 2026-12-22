@@ -96,8 +96,10 @@ export function App() {
     cycleBgmTrack,
     inspectPositionEasterEgg,
     isTutorialOpen,
+    activeTutorialMilestone,
     tutorialEnabled,
     openTutorial,
+    openFullTutorialGuide,
     closeTutorial,
     toggleTutorialEnabled,
     currentCompany,
@@ -124,6 +126,7 @@ export function App() {
   } = useGameEngine();
 
   const [showIntro, setShowIntro] = useState(true);
+  const [isInterviewDropping, setIsInterviewDropping] = useState(false);
   const [isAlmanacOpen, setIsAlmanacOpen] = useState(false);
   const [isTasksOpen, setIsTasksOpen] = useState(false);
   const [isSkillOpen, setIsSkillOpen] = useState(false);
@@ -158,6 +161,18 @@ export function App() {
       (updateCheck.policy === 'optional' &&
         !updateDismissed &&
         getSkippedVersion() !== updateCheck.release.version));
+
+  useEffect(() => {
+    setIsInterviewDropping(false);
+  }, [interviewNode?.id, phase]);
+
+  const handleInterviewChoiceClick = (choice: Parameters<typeof selectInterviewChoice>[0]) => {
+    if (isInterviewDropping) return;
+    setIsInterviewDropping(true);
+    window.setTimeout(() => {
+      selectInterviewChoice(choice);
+    }, 190);
+  };
 
   const handleResetProgress = () => {
     if (window.confirm('Reset all career progress, upgrades, rank, wallet, and Office Diary entries?')) {
@@ -362,8 +377,9 @@ export function App() {
             display: 'flex',
             flexDirection: 'column',
             padding: '0.8rem',
-            gap: '0.65rem',
-            overflowY: 'auto',
+            gap: '0.6rem',
+            overflow: 'hidden',
+            position: 'relative',
             backgroundColor: '#FFF7EC',
           }}
         >
@@ -371,12 +387,14 @@ export function App() {
           <div
             className="card"
             style={{
-              padding: '0.75rem 0.9rem',
+              padding: '0.7rem 0.9rem',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '0.45rem',
+              flexShrink: 0,
+              zIndex: 2,
             }}
           >
             <div>
@@ -463,14 +481,15 @@ export function App() {
             </span>
           </div>
 
-          {/* Office Preview */}
+          {/* Full Un-Squished Office Stage with Floating Question Window */}
           <div
             className="card"
             style={{
-              height: '175px',
+              flex: 1,
+              minHeight: 0,
               overflow: 'hidden',
               display: 'flex',
-              flexShrink: 0,
+              position: 'relative',
             }}
           >
             <PixelStage
@@ -486,108 +505,128 @@ export function App() {
               deskTasks={{}}
               sleepingDesks={[]}
             />
-          </div>
 
-          {lastNotice && (
+            {/* Floating Interview Question & Choices (drops out when pressed) */}
             <div
-              className="font-heading"
-              style={
-                lastNotice.startsWith('Resisted')
-                  ? {
-                      backgroundColor: '#E6F9F7',
-                      border: '1px solid rgba(46, 196, 182, 0.35)',
-                      borderRadius: '12px',
-                      color: '#0F766E',
-                      fontSize: '0.84rem',
-                      fontWeight: 600,
-                      padding: '0.45rem 0.7rem',
-                      textAlign: 'center',
-                    }
-                  : {
-                      backgroundColor: '#FFF0F0',
-                      border: '1px solid rgba(255, 107, 107, 0.35)',
-                      borderRadius: '12px',
-                      color: '#DC4B4B',
-                      fontSize: '0.84rem',
-                      fontWeight: 600,
-                      padding: '0.45rem 0.7rem',
-                      textAlign: 'center',
-                    }
-              }
+              key={interviewNode.id}
+              style={{
+                position: 'absolute',
+                left: '0.6rem',
+                right: '0.6rem',
+                bottom: '0.6rem',
+                maxHeight: 'calc(100% - 1.2rem)',
+                overflowY: 'auto',
+                zIndex: 4,
+                backgroundColor: 'rgba(255, 251, 244, 0.96)',
+                backdropFilter: 'blur(6px)',
+                borderRadius: '18px',
+                border: '1.5px solid rgba(43, 45, 66, 0.1)',
+                boxShadow: '0 14px 34px rgba(43, 45, 66, 0.24)',
+                padding: '0.8rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.55rem',
+                transform: isInterviewDropping ? 'translateY(115%)' : 'translateY(0)',
+                opacity: isInterviewDropping ? 0 : 1,
+                transition: isInterviewDropping
+                  ? 'transform 0.2s cubic-bezier(0.4, 0, 1, 1), opacity 0.18s ease'
+                  : 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease',
+                animation: isInterviewDropping
+                  ? undefined
+                  : 'sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
             >
-              {lastNotice}
-            </div>
-          )}
+              {lastNotice && (
+                <div
+                  className="font-heading"
+                  style={
+                    lastNotice.startsWith('Resisted')
+                      ? {
+                          backgroundColor: '#E6F9F7',
+                          border: '1px solid rgba(46, 196, 182, 0.35)',
+                          borderRadius: '12px',
+                          color: '#0F766E',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                          padding: '0.4rem 0.65rem',
+                          textAlign: 'center',
+                        }
+                      : {
+                          backgroundColor: '#FFF0F0',
+                          border: '1px solid rgba(255, 107, 107, 0.35)',
+                          borderRadius: '12px',
+                          color: '#DC4B4B',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                          padding: '0.4rem 0.65rem',
+                          textAlign: 'center',
+                        }
+                  }
+                >
+                  {lastNotice}
+                </div>
+              )}
 
-          {/* Interview Question & No-Clue Choices */}
-          <div
-            className="card"
-            style={{
-              padding: '0.85rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.65rem',
-              flex: 1,
-            }}
-          >
-            <div className="card-inset" style={{ padding: '0.7rem 0.85rem' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  marginBottom: '0.35rem',
-                }}
-              >
-                <span
-                  className="pill"
+              <div className="card-inset" style={{ padding: '0.65rem 0.8rem' }}>
+                <div
                   style={{
-                    fontSize: '0.7rem',
-                    backgroundColor: '#FFEAEA',
-                    color: '#DC4B4B',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    marginBottom: '0.3rem',
                   }}
                 >
-                  {interviewNode.speakerName}
-                </span>
-                <span style={{ fontSize: '0.82rem', color: '#8D99AE', fontWeight: 600 }}>
-                  {interviewNode.speakerRole}
-                </span>
-              </div>
-              <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.4, color: '#2B2D42', fontWeight: 600 }}>
-                {interviewNode.text}
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {interviewNode.choices.map((choice, idx) => (
-                <button
-                  key={choice.id}
-                  type="button"
-                  className="choice-btn"
-                  onClick={() => selectInterviewChoice(choice)}
-                >
                   <span
-                    className="font-heading"
+                    className="pill"
                     style={{
-                      width: '24px',
-                      height: '24px',
-                      borderRadius: '999px',
-                      backgroundColor: '#EEF0FF',
-                      color: '#5B6CFF',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      flexShrink: 0,
-                      marginTop: '1px',
+                      fontSize: '0.68rem',
+                      backgroundColor: '#FFEAEA',
+                      color: '#DC4B4B',
                     }}
                   >
-                    {idx + 1}
+                    {interviewNode.speakerName}
                   </span>
-                  <span>{choice.label}</span>
-                </button>
-              ))}
+                  <span style={{ fontSize: '0.8rem', color: '#8D99AE', fontWeight: 600 }}>
+                    {interviewNode.speakerRole}
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.38, color: '#2B2D42', fontWeight: 600 }}>
+                  {interviewNode.text}
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {interviewNode.choices.map((choice, idx) => (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    className="choice-btn"
+                    disabled={isInterviewDropping}
+                    onClick={() => handleInterviewChoiceClick(choice)}
+                  >
+                    <span
+                      className="font-heading"
+                      style={{
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: '999px',
+                        backgroundColor: '#EEF0FF',
+                        color: '#5B6CFF',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '0.76rem',
+                        fontWeight: 700,
+                        flexShrink: 0,
+                        marginTop: '1px',
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span>{choice.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </main>
@@ -1587,8 +1626,10 @@ export function App() {
       {isTutorialOpen && (
         <TutorialModal
           tutorialEnabled={tutorialEnabled}
+          milestone={activeTutorialMilestone}
           onClose={() => closeTutorial(true)}
           onToggleTutorialEnabled={toggleTutorialEnabled}
+          onOpenFullGuide={openFullTutorialGuide}
         />
       )}
 

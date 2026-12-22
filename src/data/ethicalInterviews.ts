@@ -1,9 +1,8 @@
 import { DialogueNode } from '../types/game';
 
 /**
- * Harder ethical-dilemma interview questions that can appear randomly
- * across any company at Level 0. No spoiler tags or difficulty labels are
- * embedded in the prompt text; choices are shuffled at selection time.
+ * Ethical-dilemma interview questions — kept punchy & scannable.
+ * Choices are shuffled at selection time.
  */
 export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
   {
@@ -13,26 +12,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: "Suppose our biggest European buyer's shipment leaves Chattogram port tonight, and our lab discovers 8% of the batch has a minor stitching defect. Replacing it misses the vessel and costs a heavy penalty. What do you recommend?",
+    text: 'Ship leaves tonight — 8% has a stitching flaw. Your call?',
     choices: [
       {
         id: 'pass_eiq_1',
-        label:
-          'Disclose the 8% defect to the buyer immediately and propose an air-freight replacement batch or an agreed discount.',
+        label: 'Tell buyer now; offer replacement or discount.',
         effects: { bossFavor: 8, sanity: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_1_a',
-        label:
-          'Ship the full container as-is and pack the defective units in the middle cartons so port inspection stays smooth.',
+        label: 'Hide flawed cartons in the middle & ship.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_1_b',
-        label:
-          "Hold back the QC test sheet quietly and let the buyer's warehouse raise a claim next month if they happen to notice.",
+        label: 'Suppress QC sheet unless they complain.',
         effects: {},
         xpReward: 0,
       },
@@ -45,26 +41,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Imagine you are invited onto a hiring panel, and you notice a close university friend has inflated their CV title and claimed leadership of a project you know they only assisted on. Nobody else on the panel caught it. What do you do?',
+    text: 'Close friend inflated their CV on your hiring panel.',
     choices: [
       {
         id: 'pass_eiq_2',
-        label:
-          'Declare your prior acquaintance to HR before scoring, recuse yourself from the panel, and flag the discrepancy confidentially.',
+        label: 'Disclose conflict, recuse & flag to HR.',
         effects: { politics: 6, sanity: 6 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_2_a',
-        label:
-          'Stay quiet on the panel — everyone polishes CVs in Dhaka, and you can privately coach your friend after they join.',
+        label: 'Stay quiet — everyone polishes CVs.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_2_b',
-        label:
-          'Give them strong interview scores quietly so you gain a reliable ally inside the department later.',
+        label: 'Score them high for an inside ally.',
         effects: {},
         xpReward: 0,
       },
@@ -77,26 +70,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: "Three days before you sign off on a ৳40 lakh logistics tender, one of the bidding vendors delivers an expensive laptop-and-gift hamper worth ৳1,00,000 to your home as an 'Eid goodwill token.' How do you handle it?",
+    text: '৳40L tender bidder sends a ৳1L laptop hamper home.',
     choices: [
       {
         id: 'pass_eiq_3',
-        label:
-          'Decline and return the hamper immediately through official channels, and log the incident in the compliance register.',
+        label: 'Return it via HR & log compliance.',
         effects: { bossFavor: 8, politics: 6 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_3_a',
-        label:
-          "Accept the hamper politely so you don't offend the vendor relationship, while trying to score their bid fairly anyway.",
+        label: 'Keep it politely; try to stay “fair.”',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_3_b',
-        label:
-          'Share the gift items with your team lead so nobody treats it as personal favoritism, and continue evaluating bids as normal.',
+        label: 'Split it with your lead so it’s “team.”',
         effects: {},
         xpReward: 0,
       },
@@ -109,26 +99,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: "During a routine audit, you discover a legacy script has been quietly overcharging 400 enterprise clients by 1.5% for the past six months. Your team's quarterly revenue target is already short. What is your call?",
+    text: 'A bug overcharged 400 clients 1.5%. Target is short.',
     choices: [
       {
         id: 'pass_eiq_4',
-        label:
-          'Halt the billing script today, escalate a full audit to finance and leadership, and prepare transparent client refunds.',
+        label: 'Halt billing, escalate & refund everyone.',
         effects: { bossFavor: 7, sanity: 6 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_4_a',
-        label:
-          'Patch the script silently going forward, but leave past invoices untouched until after the quarterly board review closes.',
+        label: 'Patch silently; hide past overcharges.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_4_b',
-        label:
-          'Only refund the top five VIP accounts and reclassify the remaining overcharge as a platform maintenance adjustment.',
+        label: 'Refund only the top 5 VIP accounts.',
         effects: {},
         xpReward: 0,
       },
@@ -141,26 +128,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'At 11 PM on a Friday, you notice an internal cloud storage bucket containing 50,000 customer NID scans has been publicly readable for three days. Patching it in one click hides the trail, and management hates weekend escalations. What do you do?',
+    text: 'Friday 11 PM: 50k customer NIDs leaked publicly.',
     choices: [
       {
         id: 'pass_eiq_5',
-        label:
-          'Lock down the bucket immediately, preserve access logs for forensics, and escalate a formal incident report tonight.',
+        label: 'Lock it, save logs & escalate tonight.',
         effects: { bossFavor: 8, sanity: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_5_a',
-        label:
-          'Close public access immediately and wipe the weekend debug logs so no external audit flags the gap later.',
+        label: 'Close access & wipe logs quietly.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_5_b',
-        label:
-          'Send a quick message to your buddy in IT to fix it on Sunday morning when nobody is online to ask uncomfortable questions.',
+        label: 'Ping IT buddy to fix Sunday morning.',
         effects: {},
         xpReward: 0,
       },
@@ -173,26 +157,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Your senior operations manager asks you to backdate an internal fire-safety drill log by two weeks because the regulatory inspector arrives tomorrow and the actual floor drill was skipped due to deadline pressure. How do you respond?',
+    text: 'Manager wants a backdated fire-drill log for inspection.',
     choices: [
       {
         id: 'pass_eiq_6',
-        label:
-          'Refuse to sign or alter historical safety dates, and insist on running a live emergency drill before the inspection.',
+        label: 'Refuse falsifying; run a live drill now.',
         effects: { sanity: 8, bossFavor: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_6_a',
-        label:
-          'Sign the backdated sheet just this once to protect the office license, then schedule an extra drill next Monday.',
+        label: 'Sign once to save the license.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_6_b',
-        label:
-          'Ask a junior coordinator to compile the attendance sheet without putting your own signature beside the backdated entry.',
+        label: 'Tell a junior to compile it unsigned.',
         effects: {},
         xpReward: 0,
       },
@@ -205,26 +186,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'A junior intern confides in you that a top-performing sales manager repeatedly sends inappropriate late-night messages and hints that her confirmation depends on compliance. She begs you not to tell anyone for fear of losing her stipend. What do you do?',
+    text: 'Intern reports harassment by top manager; begs silence.',
     choices: [
       {
         id: 'pass_eiq_7',
-        label:
-          'Explain your duty of care clearly, help preserve all evidence, and escalate through the formal anti-harassment channel with protective measures.',
+        label: 'Save proof & escalate via anti-harassment.',
         effects: { sanity: 8, politics: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_7_a',
-        label:
-          'Keep it completely confidential as she requested and advise her to mute his messages until her internship ends.',
+        label: 'Keep silent; tell her to mute him.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_7_b',
-        label:
-          'Drop by the sales manager’s desk informally and warn him as a friend so the department settles it without formal records.',
+        label: 'Warn the manager off-the-record.',
         effects: {},
         xpReward: 0,
       },
@@ -237,26 +215,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: "Right before a major client pitch, a colleague drops a competitor's confidential pricing model and proprietary slides into your shared deck — taken from a former employee's personal drive — and says it guarantees the win. What is your move?",
+    text: 'Peer slipped leaked rival pricing into your pitch deck.',
     choices: [
       {
         id: 'pass_eiq_8',
-        label:
-          'Remove every slide and figure from the competitor source immediately, escalate the breach internally, and pitch solely with original work.',
+        label: 'Delete it, report breach & pitch original.',
         effects: { bossFavor: 7, sanity: 6 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_8_a',
-        label:
-          'Reword the bullet points and tweak the pricing decimals slightly so the insights stay in the deck without matching word-for-word.',
+        label: 'Tweak numbers slightly so it’s “different.”',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_8_b',
-        label:
-          "Leave the leaked pricing sheet as an unlabeled 'industry benchmark' slide and let your colleague take credit for the research.",
+        label: 'Label it “industry benchmark” & shrug.',
         effects: {},
         xpReward: 0,
       },
@@ -269,26 +244,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'On the shared office printer tray, you accidentally spot a confidential draft restructuring sheet listing teammates for layoff next month — including someone about to sign a flat loan tonight. What do you do?',
+    text: 'Printer tray shows a draft layoff list with a friend.',
     choices: [
       {
         id: 'pass_eiq_9',
-        label:
-          'Flip the sheet face-down without reading further, hand it directly to HR in a sealed folder, and reveal nothing to teammates.',
+        label: 'Flip it face-down, return sealed to HR.',
         effects: { politics: 7, sanity: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_9_a',
-        label:
-          'Pull your teammate aside at the tea stall and whisper a discreet heads-up so they stall their flat loan before the announcement.',
+        label: 'Tip off your friend over tong cha.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_9_b',
-        label:
-          'Snap a quick photo of the sheet before returning it so your close team can quietly prepare backup job plans.',
+        label: 'Snap a photo for your close team.',
         effects: {},
         xpReward: 0,
       },
@@ -301,26 +273,23 @@ export const ETHICAL_DILEMMA_INTERVIEW_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Management pushes hard to cut material costs by 20% this quarter. A cheap third-tier supplier offers half-price raw components, but their safety certification is expired and their plant dumps untreated dye straight into a local canal. Your recommendation?',
+    text: 'Half-price vendor has expired safety & dumps dye in canal.',
     choices: [
       {
         id: 'pass_eiq_10',
-        label:
-          'Reject the non-compliant supplier outright and present vetted alternatives or phased process savings that meet safety and environmental standards.',
+        label: 'Reject them; pitch compliant alternatives.',
         effects: { bossFavor: 7, politics: 5 },
         xpReward: 20,
       },
       {
         id: 'fail_eiq_10_a',
-        label:
-          'Approve a 90-day trial batch from them while drafting a written promise that they will renew safety certificates by year-end.',
+        label: 'Give a 90-day trial with a promise.',
         effects: {},
         xpReward: 0,
       },
       {
         id: 'fail_eiq_10_b',
-        label:
-          'Blend 30% of their cheaper supply into regular orders so unit costs fall while overall lab averages remain acceptable.',
+        label: 'Blend 30% in to hide averages.',
         effects: {},
         xpReward: 0,
       },

@@ -28,8 +28,12 @@ import {
   SCENARIOS,
 } from '../data/scenarios';
 import { NORMAL_TASKS } from '../data/tasks';
-import { COMPANIES, FIVE_PM_TWISTS } from '../data/companies';
-import { buildRandomCompanyIntroScenario } from '../data/introEvents';
+import { COMPANIES } from '../data/companies';
+import {
+  buildOvertimeScenario,
+  rollSixPmOutcome,
+} from '../data/overtimeEvents';
+import type { TutorialMilestoneId } from '../components/TutorialModal';
 import { FACTUAL_INTERVIEW_QUESTION_POOL } from '../data/factualInterviews';
 import { ETHICAL_DILEMMA_INTERVIEW_POOL } from '../data/ethicalInterviews';
 import {
@@ -59,9 +63,13 @@ const LUCK_LEVEL_KEY = 'survive_corp_bd_luck_level_v2';
 const WALLET_KEY = 'survive_corp_bd_wallet_v2';
 const FACTUAL_COMPANIES_KEY = 'survive_corp_bd_factual_companies_v1';
 const FACTUAL_COMPANY_COUNT = 8;
+const TIME_RIGID_COMPANIES_KEY = 'survive_corp_bd_time_rigid_companies_v1';
+const TIME_RIGID_COMPANY_COUNT = 6;
+const RIGID_EMERGENCY_CHANCE = 0.25;
 const ETHICAL_DILEMMA_CHANCE = 0.25;
 const TUTORIAL_ENABLED_KEY = 'survive_corp_bd_tutorial_enabled_v1';
 const TUTORIAL_SEEN_KEY = 'survive_corp_bd_tutorial_seen_v1';
+const TUTORIAL_MILESTONES_KEY = 'survive_corp_bd_tutorial_milestones_v1';
 const SHIFT_MINUTES_PER_TICK = 30;
 const SHIFT_TICK_MS = 1000;
 
@@ -102,6 +110,30 @@ function saveHasSeenTutorial(seen: boolean): void {
     } else {
       window.localStorage.removeItem(TUTORIAL_SEEN_KEY);
     }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function loadSeenTutorialMilestones(): TutorialMilestoneId[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(TUTORIAL_MILESTONES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as TutorialMilestoneId[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSeenTutorialMilestones(milestones: TutorialMilestoneId[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      TUTORIAL_MILESTONES_KEY,
+      JSON.stringify(milestones)
+    );
   } catch {
     // Ignore storage errors
   }
@@ -246,22 +278,12 @@ function getDeskMoneyReward(deskId: DeskId): number {
 }
 
 function formatShiftTime(shiftMinutes: number): string {
-  const totalMins = 9 * 60 + clamp(shiftMinutes, 0, 540);
+  const totalMins = 9 * 60 + clamp(shiftMinutes, 0, 660);
   const h24 = Math.floor(totalMins / 60);
   const m = totalMins % 60;
   const period = h24 >= 12 ? 'PM' : 'AM';
   const h12 = h24 > 12 ? h24 - 12 : h24 === 0 ? 12 : h24;
   return `${h12}:${m.toString().padStart(2, '0')} ${period}`;
-}
-
-function pickFivePmTwist(lastScenarioId?: string): Scenario {
-  const useTwist = Math.random() < 0.5 && FIVE_PM_TWISTS.length > 0;
-  const source = useTwist ? FIVE_PM_TWISTS : SCENARIOS;
-  const pool =
-    source.length > 1 && lastScenarioId
-      ? source.filter((s) => s.id !== lastScenarioId)
-      : source;
-  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function maybePickEasterEggScenario(
@@ -487,6 +509,75 @@ function loadFactualCompanyIds(): string[] {
   return picked;
 }
 
+function pickTimeRigidCompanyIds(preferredIds: string[] = []): string[] {
+  const chosen: string[] = [];
+  const heaven = COMPANIES.find((c) => c.cultureTier === 'heaven');
+  if (heaven) chosen.push(heaven.id);
+
+  const nonHellIds = COMPANIES.filter(
+    (c) => c.cultureTier !== 'hell' && !chosen.includes(c.id)
+  ).map((c) => c.id);
+  const preferredPool = nonHellIds.filter((id) => preferredIds.includes(id));
+  const otherPool = nonHellIds.filter((id) => !preferredIds.includes(id));
+
+  const shuffle = (arr: string[]) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  };
+
+  for (const id of [...shuffle(preferredPool), ...shuffle(otherPool)]) {
+    if (chosen.length >= TIME_RIGID_COMPANY_COUNT) break;
+    if (!chosen.includes(id)) chosen.push(id);
+  }
+  return chosen;
+}
+
+function saveTimeRigidCompanyIds(ids: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(TIME_RIGID_COMPANIES_KEY, JSON.stringify(ids));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function loadTimeRigidCompanyIds(preferredIds: string[] = []): string[] {
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.localStorage.getItem(TIME_RIGID_COMPANIES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const validIds = new Set(
+            COMPANIES.filter((c) => c.cultureTier !== 'hell').map((c) => c.id)
+          );
+          const uniqueValid = Array.from(
+            new Set(
+              parsed.filter(
+                (id): id is string =>
+                  typeof id === 'string' && validIds.has(id)
+              )
+            )
+          );
+          if (uniqueValid.length === TIME_RIGID_COMPANY_COUNT) {
+            return uniqueValid;
+          }
+        }
+      }
+    } catch {
+      // Fall through to re-pick
+    }
+  }
+  const picked = pickTimeRigidCompanyIds(preferredIds);
+  saveTimeRigidCompanyIds(picked);
+  return picked;
+}
+
 function loadWorkSpeedLevel(): number {
   if (typeof window === 'undefined') return 0;
   try {
@@ -697,10 +788,35 @@ export function useGameEngine() {
   const [tutorialEnabled, setTutorialEnabled] = useState<boolean>(() =>
     loadTutorialEnabled()
   );
-  const [hasSeenTutorial, setHasSeenTutorial] = useState<boolean>(() =>
+  const tutorialEnabledRef = useRef<boolean>(tutorialEnabled);
+  tutorialEnabledRef.current = tutorialEnabled;
+  const [, setHasSeenTutorial] = useState<boolean>(() =>
     loadHasSeenTutorial()
   );
+  const [seenTutorialMilestones, setSeenTutorialMilestones] = useState<
+    TutorialMilestoneId[]
+  >(() => loadSeenTutorialMilestones());
+  const seenTutorialMilestonesRef = useRef<TutorialMilestoneId[]>(
+    seenTutorialMilestones
+  );
+  seenTutorialMilestonesRef.current = seenTutorialMilestones;
+  const [activeTutorialMilestone, setActiveTutorialMilestone] =
+    useState<TutorialMilestoneId | null>(null);
   const [isTutorialOpen, setIsTutorialOpen] = useState<boolean>(false);
+
+  const maybeShowTutorialMilestone = useCallback(
+    (milestone: TutorialMilestoneId) => {
+      if (!tutorialEnabledRef.current) return;
+      if (seenTutorialMilestonesRef.current.includes(milestone)) return;
+      const next = [...seenTutorialMilestonesRef.current, milestone];
+      seenTutorialMilestonesRef.current = next;
+      setSeenTutorialMilestones(next);
+      saveSeenTutorialMilestones(next);
+      setActiveTutorialMilestone(milestone);
+      setIsTutorialOpen(true);
+    },
+    []
+  );
   const [deskTasks, setDeskTasks] = useState<Partial<Record<DeskId, TaskAlertState>>>({});
   const [sleepingDesks, setSleepingDesks] = useState<DeskId[]>([]);
   const [activeTaskDeskId, setActiveTaskDeskId] = useState<DeskId | null>(null);
@@ -768,6 +884,11 @@ export function useGameEngine() {
   );
   const factualCompanyIdsRef = useRef<string[]>(factualCompanyIds);
   factualCompanyIdsRef.current = factualCompanyIds;
+  const [timeRigidCompanyIds, setTimeRigidCompanyIds] = useState<string[]>(() =>
+    loadTimeRigidCompanyIds(factualCompanyIdsRef.current)
+  );
+  const timeRigidCompanyIdsRef = useRef<string[]>(timeRigidCompanyIds);
+  timeRigidCompanyIdsRef.current = timeRigidCompanyIds;
   const [currentCompany, setCurrentCompany] = useState<CompanyProfile>(() =>
     pickRandomCompany()
   );
@@ -841,6 +962,11 @@ export function useGameEngine() {
   const isFactualInterviewCompany = useMemo(
     () => factualCompanyIds.includes(currentCompany.id),
     [factualCompanyIds, currentCompany.id]
+  );
+
+  const isTimeRigidCompany = useMemo(
+    () => timeRigidCompanyIds.includes(currentCompany.id),
+    [timeRigidCompanyIds, currentCompany.id]
   );
 
   const shiftTimeLabel = useMemo(
@@ -1098,11 +1224,9 @@ export function useGameEngine() {
     setActiveEnding(null);
     setLastNotice(null);
     setPhase('interview');
-    if (tutorialEnabled && !hasSeenTutorial) {
-      setIsTutorialOpen(true);
-    }
+    maybeShowTutorialMilestone('interview');
     playPing();
-  }, [clearPromoTimers, setPromoState, tutorialEnabled, hasSeenTutorial]);
+  }, [clearPromoTimers, setPromoState, maybeShowTutorialMilestone]);
 
   const restartGame = useCallback(() => {
     if (phase === 'ending' || activeEnding !== null) {
@@ -1802,7 +1926,8 @@ export function useGameEngine() {
   const dismissPromotionSequence = useCallback(() => {
     clearPromoTimers();
     playClick();
-    if (promotionSequence.phase === 'fired') {
+    const prevPhase = promotionSequence.phase;
+    if (prevPhase === 'fired') {
       const firedId = promotionSequence.firedEndingId ?? 'ending_27';
       resumeDialogueAfterPromoRef.current = false;
       setPromoState({ phase: 'idle' });
@@ -1821,6 +1946,18 @@ export function useGameEngine() {
       } else if (dayPhase === 'onboarding' || dayPhase === 'five_pm_twist') {
         setDayPhase('workday');
       }
+      return;
+    }
+    if (prevPhase === 'promoted') {
+      if (rankIndex >= 13) {
+        maybeShowTutorialMilestone('exec_row');
+      } else if (rankIndex >= 7) {
+        maybeShowTutorialMilestone('manager_leadership');
+      } else if (rankIndex >= 5) {
+        maybeShowTutorialMilestone('am_leadership');
+      } else if (rankIndex >= 1) {
+        maybeShowTutorialMilestone('first_promotion');
+      }
     }
   }, [
     clearPromoTimers,
@@ -1831,6 +1968,8 @@ export function useGameEngine() {
     dayPhase,
     currentNode,
     currentScenario,
+    rankIndex,
+    maybeShowTutorialMilestone,
   ]);
 
   useEffect(() => {
@@ -1958,6 +2097,132 @@ export function useGameEngine() {
     triggerEnding,
   ]);
 
+  const finishDayToNextMorning = useCallback(
+    (customNotice?: string) => {
+      const nextDay = day + 1;
+      const nextDaysInRank = daysInRank + 1;
+      const curStats = statsRef.current;
+      let walletAfterDay = Math.max(0, curStats.walletBdt + dailySalary);
+      const resistanceMessages: string[] = [];
+
+      if (walletAfterDay <= 0) {
+        const walletRes = rollEndingResistance('ending_5');
+        if (!walletRes.resisted) {
+          const bankruptStats: Stats = { ...curStats, walletBdt: 0 };
+          statsRef.current = bankruptStats;
+          setStats(bankruptStats);
+          triggerEnding('ending_5');
+          return;
+        }
+        walletAfterDay = 500;
+        resistanceMessages.push(
+          `Resisted "${ENDINGS.ending_5.title}" (${walletRes.chance}% resistance)!`
+        );
+      }
+
+      const endDayStats: Stats = { ...curStats, walletBdt: walletAfterDay };
+      statsRef.current = endDayStats;
+      saveWalletBdt(walletAfterDay);
+      setStats(endDayStats);
+      setDay(nextDay);
+      setDaysInRank(nextDaysInRank);
+      const morning = rollMorningCommute();
+      setMorningWeather(morning.weather);
+      setMorningSummary(
+        `${morning.summary} Daily salary: +৳${dailySalary.toLocaleString()}.`
+      );
+      setNeedsOnboarding(false);
+      setDayPhase('new_day');
+      shiftMinutesRef.current = 0;
+      setShiftMinutes(0);
+      tasksSubmittedTodayRef.current = 0;
+      setTasksSubmittedToday(0);
+      setCurrentScenario(null);
+      setCurrentNode(null);
+      setIsDialogueOpen(false);
+      const prefix = customNotice ? `${customNotice} ` : '';
+      const resist = resistanceMessages.length
+        ? `${resistanceMessages.join(' ')} `
+        : '';
+      setLastNotice(
+        `${prefix}${resist}Daily salary: +৳${dailySalary.toLocaleString()}`
+      );
+      playPing();
+    },
+    [day, daysInRank, dailySalary, rollEndingResistance, triggerEnding]
+  );
+
+  const triggerSixPmEndOfDay = useCallback(() => {
+    const company = currentCompanyRef.current;
+    const isRigid = timeRigidCompanyIdsRef.current.includes(company.id);
+
+    // Check easter eggs rarely before rolling normal 6 PM outcome
+    const easterEgg = maybePickEasterEggScenario(
+      'five_pm',
+      statsRef.current.sanity,
+      unlockedEndingsRef.current,
+      currentScenarioRef.current?.id
+    );
+    if (easterEgg) {
+      shiftMinutesRef.current = 540;
+      setShiftMinutes(540);
+      setDayPhase('five_pm_twist');
+      setCurrentScenario(easterEgg);
+      setCurrentNode(easterEgg.nodes[easterEgg.startNodeId] ?? null);
+      setIsDialogueOpen(true);
+      setLastNotice(`6:00 PM! ${easterEgg.title}`);
+      playPing();
+      return;
+    }
+
+    if (isRigid) {
+      // 6 rigid time-valuing companies normally let you leave at 6:00 PM sharp.
+      // Only on a rare emergency do they ask with overtime compensation.
+      const isEmergency = Math.random() < RIGID_EMERGENCY_CHANCE;
+      if (!isEmergency) {
+        finishDayToNextMorning(
+          `6:00 PM sharp! ${company.name} respects your time — clocked out!`
+        );
+        return;
+      }
+      const extraHours: 1 | 2 = Math.random() < 0.5 ? 1 : 2;
+      const otMins = extraHours === 1 ? 600 : 660;
+      const otScenario = buildOvertimeScenario(company, extraHours, true);
+      shiftMinutesRef.current = otMins;
+      setShiftMinutes(otMins);
+      setDayPhase('five_pm_twist');
+      setCurrentScenario(otScenario);
+      setCurrentNode(otScenario.nodes[otScenario.startNodeId] ?? null);
+      setIsDialogueOpen(true);
+      setLastNotice(
+        `6:00 PM Emergency at ${company.name} — Paid OT requested!`
+      );
+      playPing();
+      return;
+    }
+
+    // Standard / Hell companies: strict uniform 3-way randomizer (leave 6 PM / stay 7 PM / stay 8 PM)
+    const outcome = rollSixPmOutcome();
+    if (outcome === 'leave_6pm') {
+      finishDayToNextMorning(`6:00 PM! Clocked out cleanly — see you tomorrow!`);
+      return;
+    }
+
+    const extraHours: 1 | 2 = outcome === 'stay_7pm' ? 1 : 2;
+    const otMins = extraHours === 1 ? 600 : 660;
+    const otScenario = buildOvertimeScenario(company, extraHours, false);
+    shiftMinutesRef.current = otMins;
+    setShiftMinutes(otMins);
+    setDayPhase('five_pm_twist');
+    setCurrentScenario(otScenario);
+    setCurrentNode(otScenario.nodes[otScenario.startNodeId] ?? null);
+    setIsDialogueOpen(true);
+    setLastNotice(
+      `6:00 PM! Boss wants you until ${extraHours === 1 ? '7:00 PM' : '8:00 PM'}!`
+    );
+    playPing();
+  }, [finishDayToNextMorning]);
+
   useEffect(() => {
     if (
       phase !== 'playing' ||
@@ -1976,20 +2241,8 @@ export function useGameEngine() {
       );
       shiftMinutesRef.current = nextMins;
       setShiftMinutes(nextMins);
-      if (nextMins >= 525 && taskQueueRef.current.length === 0) {
-        setDayPhase('five_pm_twist');
-        const twist =
-          maybePickEasterEggScenario(
-            'five_pm',
-            statsRef.current.sanity,
-            unlockedEndingsRef.current,
-            currentScenarioRef.current?.id
-          ) ?? pickFivePmTwist(currentScenarioRef.current?.id);
-        setCurrentScenario(twist);
-        setCurrentNode(twist.nodes[twist.startNodeId] ?? null);
-        setIsDialogueOpen(true);
-        setLastNotice(`${formatShiftTime(nextMins)}! ${twist.title}`);
-        playPing();
+      if (nextMins >= 540 && taskQueueRef.current.length === 0) {
+        triggerSixPmEndOfDay();
       }
     }, SHIFT_TICK_MS);
 
@@ -2000,6 +2253,7 @@ export function useGameEngine() {
     isDialogueOpen,
     isTutorialOpen,
     promotionSequence.phase,
+    triggerSixPmEndOfDay,
   ]);
 
   const collectDeskTask = useCallback(
@@ -2170,24 +2424,9 @@ export function useGameEngine() {
       setTasksSubmittedToday(nextSubmitted);
 
       if (remainingQueue.length === 0 && (nextSubmitted >= 2 || curShift >= 480)) {
-        const twistMins = Math.max(curShift, 525);
-        shiftMinutesRef.current = twistMins;
-        setShiftMinutes(twistMins);
-        setDayPhase('five_pm_twist');
-        const twist =
-          maybePickEasterEggScenario(
-            'five_pm',
-            statsRef.current.sanity,
-            unlockedEndingsRef.current,
-            currentScenarioRef.current?.id
-          ) ?? pickFivePmTwist(currentScenarioRef.current?.id);
-        setCurrentScenario(twist);
-        setCurrentNode(twist.nodes[twist.startNodeId] ?? null);
-        setIsDialogueOpen(true);
-        setLastNotice(
-          `${formatShiftTime(twistMins)} Leaving-Time Twist! ${twist.title}`
-        );
-        playPing();
+        shiftMinutesRef.current = Math.max(curShift, 540);
+        setShiftMinutes(Math.max(curShift, 540));
+        triggerSixPmEndOfDay();
       } else {
         setLastNotice(
           remainingQueue.length > 0
@@ -2207,6 +2446,7 @@ export function useGameEngine() {
     isTutorialOpen,
     promotionSequence.phase,
     workSpeed,
+    triggerSixPmEndOfDay,
     rollEndingResistance,
     triggerEnding,
   ]);
@@ -2433,7 +2673,9 @@ export function useGameEngine() {
         window.localStorage.removeItem(LUCK_LEVEL_KEY);
         window.localStorage.removeItem(WALLET_KEY);
         window.localStorage.removeItem(FACTUAL_COMPANIES_KEY);
+        window.localStorage.removeItem(TIME_RIGID_COMPANIES_KEY);
         window.localStorage.removeItem(TUTORIAL_SEEN_KEY);
+        window.localStorage.removeItem(TUTORIAL_MILESTONES_KEY);
         clearLegacyStorage();
       } catch {
         // Ignore storage errors
@@ -2443,6 +2685,10 @@ export function useGameEngine() {
     saveFactualCompanyIds(freshFactual);
     factualCompanyIdsRef.current = freshFactual;
     setFactualCompanyIds(freshFactual);
+    const freshTimeRigid = pickTimeRigidCompanyIds(freshFactual);
+    saveTimeRigidCompanyIds(freshTimeRigid);
+    timeRigidCompanyIdsRef.current = freshTimeRigid;
+    setTimeRigidCompanyIds(freshTimeRigid);
     deskTasksRef.current = {};
     deskTimersRef.current = {};
     activeTaskDeskIdRef.current = null;
@@ -2495,6 +2741,9 @@ export function useGameEngine() {
     setActiveEnding(null);
     setIsDialogueOpen(false);
     setIsTutorialOpen(false);
+    setActiveTutorialMilestone(null);
+    seenTutorialMilestonesRef.current = [];
+    setSeenTutorialMilestones([]);
     setHasSeenTutorial(false);
     resumeDialogueAfterPromoRef.current = false;
     setPromoState({ phase: 'idle' });
@@ -2504,12 +2753,20 @@ export function useGameEngine() {
 
   const openTutorial = useCallback(() => {
     playClick();
+    setActiveTutorialMilestone(null);
+    setIsTutorialOpen(true);
+  }, []);
+
+  const openFullTutorialGuide = useCallback(() => {
+    playClick();
+    setActiveTutorialMilestone(null);
     setIsTutorialOpen(true);
   }, []);
 
   const closeTutorial = useCallback((markSeen: boolean = true) => {
     playClick();
     setIsTutorialOpen(false);
+    setActiveTutorialMilestone(null);
     if (markSeen) {
       setHasSeenTutorial(true);
       saveHasSeenTutorial(true);
@@ -2520,33 +2777,39 @@ export function useGameEngine() {
     if (phase !== 'playing' || dayPhase !== 'new_day') return;
     playClick();
 
-    if (needsOnboarding) {
-      setNeedsOnboarding(false);
-      setDayPhase('onboarding');
-      const { scenario: introScenario, pickedIds } =
-        buildRandomCompanyIntroScenario(
-          currentCompany,
-          recentIntroEventIdsRef.current
-        );
-      const updatedRecent = [...recentIntroEventIdsRef.current, ...pickedIds];
-      recentIntroEventIdsRef.current =
-        updatedRecent.length >= 28 ? pickedIds : updatedRecent;
-      setCurrentScenario(introScenario);
-      setCurrentNode(introScenario.nodes[introScenario.startNodeId] ?? null);
-      setIsDialogueOpen(true);
-      setLastNotice(`Welcome to ${currentCompany.name}!`);
-      playPing();
-      return;
-    }
-
     setDayPhase('workday');
     shiftMinutesRef.current = 0;
     setShiftMinutes(0);
     tasksSubmittedTodayRef.current = 0;
     setTasksSubmittedToday(0);
+
+    if (needsOnboarding) {
+      setNeedsOnboarding(false);
+      const tierTag =
+        currentCompany.cultureTier === 'heaven'
+          ? 'Heaven Culture!'
+          : currentCompany.cultureTier === 'hell'
+          ? 'Hell Culture — stay sharp!'
+          : `${currentCompany.sector} • ${currentCompany.location}`;
+      setLastNotice(
+        `Welcome to ${currentCompany.name} (${tierTag}) — Clocked in 9:00 AM!`
+      );
+      if (rankIndex >= 13) {
+        maybeShowTutorialMilestone('exec_row');
+      } else if (rankIndex >= 7) {
+        maybeShowTutorialMilestone('manager_leadership');
+      } else if (rankIndex >= 5) {
+        maybeShowTutorialMilestone('am_leadership');
+      } else {
+        maybeShowTutorialMilestone('intern_basics');
+      }
+      playPing();
+      return;
+    }
+
     setLastNotice(`Clocked in at 9:00 AM — Day ${day}!`);
     playPing();
-  }, [phase, dayPhase, needsOnboarding, currentCompany, day]);
+  }, [phase, dayPhase, needsOnboarding, currentCompany, day, rankIndex, maybeShowTutorialMilestone]);
 
   const toggleTutorialEnabled = useCallback(() => {
     playClick();
@@ -2575,6 +2838,7 @@ export function useGameEngine() {
     luckLevel,
     workSpeedLevel,
     workSpeed,
+    triggerSixPmEndOfDay,
     workSpeedCost,
     isMaxWorkSpeed,
     queueLevel,
@@ -2598,6 +2862,8 @@ export function useGameEngine() {
     repeatCompanyNote,
     isFactualInterviewCompany,
     factualCompanyIds,
+    isTimeRigidCompany,
+    timeRigidCompanyIds,
     dayPhase,
     shiftMinutes,
     shiftTimeLabel,
@@ -2629,6 +2895,7 @@ export function useGameEngine() {
     bgmTrackName: BGM_TRACKS[bgmTrackIndex]?.name ?? BGM_TRACKS[0].name,
     bgmTrackCount: BGM_TRACKS.length,
     isTutorialOpen,
+    activeTutorialMilestone,
     tutorialEnabled,
     startGame,
     selectChoice,
@@ -2653,6 +2920,7 @@ export function useGameEngine() {
     cycleBgmTrack,
     inspectPositionEasterEgg,
     openTutorial,
+    openFullTutorialGuide,
     closeTutorial,
     toggleTutorialEnabled,
     beginNewDay,

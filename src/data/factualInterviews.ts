@@ -8,31 +8,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'You need to reconcile 5,000 vendor invoice rows with a master PO sheet where column positions may shift. Which Excel approach prevents silent mismatch errors?',
+    text: '5,000 invoice rows, shifted columns. Safe Excel match?',
     choices: [
       {
         id: 'pass_xlookup_exact',
-        label:
-          '“Use XLOOKUP or INDEX-MATCH with exact match, unique IDs, and an IFNA audit column.”',
+        label: '“XLOOKUP / INDEX-MATCH (exact) + IFNA check.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Exact match + unique key verification avoids shifted-column or duplicate bugs.',
+        replyText: 'Exact match + unique key avoids silent mismatches.',
         xpReward: 15,
       },
       {
         id: 'fail_eyeball_telbaji',
-        label:
-          '“Sir, apnar supervision-e amar eye-checking-i 100% accurate—formula lagbe na!”',
+        label: '“Sir, amar eye-check-i 100% accurate!”',
         effects: {},
-        replyText: 'Eyeballing 5,000 rows and flattering the panel is risky!',
+        replyText: 'Flattery won’t catch duplicate invoice IDs.',
         xpReward: 0,
       },
       {
         id: 'fail_approx_vlookup',
-        label:
-          '“Just drag VLOOKUP with TRUE approximate match and round numbers nicely for the boss.”',
+        label: '“Drag VLOOKUP TRUE & round nicely.”',
         effects: {},
-        replyText: 'Approximate match on unsorted invoice IDs silently pulls wrong rows.',
+        replyText: 'Approximate match pulls wrong rows on unsorted IDs.',
         xpReward: 0,
       },
     ],
@@ -44,31 +40,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Before releasing a ৳4,50,000 corporate vendor payment in Dhaka, which mandatory NBR & audit documents must be verified?',
+    text: 'Before paying a ৳4.5L vendor bill, what’s mandatory?',
     choices: [
       {
         id: 'pass_nbr_compliance',
-        label:
-          '“Approved PO, signed delivery challan, tax invoice with BIN/TIN, Mushak-6.3, and AIT/VDS deduction check.”',
+        label: '“PO, challan, Mushak-6.3 & AIT/VDS check.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Full 3-way match plus Mushak-6.3 and AIT/VDS checks keep audits clean.',
+        replyText: '3-way match + Mushak-6.3 keeps NBR audits clean.',
         xpReward: 15,
       },
       {
         id: 'fail_bypass_loyalty',
-        label:
-          '“If Kamrul Sir sends a WhatsApp voice note saying urgent, I pay first and collect papers later!”',
+        label: '“Boss WhatsApp ping = pay first, papers later!”',
         effects: {},
-        replyText: 'Bypassing Mushak-6.3 & PO controls causes immediate NBR audit failure.',
+        replyText: 'Skipping Mushak-6.3 fails NBR audits instantly.',
         xpReward: 0,
       },
       {
         id: 'fail_chanda_receipt',
-        label:
-          '“Just attach a handwritten bKash screenshot and trust the vendor’s word, Apa!”',
+        label: '“Handwritten bKash screenshot works, right?”',
         effects: {},
-        replyText: 'A personal bKash screenshot is not a compliant VAT/tax invoice.',
+        replyText: 'Not a valid VAT/tax invoice.',
         xpReward: 0,
       },
     ],
@@ -80,31 +72,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Sales promised a client 4 weeks of scope to be delivered in 4 days. What is your professional response in the kickoff review?',
+    text: 'Sales sold 4 weeks of work in 4 days. Your call?',
     choices: [
       {
         id: 'pass_phased_mvp',
-        label:
-          '“Map exact effort, propose a phased MVP for Day 4, and document quality & timeline tradeoffs in writing.”',
+        label: '“Propose phased MVP & flag risks in writing.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Transparent scoping and phased milestones protect both client trust and delivery.',
+        replyText: 'Transparent scoping protects client trust.',
         xpReward: 15,
       },
       {
         id: 'fail_midnight_yes',
-        label:
-          '“‘Yes Sir, impossible is nothing!’ Then pull four all-nighters and pray nothing breaks.”',
+        label: '“Yes Sir! 4 all-nighters & pray!”',
         effects: {},
-        replyText: 'Blindly overpromising leads to live client crashes.',
+        replyText: 'Blind overpromising ships crashes.',
         xpReward: 0,
       },
       {
         id: 'fail_blame_sales',
-        label:
-          '“Stay silent now, ship buggy drafts on Day 4, and blame Sales during the escalation.”',
+        label: '“Ship bugs Day 4, blame Sales later.”',
         effects: {},
-        replyText: 'Hiding known timeline risks hurts the entire organization.',
+        replyText: 'Hiding risks burns the whole team.',
         xpReward: 0,
       },
     ],
@@ -116,31 +104,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Ten minutes after emailing the Q3 revenue summary to the MD, you catch a formula error inflating revenue by 12%. What do you do?',
+    text: 'You emailed Q3 revenue 12% too high. Next move?',
     choices: [
       {
         id: 'pass_transparent_fix',
-        label:
-          '“Send an immediate corrected revision, state the exact 12% variance & root cause, and apologize concisely.”',
+        label: '“Send corrected version & variance ASAP.”',
         effects: { bossFavor: 9, politics: 5 },
-        replyText:
-          'Fast, factual correction stops bad executive decisions before they happen.',
+        replyText: 'Fast corrections beat bad board decisions.',
         xpReward: 15,
       },
       {
         id: 'fail_hide_error',
-        label:
-          '“Quietly fix it next month hoping nobody notices—no need to embarrass the team.”',
+        label: '“Fix quietly next month. Nobody noticed.”',
         effects: {},
-        replyText: 'Leaving inflated revenue uncorrected misleads board decisions.',
+        replyText: 'Inflated numbers mislead leadership.',
         xpReward: 0,
       },
       {
         id: 'fail_blame_intern',
-        label:
-          '“Say the intern edited the cell and praise Kamrul Sir’s leadership for spotting trends.”',
+        label: '“Blame the intern & praise Sir’s vision.”',
         effects: {},
-        replyText: 'Scapegoating juniors with flattery fails integrity checks.',
+        replyText: 'Scapegoating fails integrity checks.',
         xpReward: 0,
       },
     ],
@@ -152,31 +136,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Monthly billed revenue is ৳5 Crore, operating costs are ৳4.6 Crore, and ৳60 Lakh of that revenue sits in overdue receivables. What is our real cash position this month?',
+    text: 'Billed ৳5Cr, cost ৳4.6Cr, unpaid ৳60L. Real cash?',
     choices: [
       {
         id: 'pass_cashflow_math',
-        label:
-          '“Only ৳4.4 Cr cash collected vs ৳4.6 Cr cost—we face a ৳20 Lakh net cash deficit despite paper profit.”',
+        label: '“৳20L cash deficit — collected only ৳4.4Cr.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Accrual profit (৳40L) != collected cash (-৳20L). Spot-on working capital math!',
+        replyText: 'Paper profit isn’t cash in bank. Sharp!',
         xpReward: 15,
       },
       {
         id: 'fail_paper_brag',
-        label:
-          '“৳5 Crore revenue means huge success! Under your leadership cash will magically double!”',
+        label: '“৳5Cr revenue! Sir, we’re rich!”',
         effects: {},
-        replyText: 'Confusing billed revenue with collected cash ignores the ৳20L shortfall.',
+        replyText: 'Uncollected bills can’t pay payroll.',
         xpReward: 0,
       },
       {
         id: 'fail_ignore_receivables',
-        label:
-          '“We made ৳40 Lakh profit—overdue client bills are accounting’s headache, not cashflow.”',
+        label: '“৳40L profit. Overdue bills don’t count.”',
         effects: {},
-        replyText: 'Uncollected receivables directly starve payroll and vendor cash.',
+        replyText: 'Receivables directly starve cashflow.',
         xpReward: 0,
       },
     ],
@@ -188,31 +168,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'You get an email from "md-urgent@company-portal.co" demanding an immediate ৳2,00,000 vendor wire because the MD is boarding a flight. What is the right step?',
+    text: '“md-urgent@company-portal.co” wants ৳2L wire now.',
     choices: [
       {
         id: 'pass_phishing_verify',
-        label:
-          '“Verify the lookalike domain, refuse email-only authorization, confirm via known phone callback, and require dual approval.”',
+        label: '“Flag spoof domain, call known number.”',
         effects: { bossFavor: 9, politics: 5 },
-        replyText:
-          'Strict domain check + out-of-band callback stops BEC wire fraud cold.',
+        replyText: 'Out-of-band callback stops wire fraud cold.',
         xpReward: 15,
       },
       {
         id: 'fail_wire_obedience',
-        label:
-          '“Wire it within 5 minutes! When the MD commands, true loyalty never questions!”',
+        label: '“Wire in 5 mins! Loyalty first!”',
         effects: {},
-        replyText: 'That was a lookalike phishing domain—company just lost ৳2,00,000!',
+        replyText: 'Phishing domain just stole ৳2L!',
         xpReward: 0,
       },
       {
         id: 'fail_reply_email',
-        label:
-          '“Reply to the same email thread asking ‘Sir, confirm korben?’ before wiring.”',
+        label: '“Reply to that email asking to confirm.”',
         effects: {},
-        replyText: 'Replying to the attacker’s thread verifies nothing!',
+        replyText: 'Replying to the attacker verifies nothing.',
         xpReward: 0,
       },
     ],
@@ -224,31 +200,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Five teammates edit the same master financial workbook every day and formulas keep getting overwritten. How do you prevent #REF! breaks permanently?',
+    text: '5 people keep breaking your master Excel formulas.',
     choices: [
       {
         id: 'pass_workbook_controls',
-        label:
-          '“Separate raw inputs from protected formula sheets, use cloud Version History, and restrict master edit rights.”',
+        label: '“Lock formula sheets, separate inputs, version it.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Protected formula ranges + versioned cloud control eliminate silent corruption.',
+        replyText: 'Clean access controls kill #REF! bugs.',
         xpReward: 15,
       },
       {
         id: 'fail_final_v9',
-        label:
-          '“Save copies named Master_Final_v9_BOSS_APPROVED_NEW.xlsx in WhatsApp every evening!”',
+        label: '“Save Final_v9_BOSS.xlsx on WhatsApp!”',
         effects: {},
-        replyText: 'Email/WhatsApp file sprawl guarantees conflicting numbers.',
+        replyText: 'File sprawl guarantees wrong numbers.',
         xpReward: 0,
       },
       {
         id: 'fail_blame_teammates',
-        label:
-          '“Keep it open to everyone and screenshot Last Modified so you never take the blame.”',
+        label: '“Leave open & screenshot who broke it.”',
         effects: {},
-        replyText: 'Screenshot defense does not fix broken production spreadsheets.',
+        replyText: 'Blame screenshots don’t fix broken reports.',
         xpReward: 0,
       },
     ],
@@ -260,31 +232,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: 'We spent ৳3,00,000 on a Dhaka digital campaign. An agency boasts 200,000 likes, while sales brought 120 paid orders worth ৳2,40,000 gross revenue. How do you assess ROI?',
+    text: 'Spent ৳3L on ads: 200k likes, ৳2.4L gross sales. ROI?',
     choices: [
       {
         id: 'pass_cac_roi',
-        label:
-          '“Campaign is net-negative right now (CAC ৳2,500 vs ৳2,000 avg order); analyze margin, LTV, and funnel drop-offs.”',
+        label: '“Net negative right now — check margin & LTV.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Evaluating unit economics (CAC vs gross margin & LTV) beats vanity likes every time.',
+        replyText: 'Unit economics beat vanity likes every time.',
         xpReward: 15,
       },
       {
         id: 'fail_vanity_likes',
-        label:
-          '“200,000 likes is viral! Sir’s brand vision won the whole internet this quarter!”',
+        label: '“200k likes! Viral genius, Sir!”',
         effects: {},
-        replyText: 'Likes don’t pay payroll when CAC exceeds order value.',
+        replyText: 'Likes don’t pay payroll.',
         xpReward: 0,
       },
       {
         id: 'fail_hide_cost',
-        label:
-          '“Report only gross clicks and tell the MD the creative team worked super hard.”',
+        label: '“Report clicks only & skip the spend.”',
         effects: {},
-        replyText: 'Masking negative ROI metrics fails analytical review.',
+        replyText: 'Hiding negative ROI fails review.',
         xpReward: 0,
       },
     ],
@@ -296,31 +264,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'An old university friend working at a competitor offers to trade "unofficial salary & client pricing benchmarks" over coffee. How do you respond?',
+    text: 'Friend at rival wants to trade salary/pricing sheets.',
     choices: [
       {
         id: 'pass_nda_refusal',
-        label:
-          '“Politely decline—proprietary pricing & payroll data are confidential under NDA and company ethics.”',
+        label: '“Hard pass — NDA covers pricing & pay.”',
         effects: { bossFavor: 9, politics: 5 },
-        replyText:
-          'Protecting confidential pricing and employee data is non-negotiable.',
+        replyText: 'Confidentiality is non-negotiable.',
         xpReward: 15,
       },
       {
         id: 'fail_trade_gossip',
-        label:
-          '“Share rough ranges at the tong so you can bring back competitor gossip to impress the boss!”',
+        label: '“Swap rough numbers over tong cha!”',
         effects: {},
-        replyText: 'Leaking internal pricing & salary data violates NDA policy.',
+        replyText: 'That’s a textbook NDA breach.',
         xpReward: 0,
       },
       {
         id: 'fail_blur_screenshot',
-        label:
-          '“Send cropped screenshots with ‘View Once’ on WhatsApp so there’s no trace.”',
+        label: '“Send WhatsApp View-Once screenshots.”',
         effects: {},
-        replyText: 'View-Once leaks are still serious confidentiality breaches.',
+        replyText: 'Still a serious data leak.',
         xpReward: 0,
       },
     ],
@@ -332,31 +296,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Senior Team Lead',
     context: 'meeting',
     weather: 'sunny',
-    text: 'After a 45-minute service outage during peak billing, what must go into a proper post-incident report?',
+    text: '45-min billing outage. Must-have in incident report?',
     choices: [
       {
         id: 'pass_blameless_rca',
-        label:
-          '“Objective UTC/BST timeline, root technical cause, customer impact metrics, and preventive action items with owners & dates.”',
+        label: '“Timeline, root cause, impact & owner fixes.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Structured RCA with measurable fixes prevents repeat outages.',
+        replyText: 'Blameless RCA stops repeat outages.',
         xpReward: 15,
       },
       {
         id: 'fail_praise_boss_outage',
-        label:
-          '“Write two paragraphs praising how calmly management handled the crisis and promise harder work.”',
+        label: '“Two paragraphs praising boss’s calm!”',
         effects: {},
-        replyText: 'Flattery without root-cause remediation leaves the bug live.',
+        replyText: 'Flattery leaves the bug live.',
         xpReward: 0,
       },
       {
         id: 'fail_isp_excuse',
-        label:
-          '“Blame random Dhaka fiber cuts in one sentence and close the ticket immediately.”',
+        label: '“Blame fiber cut & close ticket.”',
         effects: {},
-        replyText: 'Dismissing incidents without evidence or preventive checks fails QA.',
+        replyText: 'Zero evidence, zero fix.',
         xpReward: 0,
       },
     ],
@@ -368,31 +328,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'Department Head',
     context: 'meeting',
     weather: 'sunny',
-    text: 'At 2:00 PM you have (A) a statutory regulatory filing due at 3:00 PM, (B) slide color tweaks for tomorrow’s sync, and (C) an optional tea chat. What comes first?',
+    text: '2 PM: 3 PM legal filing, tomorrow’s slide colors, or cha?',
     choices: [
       {
         id: 'pass_priority_impact',
-        label:
-          '“Complete the 3:00 PM regulatory filing first (highest deadline & penalty risk), notify stakeholders, then format tomorrow’s slides.”',
+        label: '“3 PM legal filing first, slides later.”',
         effects: { bossFavor: 8, politics: 5 },
-        replyText:
-          'Prioritizing by hard deadline and business/compliance impact is exact.',
+        replyText: 'Hard deadline & penalty risk always win.',
         xpReward: 15,
       },
       {
         id: 'fail_loudest_ping',
-        label:
-          '“Do whichever task Sajid Bhaiya pings loudest about on WhatsApp—visibility first!”',
+        label: '“Whichever pings loudest on WhatsApp!”',
         effects: {},
-        replyText: 'Chasing noise over statutory deadlines risks heavy fines.',
+        replyText: 'Noise over deadlines costs heavy fines.',
         xpReward: 0,
       },
       {
         id: 'fail_slide_colors',
-        label:
-          '“Make the slides gorgeous first so Kamrul Sir likes the colors tomorrow.”',
+        label: '“Pretty slides first to impress Sir.”',
         effects: {},
-        replyText: 'Missing a hard 3 PM compliance deadline for slide colors fails triage.',
+        replyText: 'Missed filing for hex codes.',
         xpReward: 0,
       },
     ],
@@ -404,31 +360,27 @@ export const FACTUAL_INTERVIEW_QUESTION_POOL: DialogueNode[] = [
     speakerRole: 'HR Manager',
     context: 'meeting',
     weather: 'sunny',
-    text: 'Final alignment—what do you expect regarding role clarity, working hours, and compensation in this organization?',
+    text: 'Final check: what do you expect from this role?',
     choices: [
       {
         id: 'pass_merit_terms',
-        label:
-          '“Clear measurable KPIs, transparent salary aligned to role band, and structured hours with fair notice for urgent releases.”',
+        label: '“Clear KPIs, fair band pay & sane hours.”',
         effects: { bossFavor: 8, politics: 6 },
-        replyText:
-          'Clear expectations, accountable KPIs, and sustainable hours pass the review!',
+        replyText: 'Clarity & fairness pass this panel!',
         xpReward: 15,
       },
       {
         id: 'fail_free_family_telbaji',
-        label:
-          '“Salary zero holeo cholbe Apa—we are a family! I will even pay Sir’s DESCO bills at 2 AM!”',
+        label: '“Pay zero holeo cholbe — we’re family!”',
         effects: {},
-        replyText: 'This panel rejects sycophancy—we hire on professional clarity.',
+        replyText: 'This panel skips sycophancy.',
         xpReward: 0,
       },
       {
         id: 'fail_flatter_panel',
-        label:
-          '“Just being near such visionary leaders is my real salary, Sir/Apa!”',
+        label: '“Just breathing your air is salary enough!”',
         effects: {},
-        replyText: 'Empty flattery does not pass this interview panel.',
+        replyText: 'Empty flattery doesn’t fly here.',
         xpReward: 0,
       },
     ],
