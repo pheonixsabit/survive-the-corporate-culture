@@ -1,11 +1,13 @@
 import React from 'react';
-import type { DayPhase, Rank, Stats } from '../types/game';
+import type { CompanyCultureTier, DayPhase, Rank, Stats } from '../types/game';
 
 interface HudBarProps {
   day?: number;
   companyNumber: number;
   companyName?: string;
   department?: string;
+  cultureTier?: CompanyCultureTier;
+  isTimeRigid?: boolean;
   shiftTimeLabel?: string;
   dayPhase?: DayPhase;
   xp: number;
@@ -22,6 +24,7 @@ interface HudBarProps {
   onAttemptPromotion: () => void;
   onQuickTask: () => void;
   onOpenDialogue: () => void;
+  hasDialogue?: boolean;
   onOpenTutorial?: () => void;
   onToggleMute: () => void;
   onCycleBgmTrack: () => void;
@@ -49,6 +52,8 @@ export const HudBar: React.FC<HudBarProps> = ({
   companyNumber,
   companyName,
   department,
+  cultureTier,
+  isTimeRigid,
   shiftTimeLabel,
   dayPhase,
   xp,
@@ -65,6 +70,7 @@ export const HudBar: React.FC<HudBarProps> = ({
   onAttemptPromotion,
   onQuickTask,
   onOpenDialogue,
+  hasDialogue = true,
   onOpenTutorial,
   onToggleMute,
   onCycleBgmTrack,
@@ -164,9 +170,30 @@ export const HudBar: React.FC<HudBarProps> = ({
               }}
               title={companyName && department ? `${companyName} — ${department}` : companyName}
             >
+              {cultureTier === 'heaven' ? '✨ ' : cultureTier === 'hell' ? '🔥 ' : ''}
               {companyName ?? `${formatOrdinal(companyNumber)} Co.`}
               {department ? ` • ${department}` : ''}
             </div>
+
+            {isTimeRigid && (
+              <span
+                title="Time-valuing company: normally exits at 6:00 PM sharp with paid OT on rare emergencies"
+                style={{
+                  borderRadius: '999px',
+                  padding: '0.14rem 0.42rem',
+                  backgroundColor: '#E6F9F7',
+                  border: '1px solid rgba(46, 196, 182, 0.4)',
+                  fontFamily: "'Fredoka', sans-serif",
+                  fontWeight: 600,
+                  fontSize: '0.62rem',
+                  color: '#0F766E',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
+              >
+                OT৳
+              </span>
+            )}
 
             {shiftTimeLabel && (
               <div
@@ -514,7 +541,7 @@ export const HudBar: React.FC<HudBarProps> = ({
               whiteSpace: 'nowrap',
             }}
           >
-            {isMaxRank ? 'Max Position' : `Promotion ${promotionChance}%`}
+            {isMaxRank ? '👑 Chairman' : `Promotion ${promotionChance}%`}
           </div>
         )}
 
@@ -542,14 +569,17 @@ export const HudBar: React.FC<HudBarProps> = ({
             type="button"
             style={{
               ...roundBtnStyle,
-              backgroundColor: '#EEF0FF',
+              backgroundColor: hasDialogue ? '#EEF0FF' : '#F1F5F9',
+              opacity: hasDialogue ? 1 : 0.45,
+              cursor: hasDialogue ? 'pointer' : 'not-allowed',
             }}
+            disabled={!hasDialogue}
             onClick={onOpenDialogue}
-            title="Open Conversation"
-            aria-label="Open Conversation"
+            title={hasDialogue ? 'Open Conversation' : 'No active conversation'}
+            aria-label={hasDialogue ? 'Open Conversation' : 'No active conversation'}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6CFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#B8B5FF" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={hasDialogue ? '#5B6CFF' : '#8D99AE'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill={hasDialogue ? '#B8B5FF' : 'none'} />
             </svg>
           </button>
 

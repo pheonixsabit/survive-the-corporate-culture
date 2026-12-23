@@ -32,7 +32,7 @@ const SLIDES: IntroSlide[] = [
   },
   {
     badge: '03 / 04 • OFFICE RUSH',
-    title: 'Beat the 5 PM Clock',
+    title: 'Beat the 6 PM Clock',
     subtitle: 'Manage Health, Politics, Boss Favor & climb 18 ranks.',
     bgGradient: 'linear-gradient(160deg, #FFF8E1 0%, #FFF7EC 100%)',
     accent: '#E09F1F',

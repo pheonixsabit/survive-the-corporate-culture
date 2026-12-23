@@ -424,7 +424,7 @@ export const DAY1_INTRO_EVENT_POOL: readonly IntroEventTemplate[] = [
       },
       {
         id: 'sip_water_stay_zen',
-        label: '“Sip cold water & mentally plan your 5 PM escape route.”',
+        label: '“Sip cold water & mentally plan your 6 PM escape route.”',
         effects: { sanity: 6 },
         replyText: 'Calm mind preserved through all 40 slides!',
         xpReward: 5,
@@ -892,7 +892,7 @@ export const DAY1_INTRO_EVENT_POOL: readonly IntroEventTemplate[] = [
   },
   {
     id: 'd1_intro_32',
-    title: '5 PM Deadline & Office Culture Briefing',
+    title: '6 PM Deadline & Office Culture Briefing',
     speaker: 'boss',
     speakerName: 'Kamrul Sir',
     speakerRole: 'Department Head',
@@ -904,7 +904,7 @@ export const DAY1_INTRO_EVENT_POOL: readonly IntroEventTemplate[] = [
           ? 'People actually support each other here—great Health regen & patient deadlines, though 5 PM discipline still matters!'
           : c.cultureTier === 'hell'
           ? 'This is a pressure-cooker Hell tower: desk alerts escalate FAST and late overtime drains extra Sanity!'
-          : 'Watch your seniors’ desks for yellow (!) and red (!!) alerts—submit before 5:00 PM for Boss Favor!';
+          : 'Watch your seniors’ desks for yellow (!) and red (!!) alerts—submit before 6:00 PM for Boss Favor!';
       return `Final ${c.department} briefing at ${c.name} (${c.sector}): ${tierNote} Ready to clock in on your first shift?`;
     },
     choices: [
@@ -912,7 +912,7 @@ export const DAY1_INTRO_EVENT_POOL: readonly IntroEventTemplate[] = [
         id: 'early_submissions',
         label: '“Ready Sir! Early submissions & zero task bombs!”',
         effects: { bossFavor: 6 },
-        replyText: '5:00 PM-er agei sob submit korbo Sir!',
+        replyText: '6:00 PM-er agei sob submit korbo Sir!',
         xpReward: 5,
       },
       {

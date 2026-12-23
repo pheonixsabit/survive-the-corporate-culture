@@ -212,7 +212,6 @@ h1, h2, h3, h4, .font-heading {
   border: 1px solid rgba(43, 45, 66, 0.09);
   border-bottom: 3px solid #E4DDD2;
   border-radius: 14px;
-  padding: 0.45rem 0.2rem;
   cursor: pointer;
   user-select: none;
   color: var(--ink);
@@ -456,4 +455,16 @@ h1, h2, h3, h4, .font-heading {
 ::-webkit-scrollbar-thumb {
   background: rgba(141, 153, 174, 0.4);
   border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-flash-overlay,
+  .confetti-piece,
+  .stamp-slam,
+  .modal-backdrop,
+  .modal-sheet {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

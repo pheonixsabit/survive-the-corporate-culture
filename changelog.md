@@ -693,3 +693,31 @@
 - Modified `G:\game c2\src\index.css`: Tightened `.bottom-dock` and `.dock-tile` vertical padding for more office stage breathing room.
 - Bumped version to `6.1.0` (`versionCode 10`) in `package.json`, `index.html`, `src/App.tsx`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
 - Built & verified signed APK `SurviveTheCorporateCulture-6.1.0.apk` / `SurviveTheCorporateCulture.apk` (`2,782,304` bytes, SHA-256 `87B22F8FC74D176BC01336392D568C3216237CEA82B506CB46EA8ED4FFF8BF36`, `v2`/`v3` verified).
+
+
+## [2026-12-24 00:00:30 +06:00]
+**Summary:** Created the `v5.1.0` → `v6.1.0` handover document at `I:\game c2\hand over\v5.1 to 6.1 hand over.md` with verified git commits/tags, APK sizes/SHA-256 hashes, `localStorage` keys, updater behavior, and build environment notes (no secrets included).
+**Changes:**
+- Created `I:\game c2\hand over\v5.1 to 6.1 hand over.md`.
+- Removed accidental empty `G:\game c2\thinking.md` created before confirming the active project returned to `I:\game c2` after server restart.
+
+## [2026-12-24 00:01:15 +06:00]
+**Summary:** Audited the full codebase and data integrity (33 unique endings, 0 missing/unused refs, 12 factual / 10 ethical / 10 standard interview questions), fixed remaining gameplay and UI bugs, added Chairman victory celebration, synced 5 PM → 6 PM and Zzz reward copy, and verified with `tsc && vite build`.
+**Changes:**
+- Modified `src/engine/useGameEngine.ts`: Honored `choice.xpReward` inside `selectChoice`, surfaced `choice.replyText` after `five_pm_twist` choices, and guarded `openDialogue()` against empty `currentNode`/`currentScenario`.
+- Modified `src/components/HudBar.tsx`: Added `hasDialogue` prop to disable/dim the conversation button when no dialogue is active, and updated max-rank pill to `Chairman`.
+- Modified `src/App.tsx`: Replaced hardcoded `v6.1.0` with `APP_VERSION`, tracked and cleared the interview drop-out timeout via `useRef`, passed `hasDialogue` to `HudBar`, and added a dedicated Chairman victory header in the promotion cutscene card.
+- Modified `src/components/IntroSlideshow.tsx`: Updated slide 3 title from `Beat the 5 PM Clock` to `Beat the 6 PM Clock`.
+- Modified `src/components/TutorialModal.tsx`: Updated `5:00 PM` to `6:00 PM` and synced Zzz wake rewards to match code (`+10 XP & +2 Politics`).
+- Modified `src/index.css`: Removed duplicate `padding` rule on `.dock-tile` so the slimmer v6.1.0 dock padding takes effect.
+
+## [2026-12-24 00:07:00 +06:00]
+**Summary:** Implemented UX polish improvements, bumped version to `v7.0.0` (`versionCode 11`), built and verified the web bundle and signed Android release APK (`SurviveTheCorporateCulture-7.0.0.apk` and `SurviveTheCorporateCulture.apk`).
+**Changes:**
+- Modified `src/App.tsx`: Added first-time intro memory (`survive_corp_bd_intro_seen_v1`), replaced `window.confirm()` with an in-app Reset Progress confirmation sheet, passed `cultureTier` / `isTimeRigid` to `HudBar`, and added a `New Career` button on the Chairman promotion card.
+- Modified `src/components/HudBar.tsx`: Displayed compact `Heaven` (`✨`) / `Hell` (`🔥`) indicators and an `OT৳` badge for rigid time-valuing companies.
+- Modified `src/components/AlmanacModal.tsx`: Added filter pills (`All`, `Unlocked`, `Locked`, `Easter Eggs`) with counts and an empty state.
+- Modified `src/index.css`: Added `@media (prefers-reduced-motion: reduce)` support for modal, flash, stamp, and confetti animations.
+- Modified `src/data/companies.ts`, `src/data/introEvents.ts`, and `README.md`: Synced remaining `5 PM` deadline copy to `6 PM`.
+- Bumped version to `7.0.0` (`versionCode 11`) in `package.json`, `index.html`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+- Synced Capacitor Android and built signed release APK via `gradlew.bat assembleRelease` (`2,783,468` bytes, SHA-256 `C3B9D037BE1E498783C277AE94F272F93A3879BA7237CE91692D27CED4FCF220`, `v2`/`v3` verified).

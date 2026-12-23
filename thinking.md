@@ -633,3 +633,29 @@
 3. Compile signed release APK via `gradlew.bat assembleRelease`, copy to `SurviveTheCorporateCulture-6.1.0.apk` and `SurviveTheCorporateCulture.apk`, verify via `aapt2` and `apksigner`.
 4. Commit, tag `v6.1.0`, and push to `origin main` and `origin v6.1.0`.
 5. Update `changelog.md`.
+
+## [2026-12-23 23:59:15 +06:00]
+**Intent:** Audit and complete the remaining parts of "Survive the Corporate Culture" and deliver a UX improvement review.
+**Planned Approach:**
+1. Inspect git history, `package.json`, `README.md`, and recent `changelog.md` / `thinking.md` entries to see what is done and what remains.
+2. Audit `src/` code, build/typecheck (`npm run build` / `npx tsc --noEmit`), and review all game systems (scenarios, interviews, companies, endings, audio, UI/HUD, modals, mobile/Android).
+3. Fix any bugs, missing features, or incomplete wiring needed for a complete, polished game.
+4. Run verification (typecheck, build, and browser/visual check if appropriate).
+5. Deliver a clear summary of changes plus a thorough UX review with prioritized recommendations.
+
+
+## [2026-12-23 23:59:55 +06:00]
+**Intent:** Create the `v5.1.0` → `v6.1.0` handover form in `I:\game c2\hand over\v5.1 to 6.1 hand over.md` matching the structure and conventions of `v4 to 5.1 hand over.md` (no secrets).
+**Planned Approach:**
+1. Verify git history, tags, and APK sizes/SHA-256 hashes in `I:\game c2`.
+2. Write `I:\game c2\hand over\v5.1 to 6.1 hand over.md`.
+3. Update `I:\game c2\changelog.md`.
+
+## [2026-12-24 00:03:18 +06:00]
+**Intent:** Implement the prioritized UX improvements from the review and release version `7.0.0` (`versionCode 11`) with a verified web build and signed Android APK.
+**Planned Approach:**
+1. Implement high-impact and polish UX improvements: in-app Reset Progress confirmation sheet, Almanac filter pills (`All`, `Unlocked`, `Locked`, `Easter Eggs`), company culture/time-rigid badge in `HudBar`, first-time intro memory (`localStorage`), `prefers-reduced-motion` accessibility styles, and remaining `5 PM` → `6 PM` copy sync.
+2. Add Chairman replay/new-career CTA on the Chairman promotion card.
+3. Bump version to `7.0.0` (`versionCode 11`) across `package.json`, `index.html`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
+4. Run `tsc && vite build`, `npx cap sync android`, and compile/verify the signed release APK (`SurviveTheCorporateCulture-7.0.0.apk` / `SurviveTheCorporateCulture.apk`).
+5. Append completion notes to `changelog.md`, commit, and tag `v7.0.0`.

@@ -41,7 +41,7 @@ const MILESTONE_CARDS: Record<TutorialMilestoneId, TutorialStep> = {
     bullets: [
       'Tap yellow (!) or red (!!) bubbles on senior desks to grab tasks.',
       'Finish tasks before they turn into a Bomb (auto-fired!).',
-      'Watch your Health bar & submit before 5:00 PM to gain XP.',
+      'Watch your Health bar & submit before 6:00 PM to stay sharp.',
     ],
   },
   first_promotion: {
@@ -60,7 +60,7 @@ const MILESTONE_CARDS: Record<TutorialMilestoneId, TutorialStep> = {
     summary: 'Leadership unlocked! You now supervise junior staff.',
     bullets: [
       'Watch for floating "z z Z" bubbles on Full-time, Contract & Intern desks.',
-      'Tap sleeping juniors to wake them up for free Politics & Boss Favor!',
+      'Tap sleeping juniors to wake them up for free XP (+10) & Politics (+2)!',
     ],
   },
   manager_leadership: {
@@ -128,7 +128,7 @@ const STEPS: TutorialStep[] = [
     bullets: [
       'Zzz management unlocks at Assistant Manager (wake Full-time, Contract, Intern).',
       'At Manager+, your focus shifts to waking Assistant Managers.',
-      'Tap sleeping subordinates to wake them up for extra Politics & Boss Favor!',
+      'Tap sleeping subordinates to wake them up for extra XP (+10) & Politics (+2)!',
     ],
   },
   {

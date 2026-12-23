@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { APP_VERSION } from './config/appVersion';
 import { useGameEngine } from './engine/useGameEngine';
 import {
   checkForAppUpdate,
@@ -18,6 +19,25 @@ import { IntroSlideshow } from './components/IntroSlideshow';
 import { UpdateModal } from './components/UpdateModal';
 
 const CONFETTI_COLORS = ['#5B6CFF', '#2EC4B6', '#FFC145', '#FF6B6B', '#B8B5FF'];
+const INTRO_SEEN_KEY = 'survive_corp_bd_intro_seen_v1';
+
+function loadIntroSeen(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function saveIntroSeen(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(INTRO_SEEN_KEY, 'true');
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function formatOrdinalCo(n: number): string {
   const mod100 = n % 100;
@@ -123,13 +143,16 @@ export function App() {
     isRepeatCompany,
     currentCompanyPastFailures,
     repeatCompanyNote,
+    isTimeRigidCompany,
   } = useGameEngine();
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !loadIntroSeen());
   const [isInterviewDropping, setIsInterviewDropping] = useState(false);
+  const interviewDropTimerRef = useRef<number | null>(null);
   const [isAlmanacOpen, setIsAlmanacOpen] = useState(false);
   const [isTasksOpen, setIsTasksOpen] = useState(false);
   const [isSkillOpen, setIsSkillOpen] = useState(false);
+  const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [updateCheck, setUpdateCheck] = useState<VersionCheckResult | null>(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
@@ -163,24 +186,45 @@ export function App() {
         getSkippedVersion() !== updateCheck.release.version));
 
   useEffect(() => {
+    if (interviewDropTimerRef.current !== null) {
+      window.clearTimeout(interviewDropTimerRef.current);
+      interviewDropTimerRef.current = null;
+    }
     setIsInterviewDropping(false);
   }, [interviewNode?.id, phase]);
+
+  useEffect(() => {
+    return () => {
+      if (interviewDropTimerRef.current !== null) {
+        window.clearTimeout(interviewDropTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleInterviewChoiceClick = (choice: Parameters<typeof selectInterviewChoice>[0]) => {
     if (isInterviewDropping) return;
     setIsInterviewDropping(true);
-    window.setTimeout(() => {
+    interviewDropTimerRef.current = window.setTimeout(() => {
+      interviewDropTimerRef.current = null;
       selectInterviewChoice(choice);
     }, 190);
   };
 
   const handleResetProgress = () => {
-    if (window.confirm('Reset all career progress, upgrades, rank, wallet, and Office Diary entries?')) {
-      setIsAlmanacOpen(false);
-      setIsTasksOpen(false);
-      setIsSkillOpen(false);
-      resetProgression();
-    }
+    setIsResetConfirmOpen(true);
+  };
+
+  const confirmResetProgress = () => {
+    setIsResetConfirmOpen(false);
+    setIsAlmanacOpen(false);
+    setIsTasksOpen(false);
+    setIsSkillOpen(false);
+    resetProgression();
+  };
+
+  const handleCompleteIntro = () => {
+    saveIntroSeen();
+    setShowIntro(false);
   };
 
   const handleQuickTask = () => {
@@ -193,7 +237,7 @@ export function App() {
   return (
     <div className="portrait-shell">
       {showIntro ? (
-        <IntroSlideshow onComplete={() => setShowIntro(false)} />
+        <IntroSlideshow onComplete={handleCompleteIntro} />
       ) : phase === 'title' ? (
         <main
           style={{
@@ -228,7 +272,7 @@ export function App() {
                 boxShadow: '0 3px 10px rgba(46, 196, 182, 0.28)',
               }}
             >
-              Bangladesh Edition • v6.1.0 • {totalRanks} Ranks
+              Bangladesh Edition • v{APP_VERSION} • {totalRanks} Ranks
             </span>
             <h1
               className="font-heading"
@@ -637,6 +681,8 @@ export function App() {
             companyNumber={companyNumber}
             companyName={currentCompany.name}
             department={currentCompany.department}
+            cultureTier={currentCompany.cultureTier}
+            isTimeRigid={isTimeRigidCompany}
             shiftTimeLabel={shiftTimeLabel}
             dayPhase={dayPhase}
             xp={xp}
@@ -653,6 +699,7 @@ export function App() {
             onAttemptPromotion={attemptPromotion}
             onQuickTask={handleQuickTask}
             onOpenDialogue={openDialogue}
+            hasDialogue={Boolean(currentNode && currentScenario)}
             onToggleMute={toggleMute}
             onCycleBgmTrack={cycleBgmTrack}
             onInspectPosition={inspectPositionEasterEgg}
@@ -1603,11 +1650,19 @@ export function App() {
                   className="pill"
                   style={{
                     alignSelf: 'center',
-                    backgroundColor: '#E6F9F7',
-                    color: '#1E9E92',
+                    backgroundColor:
+                      promotionSequence.newRankTitle === 'Chairman'
+                        ? '#FFF8E1'
+                        : '#E6F9F7',
+                    color:
+                      promotionSequence.newRankTitle === 'Chairman'
+                        ? '#D97706'
+                        : '#1E9E92',
                   }}
                 >
-                  Appraisal Passed
+                  {promotionSequence.newRankTitle === 'Chairman'
+                    ? '👑 Crowned Chairman!'
+                    : 'Appraisal Passed'}
                 </span>
                 <h2
                   className="font-heading"
@@ -1615,10 +1670,15 @@ export function App() {
                     margin: 0,
                     fontSize: '1.45rem',
                     lineHeight: 1.2,
-                    color: '#1E9E92',
+                    color:
+                      promotionSequence.newRankTitle === 'Chairman'
+                        ? '#D97706'
+                        : '#1E9E92',
                   }}
                 >
-                  You Are Promoted!
+                  {promotionSequence.newRankTitle === 'Chairman'
+                    ? 'You Beat the Corporate Ladder!'
+                    : 'You Are Promoted!'}
                 </h2>
                 <div className="card-inset" style={{ padding: '0.85rem' }}>
                   <div
@@ -1657,13 +1717,29 @@ export function App() {
                       </div>
                     )}
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-mint"
-                  onClick={dismissPromotionSequence}
-                >
-                  Continue
-                </button>
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-mint"
+                    style={{ flex: 1 }}
+                    onClick={dismissPromotionSequence}
+                  >
+                    Continue
+                  </button>
+                  {promotionSequence.newRankTitle === 'Chairman' && (
+                    <button
+                      type="button"
+                      className="btn btn-sunny"
+                      style={{ flex: 1 }}
+                      onClick={() => {
+                        dismissPromotionSequence();
+                        restartGame();
+                      }}
+                    >
+                      New Career
+                    </button>
+                  )}
+                </div>
               </div>
             </>
           )}
@@ -1789,6 +1865,86 @@ export function App() {
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* In-app Reset Progress Confirmation Sheet */}
+      {isResetConfirmOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-confirm-title"
+          style={{ zIndex: 75 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsResetConfirmOpen(false);
+          }}
+        >
+          <div
+            className="modal-sheet"
+            style={{
+              padding: '1.25rem 1.15rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.85rem',
+              backgroundColor: '#FFF7EC',
+              textAlign: 'center',
+            }}
+          >
+            <span
+              className="pill"
+              style={{
+                alignSelf: 'center',
+                backgroundColor: '#FFF0F0',
+                color: '#DC4B4B',
+                fontSize: '0.72rem',
+              }}
+            >
+              Danger Zone
+            </span>
+            <h2
+              id="reset-confirm-title"
+              className="font-heading"
+              style={{ margin: 0, fontSize: '1.2rem', color: '#2B2D42' }}
+            >
+              Reset All Progress?
+            </h2>
+            <div
+              className="card-inset"
+              style={{
+                padding: '0.75rem 0.9rem',
+                fontSize: '0.86rem',
+                color: '#4A4E69',
+                lineHeight: 1.45,
+                textAlign: 'left',
+              }}
+            >
+              This permanently clears your local save on this device:
+              <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.15rem' }}>
+                <li>Wallet balance &amp; Skill upgrades</li>
+                <li>Current rank, day &amp; company history</li>
+                <li>Office Diary ({unlockedEndings.length}/{allEndings.length}) &amp; Resistance Log</li>
+              </ul>
+            </div>
+            <div style={{ display: 'flex', gap: '0.55rem' }}>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                style={{ flex: 1 }}
+                onClick={() => setIsResetConfirmOpen(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-coral"
+                style={{ flex: 1 }}
+                onClick={confirmResetProgress}
+              >
+                Reset Everything
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

@@ -54,7 +54,7 @@ function buildStandardIntro(
           id: 'c_intro_2a',
           label: '“Understood Sir! Early submissions only!”',
           effects: { bossFavor: 5 },
-          replyText: 'Ji Sir! 5 PM-er agei sob submit korbo!',
+          replyText: 'Ji Sir! 6 PM-er agei sob submit korbo!',
           xpReward: 5,
         },
         {
@@ -102,7 +102,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Government',
     '3-hour file approvals, tea breaks, and "sub-station trip" memos.',
     'Every file needs three red-ink signatures and a peon dispatch.',
-    'Clear your substation memos before 5 PM—after that the generator shuts off!'
+    'Clear your substation memos before 6 PM—after that the generator shuts off!'
   ),
   makeCompany(
     'co_gov_water',
@@ -112,7 +112,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Government',
     'Knee-deep monsoon complaints, pump tenders, and slow biometric queues.',
     'Paperwork moves carefully here—never lose a yellow docket.',
-    'Finish the pump-house reports before 5 PM or face the evening inquiry!'
+    'Finish the pump-house reports before 6 PM or face the evening inquiry!'
   ),
   makeCompany(
     'co_gov_tax',
@@ -122,7 +122,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Government',
     'Dusty ledger rooms, stamp paper queues, and endless audit queries.',
     'Keep every challan carbon copy intact—auditors check margins.',
-    'Submit your tax dockets before 5 PM so the vault can lock on time!'
+    'Submit your tax dockets before 6 PM so the vault can lock on time!'
   ),
   makeCompany(
     'co_gov_landline',
@@ -132,7 +132,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Government',
     'Rotary-era bureaucracy, cable tenders, and 4 PM singara meetings.',
     'Our legacy exchange runs on patience and Rafiq Mama’s doodh cha.',
-    'Clear the line-fault tickets before 5 PM—do not leave files pending!'
+    'Clear the line-fault tickets before 6 PM—do not leave files pending!'
   ),
   makeCompany(
     'co_gov_metro',
@@ -142,7 +142,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Government',
     'Ribbon-cutting prep, VIP site walks, and traffic diversion charts.',
     'High-visibility projects mean sudden inspection calls at any hour.',
-    'Wrap up your progress sheets before 5 PM before the ministry review!'
+    'Wrap up your progress sheets before 6 PM before the ministry review!'
   ),
 
   // 2. Bank (5)
@@ -154,7 +154,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Bank',
     'Fast-booth queues, 400-page loan files, and Motijheel gridlock.',
     'Formal ties and three-signature vouchers are non-negotiable here.',
-    'Clear credit files before 5 PM and watch out for 5:45 PM MD audit twists!'
+    'Clear credit files before 6 PM and watch out for 5:45 PM MD audit twists!'
   ),
   makeCompany(
     'co_goldcoin_bank',
@@ -164,7 +164,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Bank',
     'Giant ledgers, cash-counter pressure, and 6 PM reconciliation.',
     'Not a single paisa can be off when the daily clearing bell rings.',
-    'Balance your clearing sheets before 5 PM—late errors cost Sanity!'
+    'Balance your clearing sheets before 6 PM—late errors cost Sanity!'
   ),
   makeCompany(
     'co_easternstar_bank',
@@ -174,7 +174,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Bank',
     'VIP lounge clients, credit-card targets, and polished blazers.',
     'High-net-worth clients expect instant replies and spotless manners.',
-    'Close your card-approval queue before 5 PM to earn my favor!'
+    'Close your card-approval queue before 6 PM to earn my favor!'
   ),
   makeCompany(
     'co_bengalcrest_bank',
@@ -184,7 +184,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Bank',
     'LC documentation, import bills, and strict compliance audits.',
     'Every trade-finance LC must pass Sharia & audit checks cleanly.',
-    'Submit your LC drafts before 5 PM before foreign correspondent banks close!'
+    'Submit your LC drafts before 6 PM before foreign correspondent banks close!'
   ),
   makeCompany(
     'co_shonar_bank',
@@ -194,7 +194,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Bank',
     'Monthly recovery targets, field visits, and 11 PM Excel trackers.',
     'Recovery ratios are reviewed every morning at 9:05 AM sharp.',
-    'Log your SME borrower calls before 5 PM or stay back for the review!'
+    'Log your SME borrower calls before 6 PM or stay back for the review!'
   ),
 
   // 3. NBFI (5)
@@ -206,7 +206,7 @@ export const COMPANIES: CompanyProfile[] = [
     'NBFI',
     'Pink-app cash-out sprints, 16°C AC, and 11:30 PM "Eid server hotfixes".',
     'Biometric punch is 9:00 AM sharp, and our cash-out server alerts never sleep.',
-    'Finish your FinTech ops tickets BEFORE 5:00 PM if you want my favor!'
+    'Finish your FinTech ops tickets BEFORE 6:00 PM if you want my favor!'
   ),
   makeCompany(
     'co_orangewallet_fin',
@@ -216,7 +216,7 @@ export const COMPANIES: CompanyProfile[] = [
     'NBFI',
     'QR onboarding drives, cashback promos, and weekend campaign launches.',
     'Merchant growth targets double every quarter—keep your phone charged.',
-    'Clear merchant disputes before 5 PM so evening settlement runs smoothly!'
+    'Clear merchant disputes before 6 PM so evening settlement runs smoothly!'
   ),
   makeCompany(
     'co_dhakalease_nbfi',
@@ -226,7 +226,7 @@ export const COMPANIES: CompanyProfile[] = [
     'NBFI',
     'Showroom tie-ups, EMI schedules, and aggressive monthly disbursements.',
     'Every car lease file needs rapid verification before showroom closing.',
-    'Approve your lease dockets before 5 PM to keep dealers happy!'
+    'Approve your lease dockets before 6 PM to keep dealers happy!'
   ),
   makeCompany(
     'co_crescent_finance',
@@ -236,7 +236,7 @@ export const COMPANIES: CompanyProfile[] = [
     'NBFI',
     'Apartment deed checks, RAJUK maps, and endless legal vetting.',
     'One missing land-mutation paper can stall a deal for weeks.',
-    'Finish property appraisals before 5 PM—late work drains your energy!'
+    'Finish property appraisals before 6 PM—late work drains your energy!'
   ),
   makeCompany(
     'co_delta_invest',
@@ -246,7 +246,7 @@ export const COMPANIES: CompanyProfile[] = [
     'NBFI',
     'Risk dashboards, portfolio-at-risk calls, and Friday spreadsheets.',
     'Risk numbers are tracked live—never miss a senior desk alert.',
-    'Submit your risk summaries before 5 PM before the MD checks the sheet!'
+    'Submit your risk summaries before 6 PM before the MD checks the sheet!'
   ),
 
   // 4. Software (5 — including 1 HEAVEN culture)
@@ -293,7 +293,7 @@ export const COMPANIES: CompanyProfile[] = [
         speakerRole: 'Engineering Mentor',
         context: 'office',
         weather: 'sunny',
-        text: 'Take your time, ask questions anytime, and try to wrap up tasks before 5 PM so you can go home to your family on time!',
+        text: 'Take your time, ask questions anytime, and try to wrap up tasks before 6 PM so you can go home to your family on time!',
         choices: [
           {
             id: 'c_intro_2a',
@@ -321,7 +321,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Software',
     'US-timezone standups, Jira tickets, and 10 PM client demos.',
     'Our US clients wake up at 6 PM—keep your Slack notifications ready.',
-    'Clear your sprint tickets before 5 PM before the US standup starts!'
+    'Clear your sprint tickets before 6 PM before the US standup starts!'
   ),
   makeCompany(
     'co_tigerbyte_labs',
@@ -331,7 +331,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Software',
     'Docker builds, AWS bills, and "just add ChatGPT to it" pitches.',
     'Management loves buzzwords—ship fast and keep production green.',
-    'Deploy your pull requests before 5 PM or stay for evening debugging!'
+    'Deploy your pull requests before 6 PM or stay for evening debugging!'
   ),
   makeCompany(
     'co_rickshaw_apps',
@@ -341,7 +341,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Software',
     'Pixel-perfect Figma specs, beanbags, and sudden scope creep.',
     'Clients change button colors three times a day—stay flexible.',
-    'Finish your mobile screens before 5 PM before the next client revision!'
+    'Finish your mobile screens before 6 PM before the next client revision!'
   ),
   makeCompany(
     'co_bazarstack_erp',
@@ -351,7 +351,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Software',
     'Factory floor deployments, SQL hotfixes, and urgent support calls.',
     'When a garment factory payroll freezes, everyone jumps on deck.',
-    'Close your ERP support tickets before 5 PM to protect your sanity!'
+    'Close your ERP support tickets before 6 PM to protect your sanity!'
   ),
 
   // 5. Vendor (5)
@@ -363,7 +363,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Vendor',
     'Tender quotations, warranty claims, and urgent toner deliveries.',
     'Corporate clients want laptops delivered yesterday with 60-day credit.',
-    'Clear your hardware quotations before 5 PM so vans can dispatch!'
+    'Clear your hardware quotations before 6 PM so vans can dispatch!'
   ),
   makeCompany(
     'co_kagoz_supplies',
@@ -373,7 +373,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Vendor',
     'A4 ream cartons, spiral binding rushes, and government tender bids.',
     'Print deadlines never wait—one typo means reprinting 500 booklets.',
-    'Approve your print proofs before 5 PM before the presses shut down!'
+    'Approve your print proofs before 6 PM before the presses shut down!'
   ),
   makeCompany(
     'co_shahi_catering',
@@ -383,7 +383,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Vendor',
     'AGM lunch boxes, VIP kacchi trays, and 12:55 PM delivery panics.',
     'If the boardroom lunch is 5 minutes late, the client cancels the contract.',
-    'Lock in tomorrow’s catering orders before 5 PM without fail!'
+    'Lock in tomorrow’s catering orders before 6 PM without fail!'
   ),
   makeCompany(
     'co_fastbox_courier',
@@ -393,7 +393,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Vendor',
     'Rider tracking, COD reconciliation, and monsoon delivery delays.',
     'Every missing bank cheque envelope triggers an immediate escalation.',
-    'Reconcile your dispatch manifests before 5 PM before riders return!'
+    'Reconcile your dispatch manifests before 6 PM before riders return!'
   ),
   makeCompany(
     'co_rangdhanu_brand',
@@ -403,7 +403,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Vendor',
     'Overnight stall setups, flex banners, and "make the font pop".',
     'Trade-fair mornings start at 6 AM—prep everything the night before.',
-    'Sign off on booth artworks before 5 PM to avoid overnight reprints!'
+    'Sign off on booth artworks before 6 PM to avoid overnight reprints!'
   ),
 
   // 6. Conglomerate (5 — including 1 HELL culture)
@@ -415,7 +415,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Conglomerate',
     'Super-Fresh bottled water, atta challans, and traditional corporate respect.',
     'Here we value discipline, proper "Sir/Apa" etiquette, and zero errors.',
-    'Clear vendor challans before 5:00 PM so trucks can leave Tejgaon on time!'
+    'Clear vendor challans before 6:00 PM so trucks can leave Tejgaon on time!'
   ),
   makeCompany(
     'co_villagephone_net',
@@ -425,7 +425,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Conglomerate',
     'Blue-flower SIM targets, KPI dashboards, and 90-day notice policies.',
     'Enterprise Sales KPIs are tracked hourly and our 90-day notice policy is strict.',
-    'Pick up senior tasks, tap fast before 5 PM, and never miss a 5:45 PM call!'
+    'Pick up senior tasks, tap fast before 6 PM, and never miss a 5:45 PM call!'
   ),
   makeCompany(
     'co_yellowloom_exports',
@@ -435,7 +435,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Conglomerate',
     'European buyer deadlines, retail fabric swatches, and Airport Road traffic.',
     'European buyers expect zero-error shipment sheets and spotless desks.',
-    'Clear every buyer sample before 5 PM before Europe team drops a revision!'
+    'Clear every buyer sample before 6 PM before Europe team drops a revision!'
   ),
   makeCompany(
     'co_vroomride_tech',
@@ -445,7 +445,7 @@ export const COMPANIES: CompanyProfile[] = [
     'Conglomerate',
     'Red-helmet promo decks, cold brew, and "make the banner bigger".',
     'We live on promo decks, rider campaigns, and Road-11 tong breaks.',
-    'Clear your promo decks before 5 PM or stay back for the 6 PM wrap-up!'
+    'Clear your promo decks before 6 PM or stay back for the 6 PM wrap-up!'
   ),
   {
     id: 'co_kironmala_hell',
@@ -490,7 +490,7 @@ export const COMPANIES: CompanyProfile[] = [
         speakerRole: 'Taskforce Enforcer',
         context: 'office',
         weather: 'night',
-        text: 'Desks explode FASTER here! Finish tasks before 5 PM or lose extra Sanity on overtime. Nobody leaves until I say so!',
+        text: 'Desks explode FASTER here! Finish tasks before 6 PM or lose extra Sanity on overtime. Nobody leaves until I say so!',
         choices: [
           {
             id: 'c_intro_2a',

@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Ending, EndingId } from '../types/game';
 import { getEndingResistanceChance } from '../engine/useGameEngine';
+
+type AlmanacFilter = 'all' | 'unlocked' | 'locked' | 'easter';
 
 interface AlmanacModalProps {
   allEndings: Ending[];
@@ -23,10 +25,19 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
+  const [filter, setFilter] = useState<AlmanacFilter>('all');
   const unlockedSet = new Set(unlockedEndings);
   const total = allEndings.length;
   const pct = total > 0 ? Math.round((unlockedSet.size / total) * 100) : 0;
   const promoBonus = unlockedSet.size * 2;
+  const lockedCount = total - unlockedSet.size;
+  const easterCount = allEndings.filter((e) => e.isEasterEgg).length;
+  const filteredEndings = allEndings.filter((ending) => {
+    if (filter === 'unlocked') return unlockedSet.has(ending.id);
+    if (filter === 'locked') return !unlockedSet.has(ending.id);
+    if (filter === 'easter') return Boolean(ending.isEasterEgg);
+    return true;
+  });
 
   return (
     <div
@@ -117,6 +128,46 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
           </div>
         </div>
 
+        {/* Filter Pills */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.35rem',
+          }}
+        >
+          {(
+            [
+              { id: 'all', label: `All (${total})` },
+              { id: 'unlocked', label: `Unlocked (${unlockedSet.size})` },
+              { id: 'locked', label: `Locked (${lockedCount})` },
+              { id: 'easter', label: `Easter Eggs (${easterCount})` },
+            ] as const
+          ).map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                className="pill"
+                onClick={() => setFilter(tab.id)}
+                style={{
+                  border: active
+                    ? '1.5px solid #5B6CFF'
+                    : '1.5px solid rgba(43, 45, 66, 0.12)',
+                  backgroundColor: active ? '#5B6CFF' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#2B2D42',
+                  cursor: 'pointer',
+                  fontSize: '0.72rem',
+                  padding: '0.26rem 0.65rem',
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Endings Grid */}
         <div
           style={{
@@ -125,7 +176,22 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
             gap: '0.65rem',
           }}
         >
-          {allEndings.map((ending) => {
+          {filteredEndings.length === 0 ? (
+            <div
+              className="card-inset"
+              style={{
+                gridColumn: '1 / -1',
+                padding: '1.25rem 0.9rem',
+                textAlign: 'center',
+                color: '#8D99AE',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+              }}
+            >
+              No endings match this filter yet. Keep playing to fill your Office Diary!
+            </div>
+          ) : (
+          filteredEndings.map((ending) => {
             const isUnlocked = unlockedSet.has(ending.id);
             const isFired = ending.type === 'FIRED';
             const isEasterEgg = Boolean(ending.isEasterEgg);
@@ -509,7 +575,8 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                 )}
               </div>
             );
-          })}
+          })
+          )}
         </div>
       </div>
     </div>

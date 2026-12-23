@@ -1253,9 +1253,10 @@ export function useGameEngine() {
   }, [clearPromoTimers, clearPositionTapEasterEgg, setPromoState]);
 
   const openDialogue = useCallback(() => {
+    if (!currentNode || !currentScenario) return;
     playClick();
     setIsDialogueOpen(true);
-  }, []);
+  }, [currentNode, currentScenario]);
 
   const closeDialogue = useCallback(() => {
     if (dayPhase === 'onboarding' || dayPhase === 'five_pm_twist') {
@@ -1414,7 +1415,7 @@ export function useGameEngine() {
       const resistedSummary = resistanceMessages.join(' ');
 
       const gainedXp =
-        taskQueueRef.current[0]?.xpReward ?? NORMAL_TASK_XP;
+        choice.xpReward ?? taskQueueRef.current[0]?.xpReward ?? NORMAL_TASK_XP;
       setXp((prev) => prev + gainedXp);
 
       // 3. Continue within current scenario if nextNodeId exists
@@ -1482,10 +1483,14 @@ export function useGameEngine() {
       tasksSubmittedTodayRef.current = 0;
       setTasksSubmittedToday(0);
       const finalResistedSummary = resistanceMessages.join(' ');
+      const replyPrefix =
+        dayPhase === 'five_pm_twist' && choice.replyText
+          ? `${choice.replyText} `
+          : '';
       setLastNotice(
         finalResistedSummary
-          ? `${finalResistedSummary} Daily salary: +৳${dailySalary.toLocaleString()}`
-          : `Daily salary: +৳${dailySalary.toLocaleString()}`
+          ? `${replyPrefix}${finalResistedSummary} Daily salary: +৳${dailySalary.toLocaleString()}`
+          : `${replyPrefix}Daily salary: +৳${dailySalary.toLocaleString()}`
       );
 
       const nextScenario = pickNextScenario(rankIndex, currentScenario.id);
