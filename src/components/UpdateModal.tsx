@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import type { ReleaseInfo } from '../engine/versionCheck';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface UpdateModalProps {
   required: boolean;
@@ -20,6 +21,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
   onSkipVersion,
   onRetryCheck,
 }) => {
+  const { t } = useLanguage();
   useEffect(() => {
     if (required) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -63,7 +65,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             padding: '0.28rem 0.8rem',
           }}
         >
-          {required ? 'Update Required • N-1 Policy' : 'New Version Available'}
+          {required ? t.updateModal.requiredBadge : t.updateModal.optionalBadge}
         </span>
 
         <div>
@@ -76,7 +78,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               color: required ? '#B91C1C' : '#2B2D42',
             }}
           >
-            {required ? 'Please Update to Continue' : `Update to v${release.version}?`}
+            {required ? t.updateModal.requiredTitle : t.updateModal.optionalTitle(release.version)}
           </h2>
           <p
             style={{
@@ -88,8 +90,8 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             }}
           >
             {required
-              ? `Your version (v${currentVersion}) is more than one version behind the latest release (v${release.version}). Please install the update to keep playing.`
-              : `Version v${release.version} is available on GitHub. You can update now or keep playing on v${currentVersion}.`}
+              ? t.updateModal.requiredBody(currentVersion, release.version)
+              : t.updateModal.optionalBody(currentVersion, release.version)}
           </p>
         </div>
 
@@ -105,7 +107,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
         >
           <div>
             <div style={{ fontSize: '0.7rem', color: '#8D99AE', fontWeight: 700 }}>
-              INSTALLED
+              {t.updateModal.installedLabel}
             </div>
             <div className="font-heading" style={{ fontSize: '1rem', color: '#2B2D42' }}>
               v{currentVersion}
@@ -116,7 +118,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
           </span>
           <div>
             <div style={{ fontSize: '0.7rem', color: '#1E9E92', fontWeight: 700 }}>
-              LATEST
+              {t.updateModal.latestLabel}
             </div>
             <div className="font-heading" style={{ fontSize: '1rem', color: '#1E9E92' }}>
               v{release.version}
@@ -152,7 +154,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             padding: '0.5rem 0.7rem',
           }}
         >
-          Your Wallet, Skill upgrades, Office Diary, and Resistance Log are preserved when installing over the existing app.
+          {t.updateModal.preserveNote}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -170,7 +172,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               boxSizing: 'border-box',
             }}
           >
-            Download Update (v{release.version})
+            {t.updateModal.downloadBtn(release.version)}
           </a>
 
           {required ? (
@@ -181,7 +183,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               disabled={isChecking}
               onClick={onRetryCheck}
             >
-              {isChecking ? 'Checking...' : 'Check Again'}
+              {isChecking ? t.updateModal.checking : t.updateModal.checkAgain}
             </button>
           ) : (
             <div style={{ display: 'flex', gap: '0.45rem' }}>
@@ -191,7 +193,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 style={{ flex: 1 }}
                 onClick={onLater}
               >
-                Later
+                {t.updateModal.later}
               </button>
               <button
                 type="button"
@@ -199,7 +201,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
                 style={{ flex: 1, color: '#64748B' }}
                 onClick={onSkipVersion}
               >
-                Skip v{release.version}
+                {t.updateModal.skipVer(release.version)}
               </button>
             </div>
           )}

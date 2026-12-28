@@ -21,8 +21,8 @@
   --radius-pill: 999px;
   --shadow-card: 0 6px 18px rgba(43, 45, 66, 0.12);
   --shadow-soft: 0 3px 10px rgba(43, 45, 66, 0.08);
-  --font-heading: 'Fredoka', system-ui, -apple-system, sans-serif;
-  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Fredoka', 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', system-ui, -apple-system, sans-serif;
 }
 
 * {

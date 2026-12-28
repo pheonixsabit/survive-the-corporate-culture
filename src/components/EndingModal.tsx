@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Ending, Rank } from '../types/game';
 import { getEndingResistanceChance } from '../engine/useGameEngine';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface EndingModalProps {
   ending: Ending;
@@ -27,6 +28,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
   onOpenAlmanac,
   onGoTitle,
 }) => {
+  const { t } = useLanguage();
   const isFired = ending.type === 'FIRED';
   const isSerious = ending.tone === 'serious';
   const isCosmic = ending.tone === 'cosmic';
@@ -67,10 +69,10 @@ export const EndingModal: React.FC<EndingModalProps> = ({
       ? '#4C1D95'
       : '#145852';
   const tipHeadingText = isSerious
-    ? 'Real-World Note'
+    ? t.endingModal.realWorldNote
     : isCosmic
-      ? 'Cosmic Survival Note'
-      : 'Corporate Survival Tip';
+      ? t.endingModal.cosmicNote
+      : t.endingModal.survivalTip;
   const safeCount = Math.max(1, Math.floor(triggerCount));
   const prevRes = getEndingResistanceChance(safeCount - 1);
   const nextRes = getEndingResistanceChance(safeCount);
@@ -132,7 +134,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
                 }}
               >
                 <span>
-                  Ending #{ending.number} of {totalEndings}
+                  {t.endingModal.endingOf(ending.number, totalEndings)}
                 </span>
                 {ending.isEasterEgg && (
                   <span
@@ -144,7 +146,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
                       color: '#6D28D9',
                     }}
                   >
-                    EASTER EGG
+                    {t.endingModal.easterEgg}
                   </span>
                 )}
               </div>
@@ -176,7 +178,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
               boxShadow: '0 4px 12px rgba(43, 45, 66, 0.12)',
             }}
           >
-            {ending.type}
+            {isFired ? t.endingModal.firedStamp : t.endingModal.resignedStamp}
           </div>
         </div>
 
@@ -242,15 +244,15 @@ export const EndingModal: React.FC<EndingModalProps> = ({
         >
           <div className="card" style={{ padding: '0.6rem 0.4rem', textAlign: 'center' }}>
             <div className="font-heading" style={{ fontSize: '0.68rem', color: '#8D99AE' }}>
-              SURVIVED
+              {t.endingModal.survivedLabel}
             </div>
             <div className="font-heading" style={{ fontSize: '0.95rem', fontWeight: 700, color: '#5B6CFF', marginTop: '0.15rem' }}>
-              {day} Days
+              {day} {t.common.daysSuffix}
             </div>
           </div>
           <div className="card" style={{ padding: '0.6rem 0.4rem', textAlign: 'center' }}>
             <div className="font-heading" style={{ fontSize: '0.68rem', color: '#8D99AE' }}>
-              FINAL RANK
+              {t.endingModal.finalRankLabel}
             </div>
             <div className="font-heading" style={{ fontSize: '0.86rem', fontWeight: 700, color: '#2B2D42', marginTop: '0.15rem' }}>
               {currentRank.title}
@@ -258,13 +260,13 @@ export const EndingModal: React.FC<EndingModalProps> = ({
           </div>
           <div className="card" style={{ padding: '0.6rem 0.4rem', textAlign: 'center' }}>
             <div className="font-heading" style={{ fontSize: '0.68rem', color: '#8D99AE' }}>
-              WALLET
+              {t.endingModal.walletLabel}
             </div>
             <div className="font-heading" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1E9E92', marginTop: '0.15rem' }}>
               ৳{walletBdt.toLocaleString()}
             </div>
             <div style={{ fontSize: '0.62rem', fontWeight: 700, color: '#1E9E92', marginTop: '0.1rem' }}>
-              Carries forward
+              {t.endingModal.carriesForward}
             </div>
           </div>
         </div>
@@ -294,7 +296,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
               className="font-heading"
               style={{ fontSize: '0.76rem', color: '#3F4BD8', fontWeight: 700 }}
             >
-              Resistance Log • Hit #{safeCount}
+              {t.endingModal.resistanceHit(safeCount)}
             </span>
             <span
               className="pill"
@@ -305,7 +307,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
                 padding: '2px 8px',
               }}
             >
-              Next Resistance: {nextRes}%{nextRes >= 99 ? ' MAX' : deltaRes > 0 ? ` (+${deltaRes}%)` : ''}
+              {t.endingModal.nextResistance(nextRes, nextRes >= 99, deltaRes)}
             </span>
           </div>
           <div
@@ -343,7 +345,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
             style={{ flex: '1 1 150px' }}
             onClick={onPlayAgain}
           >
-            Play Again
+            {t.endingModal.playAgain}
           </button>
           <button
             type="button"
@@ -351,7 +353,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
             style={{ flex: '1 1 150px' }}
             onClick={onOpenAlmanac}
           >
-            Office Diary ({unlockedCount}/{totalEndings})
+            {t.endingModal.officeDiaryBtn(unlockedCount, totalEndings)}
           </button>
           <button
             type="button"
@@ -359,7 +361,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
             style={{ flex: '0 1 auto' }}
             onClick={onGoTitle}
           >
-            Title
+            {t.endingModal.titleBtn}
           </button>
         </div>
       </div>

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface IntroSlideshowProps {
   onComplete: () => void;
@@ -7,47 +9,33 @@ interface IntroSlideshowProps {
 const SLIDE_DURATION_MS = 1250;
 const TOTAL_DURATION_MS = 5000;
 
-interface IntroSlide {
-  badge: string;
-  title: string;
-  subtitle: string;
-  bgGradient: string;
-  accent: string;
-}
-
-const SLIDES: IntroSlide[] = [
+const SLIDE_STYLES = [
   {
-    badge: '01 / 04 • DHAKA 8:45 AM',
-    title: 'Dhaka 8:45 AM',
-    subtitle: 'Welcome to the Dhaka corporate grind...',
     bgGradient: 'linear-gradient(160deg, #EEF0FF 0%, #FFF7EC 100%)',
     accent: '#5B6CFF',
   },
   {
-    badge: '02 / 04 • 6 SECTORS',
-    title: '30 Offices Across 6 Sectors',
-    subtitle: 'From rare Heaven teams to toxic Hell towers.',
     bgGradient: 'linear-gradient(160deg, #E6F9F7 0%, #FFF7EC 100%)',
     accent: '#2EC4B6',
   },
   {
-    badge: '03 / 04 • OFFICE RUSH',
-    title: 'Beat the 6 PM Clock',
-    subtitle: 'Manage Health, Politics, Boss Favor & climb 18 ranks.',
     bgGradient: 'linear-gradient(160deg, #FFF8E1 0%, #FFF7EC 100%)',
     accent: '#E09F1F',
   },
   {
-    badge: '04 / 04 • BANGLADESH EDITION',
-    title: 'Survive the Corporate Culture',
-    subtitle: 'Survive the Bangladeshi industry — Intern to Chairman!',
     bgGradient: 'linear-gradient(160deg, #FFEAEA 0%, #FFF7EC 100%)',
     accent: '#FF6B6B',
   },
-];
+] as const;
 
 export const IntroSlideshow: React.FC<IntroSlideshowProps> = ({ onComplete }) => {
+  const { t } = useLanguage();
   const [elapsedMs, setElapsedMs] = useState(0);
+
+  const slides = t.intro.slides.map((s, idx) => ({
+    ...s,
+    ...SLIDE_STYLES[idx],
+  }));
 
   useEffect(() => {
     const startedAt = Date.now();
@@ -67,11 +55,11 @@ export const IntroSlideshow: React.FC<IntroSlideshowProps> = ({ onComplete }) =>
   }, [onComplete]);
 
   const slideIndex = Math.min(
-    SLIDES.length - 1,
+    slides.length - 1,
     Math.floor(elapsedMs / SLIDE_DURATION_MS)
   );
   const progressPct = Math.min(100, (elapsedMs / TOTAL_DURATION_MS) * 100);
-  const slide = SLIDES[slideIndex];
+  const slide = slides[slideIndex];
 
   const renderSlideSvg = () => {
     switch (slideIndex) {
@@ -208,8 +196,11 @@ export const IntroSlideshow: React.FC<IntroSlideshowProps> = ({ onComplete }) =>
             onClick={onComplete}
             style={{ backgroundColor: '#FFFFFF' }}
           >
-            Skip →
+            {t.intro.skipArrow}
           </button>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <LanguageSwitcher compact />
         </div>
       </div>
 
@@ -254,7 +245,7 @@ export const IntroSlideshow: React.FC<IntroSlideshowProps> = ({ onComplete }) =>
 
       {/* Bottom Slide Dots */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: '0.45rem', paddingBottom: '0.25rem' }}>
-        {SLIDES.map((s, idx) => (
+        {slides.map((s, idx) => (
           <span
             key={s.title}
             style={{

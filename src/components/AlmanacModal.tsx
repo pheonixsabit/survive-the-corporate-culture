@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { Ending, EndingId } from '../types/game';
 import { getEndingResistanceChance } from '../engine/useGameEngine';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type AlmanacFilter = 'all' | 'unlocked' | 'locked' | 'easter';
 
@@ -17,6 +18,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
   endingTriggerCounts,
   onClose,
 }) => {
+  const { t } = useLanguage();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -72,19 +74,19 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
               className="font-heading"
               style={{ margin: 0, fontSize: '1.15rem', color: '#2B2D42' }}
             >
-              Office Diary
+              {t.almanac.title}
             </h2>
             <div style={{ fontSize: '0.88rem', color: '#8D99AE', fontWeight: 700, marginTop: '0.1rem' }}>
-              {unlockedSet.size}/{total} (+{promoBonus}% promo)
+              {t.almanac.progressSub(unlockedSet.size, total, promoBonus)}
             </div>
           </div>
           <button
             type="button"
             className="btn btn-sm btn-coral"
             onClick={onClose}
-            aria-label="Close Office Diary"
+            aria-label={t.common.close}
           >
-            Close
+            {t.common.close}
           </button>
         </div>
 
@@ -99,10 +101,10 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
             }}
           >
             <span className="font-heading" style={{ fontSize: '0.78rem', color: '#2B2D42' }}>
-              Collection Progress
+              {t.almanac.collectionProgress}
             </span>
             <span className="font-heading" style={{ fontSize: '0.78rem', color: '#5B6CFF' }}>
-              {unlockedSet.size}/{total} (+{promoBonus}% promo)
+              {t.almanac.progressSub(unlockedSet.size, total, promoBonus)}
             </span>
           </div>
           <div
@@ -124,7 +126,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
             />
           </div>
           <div style={{ fontSize: '0.72rem', color: '#8D99AE', fontWeight: 700, marginTop: '0.35rem' }}>
-            Resistance Log: Repeat reasons build 0% → 99% resistance (+10%/hit, max at 10×)
+            {t.almanac.resistanceInfo}
           </div>
         </div>
 
@@ -138,10 +140,10 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
         >
           {(
             [
-              { id: 'all', label: `All (${total})` },
-              { id: 'unlocked', label: `Unlocked (${unlockedSet.size})` },
-              { id: 'locked', label: `Locked (${lockedCount})` },
-              { id: 'easter', label: `Easter Eggs (${easterCount})` },
+              { id: 'all', label: t.almanac.filterAll(total) },
+              { id: 'unlocked', label: t.almanac.filterUnlocked(unlockedSet.size) },
+              { id: 'locked', label: t.almanac.filterLocked(lockedCount) },
+              { id: 'easter', label: t.almanac.filterEaster(easterCount) },
             ] as const
           ).map((tab) => {
             const active = filter === tab.id;
@@ -188,7 +190,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                 fontSize: '0.88rem',
               }}
             >
-              No endings match this filter yet. Keep playing to fill your Office Diary!
+              {t.almanac.emptyFilter}
             </div>
           ) : (
           filteredEndings.map((ending) => {
@@ -268,7 +270,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                             color: '#6D28D9',
                           }}
                         >
-                          EASTER EGG
+                          {t.endingModal.easterEgg}
                         </span>
                       )}
                       <span
@@ -288,7 +290,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                               : '#D97706',
                         }}
                       >
-                        {ending.type}
+                        {isFired ? t.endingModal.firedStamp : t.endingModal.resignedStamp}
                       </span>
                     </div>
                   ) : isEasterEgg ? (
@@ -301,7 +303,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         color: '#6D28D9',
                       }}
                     >
-                      EASTER EGG
+                      {t.endingModal.easterEgg}
                     </span>
                   ) : (
                     <span
@@ -313,7 +315,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         color: '#8D99AE',
                       }}
                     >
-                      LOCKED
+                      {t.almanac.lockedBadge}
                     </span>
                   )}
                 </div>
@@ -377,7 +379,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                           color: '#3F4BD8',
                         }}
                       >
-                        Faced: {ending.facedCharacter}
+                        {t.almanac.facedPrefix} {ending.facedCharacter}
                       </span>
                     )}
                     <div
@@ -415,7 +417,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         }}
                       >
                         <span style={{ color: resPct >= 99 ? '#0F766E' : '#3F4BD8' }}>
-                          Resistance: {resPct}%{resPct >= 99 ? ' (MAX)' : ''}
+                          {t.almanac.resistanceLabel(resPct, resPct >= 99)}
                         </span>
                         <span style={{ color: '#8D99AE' }}>
                           {hitCount}×
@@ -456,7 +458,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         fontWeight: 700,
                       }}
                     >
-                      {isSerious ? 'Note' : 'Tip'}: {ending.survivalTip}
+                      {isSerious ? t.almanac.notePrefix : t.almanac.tipPrefix}: {ending.survivalTip}
                     </div>
                   </>
                 ) : (
@@ -484,8 +486,8 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         }}
                       >
                         {isEasterEgg
-                          ? 'Secret Easter Egg waiting to be discovered.'
-                          : 'Hidden corporate fate in Dhaka HQ waiting to be uncovered.'}
+                          ? t.almanac.hiddenEasterText
+                          : t.almanac.hiddenRegularText}
                       </div>
                       <div
                         style={{
@@ -548,7 +550,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                                 color: '#5B6CFF',
                               }}
                             >
-                              Face: {ending.facedCharacter}
+                              {t.almanac.facePrefix} {ending.facedCharacter}
                             </span>
                           )
                         )}
@@ -568,7 +570,7 @@ export const AlmanacModal: React.FC<AlmanacModalProps> = ({
                         color: '#8D99AE',
                       }}
                     >
-                      <span>{resPct}% Resistance</span>
+                      <span>{t.almanac.resistanceShort(resPct)}</span>
                       <span>{hitCount}×</span>
                     </div>
                   </>

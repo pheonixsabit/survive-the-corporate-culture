@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import type {
   Choice,
   DialogueNode,
@@ -94,6 +95,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
   onClose,
   onTypingChange,
 }) => {
+  const { t } = useLanguage();
   const [displayedCount, setDisplayedCount] = useState(0);
   const fullText = node.text;
   const isTyping = displayedCount < fullText.length;
@@ -122,6 +124,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
 
   const speakerStyle = SPEAKER_META[node.speaker] ?? SPEAKER_META.system;
   const ctxHeader = CONTEXT_HEADER[node.context] ?? CONTEXT_HEADER.office;
+  const ctxTitle = t.dialogue.contextHeaders[node.context] ?? ctxHeader.title;
 
   return (
     <div
@@ -177,7 +180,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
                 opacity: 0.9,
               }}
             >
-              {ctxHeader.title}
+              {ctxTitle}
             </span>
             <span
               className="font-heading"
@@ -196,7 +199,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close conversation"
+              aria-label={t.dialogue.closeAria}
               style={{
                 width: '32px',
                 height: '32px',
@@ -345,7 +348,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
                     marginTop: '0.25rem',
                   }}
                 >
-                  Tap to skip
+                  {t.dialogue.tapToSkip}
                 </div>
               )}
             </div>
@@ -373,7 +376,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
               letterSpacing: '0.04em',
             }}
           >
-            Choose your response
+            {t.dialogue.chooseResponse}
           </div>
 
           {node.choices.map((choice, idx) => (

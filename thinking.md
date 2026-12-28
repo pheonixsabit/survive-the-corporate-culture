@@ -659,3 +659,34 @@
 3. Bump version to `7.0.0` (`versionCode 11`) across `package.json`, `index.html`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
 4. Run `tsc && vite build`, `npx cap sync android`, and compile/verify the signed release APK (`SurviveTheCorporateCulture-7.0.0.apk` / `SurviveTheCorporateCulture.apk`).
 5. Append completion notes to `changelog.md`, commit, and tag `v7.0.0`.
+
+## [2026-12-24 01:31:11 +06:00]
+**Intent:** Create a local handover document summarizing the v7.0.0 audit, bug fixes, UX polish, verified APK release, and next steps.
+**Planned Approach:**
+1. Inspect existing files in `hand over/` to match naming and structure.
+2. Write `hand over/v6.1 to v7.0 hand over.md` (gitignored, local-only) with complete technical and release details.
+3. Append completion entry to `changelog.md`.
+
+## [2026-12-28 14:07:11 +06:00]
+**Intent:** Add 3 language options (English, Bangla, Banglish) across the game and bump the project to a new major release (v8.0.0).
+**Planned Approach:**
+1. Inspect the codebase (`src/`, `data/`, UI, game content, and previous release commits) to map all user-facing text and version references.
+2. Design and implement an i18n/localization system supporting `en` (English), `bn` (Bangla), and `bn-Latn` / `banglish` (Banglish) with persistent language selection and an accessible language switcher in the UI.
+3. Translate all UI chrome, menus, tutorials, events, dialogues, roles, tasks, endings, and game content into natural Bangla and Banglish while preserving English as default.
+4. Bump version numbers across `package.json`, `index.html`, `README.md`, Android Gradle config, and any in-app version labels to v8.0.0 (and build/verify TypeScript + Vite bundle).
+5. Verify everything builds cleanly and test language switching behavior.
+
+## [2026-12-28 14:53:32 +06:00]
+**Intent:** Write the v8.0.0 release notes and build the signed Android APK (`SurviveTheCorporateCulture-8.0.0.apk` and `SurviveTheCorporateCulture.apk`) if not already created.
+**Planned Approach:**
+1. Inspect existing APK files, Android signing config (`android/keystore.properties`), and Gradle setup.
+2. Build the signed release APK via Gradle (`assembleRelease`) and copy it to `SurviveTheCorporateCulture-8.0.0.apk` and `SurviveTheCorporateCulture.apk` at the project root.
+3. Draft crisp, user-ready v8.0.0 release notes and update `changelog.md`.
+
+## [2026-12-28 14:59:03 +06:00]
+**Intent:** Commit and push the v8.0.0 release to GitHub and publish the v8.0.0 GitHub Release with the signed APK attached.
+**Planned Approach:**
+1. Check git status, current branch, remotes, and GitHub CLI (`gh`) authentication.
+2. Stage and commit all v8.0.0 changes (excluding ignored/untracked APK artifacts per `.gitignore` if applicable) and push to `origin`.
+3. Tag `v8.0.0` and publish the GitHub Release with the v8.0.0 release notes and signed APK asset(s).
+4. Verify the pushed commit and published release URL, then update `changelog.md`.

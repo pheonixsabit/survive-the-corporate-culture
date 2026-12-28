@@ -1,4 +1,7 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import type { Language } from '../i18n/types';
+import { UI_STRINGS } from '../i18n/ui';
+import { localizeCompany } from '../i18n/localize';
 import type {
   ActiveTapTask,
   Choice,
@@ -701,8 +704,13 @@ const MORNING_COMMUTES: Array<{ weather: WeatherType; summary: string }> = [
   },
 ];
 
-function rollMorningCommute(): { weather: WeatherType; summary: string } {
-  return MORNING_COMMUTES[Math.floor(Math.random() * MORNING_COMMUTES.length)];
+function rollMorningCommute(lang: Language = 'en'): { weather: WeatherType; summary: string } {
+  const idx = Math.floor(Math.random() * MORNING_COMMUTES.length);
+  const localizedList = UI_STRINGS[lang].engine.morningCommutes;
+  return {
+    weather: MORNING_COMMUTES[idx].weather,
+    summary: localizedList[idx] ?? MORNING_COMMUTES[idx].summary,
+  };
 }
 
 export function getEndingResistanceChance(priorCount: number): number {
@@ -754,7 +762,9 @@ function pickRandomInterviewQuestion(
   };
 }
 
-export function useGameEngine() {
+export function useGameEngine(lang: Language = 'en') {
+  const langRef = useRef<Language>(lang);
+  langRef.current = lang;
   const [phase, setPhase] = useState<GamePhase>('title');
   const [stats, setStats] = useState<Stats>(() => ({
     ...INITIAL_STATS,
@@ -954,10 +964,11 @@ export function useGameEngine() {
 
   const repeatCompanyNote: string | null = useMemo(() => {
     if (!isRepeatCompany) return null;
+    const eng = UI_STRINGS[lang].engine;
     return currentCompanyPastFailures > 0
-      ? `Again in this company! (Failed here ${currentCompanyPastFailures}× before)`
-      : 'Again in this company!';
-  }, [isRepeatCompany, currentCompanyPastFailures]);
+      ? eng.repeatCompanyWithFails(currentCompanyPastFailures)
+      : eng.repeatCompany;
+  }, [isRepeatCompany, currentCompanyPastFailures, lang]);
 
   const isFactualInterviewCompany = useMemo(
     () => factualCompanyIds.includes(currentCompany.id),
@@ -1314,10 +1325,10 @@ export function useGameEngine() {
 
     if (nextCount === 4) {
       playClick();
-      setLastNotice('✨ A faint purple glow hums around your Position badge...');
+      setLastNotice(UI_STRINGS[langRef.current].engine.purpleGlow);
     } else if (nextCount === 5) {
       playPing();
-      setLastNotice('🫰 The Chairman’s Golden Gauntlet gleams... one more tap to snap!');
+      setLastNotice(UI_STRINGS[langRef.current].engine.gauntletGleam);
     } else if (nextCount >= 6) {
       clearPositionTapEasterEgg();
       const snapRes = rollEndingResistance('ending_33');
@@ -1471,7 +1482,7 @@ export function useGameEngine() {
       setStats(endDayStats);
       setDay(nextDay);
       setDaysInRank(nextDaysInRank);
-      const morning = rollMorningCommute();
+      const morning = rollMorningCommute(langRef.current);
       setMorningWeather(morning.weather);
       setMorningSummary(
         `${morning.summary} Daily salary: +৳${dailySalary.toLocaleString()}.`
@@ -1801,7 +1812,7 @@ export function useGameEngine() {
               setPromoState({
                 phase: 'not_promoted',
                 failCount: capturedFails,
-                resistedNotice: `Survived firing via ${fireRes.chance}% Resistance!`,
+                resistedNotice: UI_STRINGS[langRef.current].engine.survivedFiring(fireRes.chance),
               });
               playPing();
             } else {
@@ -1839,14 +1850,14 @@ export function useGameEngine() {
               setPromoState({
                 phase: 'not_promoted',
                 failCount: nextFails,
-                resistedNotice: `Resisted Burnout via ${burnoutRes.chance}% Resistance!`,
+                resistedNotice: UI_STRINGS[langRef.current].engine.resistedBurnout(burnoutRes.chance),
               });
               playPing();
               return;
             }
             statsRef.current = { ...statsRef.current, sanity: nextSanity };
             setStats((prev) => ({ ...prev, sanity: nextSanity }));
-            setLastNotice(`NOT PROMOTED (${nextFails}/3)! Keep grinding XP.`);
+            setLastNotice(UI_STRINGS[langRef.current].engine.notPromotedNotice(nextFails));
             setPromoState({
               phase: 'not_promoted',
               failCount: nextFails,
@@ -2131,7 +2142,7 @@ export function useGameEngine() {
       setStats(endDayStats);
       setDay(nextDay);
       setDaysInRank(nextDaysInRank);
-      const morning = rollMorningCommute();
+      const morning = rollMorningCommute(langRef.current);
       setMorningWeather(morning.weather);
       setMorningSummary(
         `${morning.summary} Daily salary: +৳${dailySalary.toLocaleString()}.`
@@ -2192,7 +2203,8 @@ export function useGameEngine() {
       }
       const extraHours: 1 | 2 = Math.random() < 0.5 ? 1 : 2;
       const otMins = extraHours === 1 ? 600 : 660;
-      const otScenario = buildOvertimeScenario(company, extraHours, true);
+      const localizedCo = localizeCompany(company, langRef.current);
+      const otScenario = buildOvertimeScenario(localizedCo, extraHours, true, langRef.current);
       shiftMinutesRef.current = otMins;
       setShiftMinutes(otMins);
       setDayPhase('five_pm_twist');
@@ -2215,7 +2227,8 @@ export function useGameEngine() {
 
     const extraHours: 1 | 2 = outcome === 'stay_7pm' ? 1 : 2;
     const otMins = extraHours === 1 ? 600 : 660;
-    const otScenario = buildOvertimeScenario(company, extraHours, false);
+    const localizedCo = localizeCompany(company, langRef.current);
+    const otScenario = buildOvertimeScenario(localizedCo, extraHours, false, langRef.current);
     shiftMinutesRef.current = otMins;
     setShiftMinutes(otMins);
     setDayPhase('five_pm_twist');
@@ -2472,7 +2485,7 @@ export function useGameEngine() {
         ...prev,
         politics: clamp(prev.politics + 2, 0, 100),
       }));
-      setLastNotice('Woke up slacking junior! (+10 XP, +2 Politics)');
+      setLastNotice(UI_STRINGS[langRef.current].engine.wokeJunior);
     },
     [phase, sleepingDesks]
   );
@@ -2508,7 +2521,7 @@ export function useGameEngine() {
     const tier = currentCompanyRef.current.cultureTier ?? 'normal';
     const nextRegenPerTick = 1 + nextLevel + (tier === 'heaven' ? 1 : 0);
     setLastNotice(
-      `Upgraded Auto Health Regen to +${nextRegenPerTick} HP / 4s!`
+      UI_STRINGS[langRef.current].engine.upgradedRegen(nextRegenPerTick)
     );
   }, [phase]);
 
@@ -2529,7 +2542,7 @@ export function useGameEngine() {
     luckLevelRef.current = nextLevel;
     saveLuckLevel(nextLevel);
     setLuckLevel(nextLevel);
-    setLastNotice(`Upgraded Promotion Luck to +${nextLevel * 5}%!`);
+    setLastNotice(UI_STRINGS[langRef.current].engine.upgradedLuck(nextLevel * 5));
   }, [phase]);
 
   const buyWorkSpeedUpgrade = useCallback(() => {
@@ -2550,7 +2563,7 @@ export function useGameEngine() {
     workSpeedLevelRef.current = nextLevel;
     saveWorkSpeedLevel(nextLevel);
     setWorkSpeedLevel(nextLevel);
-    setLastNotice(`Work Speed upgraded to ${1 + nextLevel} pts/sec!`);
+    setLastNotice(UI_STRINGS[langRef.current].engine.upgradedSpeed(1 + nextLevel));
   }, [phase]);
 
   const buyQueueUpgrade = useCallback(() => {
@@ -2571,7 +2584,7 @@ export function useGameEngine() {
     queueLevelRef.current = nextLevel;
     saveQueueLevel(nextLevel);
     setQueueLevel(nextLevel);
-    setLastNotice(`Max Task Queue upgraded to ${5 + nextLevel} tasks!`);
+    setLastNotice(UI_STRINGS[langRef.current].engine.upgradedQueue(5 + nextLevel));
   }, [phase]);
 
   const selectInterviewChoice = useCallback(
@@ -2618,7 +2631,7 @@ export function useGameEngine() {
 
       const nextRankIdx =
         lastFiredRankIndex !== null ? Math.max(0, lastFiredRankIndex - 3) : 0;
-      const morning = rollMorningCommute();
+      const morning = rollMorningCommute(langRef.current);
       setRankIndex(nextRankIdx);
       setXp(0);
       setConsecutivePromotionFails(0);
@@ -2752,7 +2765,7 @@ export function useGameEngine() {
     setHasSeenTutorial(false);
     resumeDialogueAfterPromoRef.current = false;
     setPromoState({ phase: 'idle' });
-    setLastNotice('Progress reset!');
+    setLastNotice(UI_STRINGS[langRef.current].engine.progressReset);
     setPhase('title');
   }, [clearPromoTimers, setPromoState]);
 
@@ -2812,7 +2825,7 @@ export function useGameEngine() {
       return;
     }
 
-    setLastNotice(`Clocked in at 9:00 AM — Day ${day}!`);
+    setLastNotice(UI_STRINGS[langRef.current].engine.clockedIn(day));
     playPing();
   }, [phase, dayPhase, needsOnboarding, currentCompany, day, rankIndex, maybeShowTutorialMilestone]);
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export type TutorialMilestoneId =
   | 'interview'
@@ -16,161 +17,6 @@ interface TutorialModalProps {
   onOpenFullGuide?: () => void;
 }
 
-interface TutorialStep {
-  badge: string;
-  title: string;
-  summary: string;
-  bullets: string[];
-}
-
-const MILESTONE_CARDS: Record<TutorialMilestoneId, TutorialStep> = {
-  interview: {
-    badge: 'Quick Tip • Interview',
-    title: 'Level 0: Pass 2 Questions',
-    summary: 'Quick Dhaka interview — pick smart answers to land your offer.',
-    bullets: [
-      '2 random questions per interview. Answer both right to get hired.',
-      'Some companies quietly hate flattery (telbaji) — read the vibe!',
-      'Fail one and you unlock Office Diary #26.',
-    ],
-  },
-  intern_basics: {
-    badge: 'Quick Tip • Intern Basics',
-    title: 'Your First Shift',
-    summary: 'Just the essentials to survive as an Intern:',
-    bullets: [
-      'Tap yellow (!) or red (!!) bubbles on senior desks to grab tasks.',
-      'Finish tasks before they turn into a Bomb (auto-fired!).',
-      'Watch your Health bar & submit before 6:00 PM to stay sharp.',
-    ],
-  },
-  first_promotion: {
-    badge: 'New Role Tip • Appraisals',
-    title: 'How Promotions Work',
-    summary: 'You moved up! Here is how future appraisals scale:',
-    bullets: [
-      'Base promotion chance starts at 0%. Stack Luck, Politics, Boss Favor & Diary endings (+2% each).',
-      'Every promotion pays a bonus equal to 50% of your new salary.',
-      '3 failed appraisals in a row — the 4th fires you.',
-    ],
-  },
-  am_leadership: {
-    badge: 'New Role Tip • Assistant Manager',
-    title: 'Wake Sleeping Juniors (Zzz)',
-    summary: 'Leadership unlocked! You now supervise junior staff.',
-    bullets: [
-      'Watch for floating "z z Z" bubbles on Full-time, Contract & Intern desks.',
-      'Tap sleeping juniors to wake them up for free XP (+10) & Politics (+2)!',
-    ],
-  },
-  manager_leadership: {
-    badge: 'New Role Tip • Manager',
-    title: 'Managing Assistant Managers',
-    summary: 'Higher rank, bigger desk: your focus moves up a row.',
-    bullets: [
-      'Now watch Assistant Managers for "z z Z" bubbles and wake them up.',
-      'Seniors above you pay bigger fixed BDT per task (৳1,000 middle, ৳2,000 top).',
-    ],
-  },
-  exec_row: {
-    badge: 'New Role Tip • Executive Row',
-    title: 'Welcome to the Top Floor',
-    summary: 'Only top leadership remains above you now.',
-    bullets: [
-      'VP/DMD/MD tasks are rarer but pay ৳2,000 each.',
-      'Keep Health & Politics steady — Chairman is within reach!',
-    ],
-  },
-};
-
-const STEPS: TutorialStep[] = [
-  {
-    badge: 'Step 1 of 7 • Getting Hired',
-    title: 'Welcome & Level 0 Interview',
-    summary:
-      'Survive the Bangladeshi industry! Every career in Dhaka starts at the interview table — answer 2 quick random questions to earn your ID card.',
-    bullets: [
-      'Questions are drawn randomly — no two interviews are fixed.',
-      'Watch out: some companies secretly reject telbaji, and ethical dilemma questions can appear randomly.',
-      'Pass both questions to join as an Intern (or 3 ranks below your last fired rank).',
-      'Fail a question and you unlock Office Diary #26 ("Interview Not Passed")!',
-    ],
-  },
-  {
-    badge: 'Step 2 of 7 • Office Hierarchy',
-    title: 'Office Layout & Task Rewards',
-    summary:
-      'Your office has 3 rows of desks. Higher rows pay bigger fixed BDT rewards, while task difficulty & XP are rolled randomly!',
-    bullets: [
-      'Bottom Row (Intern..AM): fixed ৳500 reward.',
-      'Middle Row (Manager..GM): fixed ৳1,000 reward.',
-      'Top Row (VP, DMD, MD): fixed ৳2,000 reward.',
-      'Task difficulty & XP are rolled randomly: Light (10 pts, 2 XP), Medium (25 pts, 5 XP), or Heavy (50 pts, 10 XP).',
-      'New tasks jump to the front of your desk (starts at max 5 hold), and back/equal ranks never assign you jobs!',
-    ],
-  },
-  {
-    badge: 'Step 3 of 7 • Interactive Demo',
-    title: '4-State Overhead Alerts',
-    summary:
-      'Watch for floating bubbles above senior desks. Tap them fast before they escalate into a career-ending Bomb!',
-    bullets: [
-      'Yellow (!) -> Fresh task. Tap to collect XP or open a scenario.',
-      'Red (!!) -> Urgent! Complete it quickly before time runs out.',
-      'Bomb -> Neglect of Duty! Explodes and fires you (Office Diary #29).',
-    ],
-  },
-  {
-    badge: 'Step 4 of 7 • Leadership',
-    title: 'Managing Zzz Subordinates',
-    summary:
-      'Once you climb the ladder, junior staff will nod off at their desks with floating "z z Z" bubbles.',
-    bullets: [
-      'Zzz management unlocks at Assistant Manager (wake Full-time, Contract, Intern).',
-      'At Manager+, your focus shifts to waking Assistant Managers.',
-      'Tap sleeping subordinates to wake them up for extra XP (+10) & Politics (+2)!',
-    ],
-  },
-  {
-    badge: 'Step 5 of 7 • Appraisals',
-    title: 'Exp Bar, Cutscenes & Firing Rules',
-    summary:
-      'Fill your Exp bar to unlock your Appraisal. When ready, tap the glowing Promotion pill in the HUD!',
-    bullets: [
-      'Cutscene: 3x yellow flash -> blackout -> Promoted, Not Promoted, or Fired.',
-      'Each promotion awards a cash bonus equal to 50% of your new monthly salary!',
-      'Failing your very first promotion as an Intern gets you Fired (Office Diary #28).',
-      'Fail 3 appraisals in a row and the 4th failure fires you (Office Diary #27).',
-      'Getting fired lets you re-interview at 3 ranks lower than your last rank.',
-    ],
-  },
-  {
-    badge: 'Step 6 of 7 • Strategy',
-    title: 'Boosting Promotion Chance (Starts at 0%)',
-    summary:
-      'Every fresh career starts at 0% base promotion chance. Stack multiple bonuses to pass your appraisal!',
-    bullets: [
-      'Skill Upgrades: Spend Wallet BDT on Work Speed (1 -> 10 pts/sec), Task Queue Hold (5 -> 15 slots), Promotion Luck (+5%), and Auto Health Regen (+1 HP/4s base). Both your Wallet balance and Skill upgrades carry forward across companies unless you reset progress.',
-      'Stats: Grow Politics & Boss Favor above baseline for extra % bonus.',
-      'Collection: Each unlocked Ending adds +2% permanently (33 total = +66% max!).',
-      'Resistance Log: All 33 Fired/Resigned reasons build resistance each time you hit them — starting at 0% on the 1st time and scaling +10% per hit up to 99% max by the 11th time!',
-    ],
-  },
-  {
-    badge: 'Step 7 of 7 • Controls & Saving',
-    title: 'Navigation Dock & Local Save',
-    summary:
-      'Use the 4-tile bottom dock to run your workday — your career, upgrades, and Office Diary save automatically on this device.',
-    bullets: [
-      'Challenge: Quick daily desk tasks (5 XP each) that can trigger random events.',
-      'Skill: Check Promotion %, buy Wallet upgrades, or reset/adjust tutorial.',
-      'Collection: Browse all 33 Fired/Resigned endings (including 3 hidden Easter Eggs!) and their Resistance Log (0% -> 99%) in your Office Diary.',
-      'Part-time job: Drains heavy Health (-24) for extra Wallet BDT and risks getting caught against company policy (Collection entry #30!).',
-      'Local Save: Career progress, Wallet balance, Skill upgrades, and unlocked Office Diary entries save automatically on-device (offline-ready).',
-    ],
-  },
-];
-
 export const TutorialModal: React.FC<TutorialModalProps> = ({
   tutorialEnabled,
   milestone = null,
@@ -178,6 +24,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
   onToggleTutorialEnabled,
   onOpenFullGuide,
 }) => {
+  const { t } = useLanguage();
   const [stepIdx, setStepIdx] = useState(0);
   const [demoCollected, setDemoCollected] = useState(false);
 
@@ -189,10 +36,11 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
+  const localizedSteps = t.tutorial.steps;
   const isContextual = milestone !== null;
-  const step = isContextual ? MILESTONE_CARDS[milestone] : STEPS[stepIdx];
+  const step = isContextual ? t.tutorial.milestones[milestone] : localizedSteps[stepIdx];
   const isFirst = stepIdx === 0;
-  const isLast = stepIdx === STEPS.length - 1;
+  const isLast = stepIdx === localizedSteps.length - 1;
 
   const renderIllustration = () => {
     if (isContextual) {
@@ -230,10 +78,10 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
               </div>
               <div>
                 <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                  {demoCollected ? '+10 XP Collected!' : 'Try tapping the alert:'}
+                  {demoCollected ? t.tutorial.demoCollected : t.tutorial.demoTryTap}
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#8D99AE', fontWeight: 600 }}>
-                  {demoCollected ? 'Nice! Bomb avoided.' : 'Tap the yellow (!) bubble'}
+                  {demoCollected ? t.tutorial.demoAvoided : t.tutorial.demoTapBubble}
                 </div>
               </div>
             </div>
@@ -244,7 +92,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                 className="btn btn-sm btn-ghost"
                 onClick={() => setDemoCollected(false)}
               >
-                Reset
+                {t.common.reset}
               </button>
             ) : (
               <button
@@ -257,7 +105,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   fontSize: '0.95rem',
                 }}
               >
-                ! Tap Me
+                {t.tutorial.demoTapMe}
               </button>
             )}
           </div>
@@ -364,10 +212,10 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
               </div>
               <div>
                 <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                  {demoCollected ? '+10 XP Collected!' : 'Try tapping the alert:'}
+                  {demoCollected ? t.tutorial.demoCollected : t.tutorial.demoTryTap}
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#8D99AE', fontWeight: 600 }}>
-                  {demoCollected ? 'Nice! Bomb avoided.' : 'Tap the yellow (!) bubble'}
+                  {demoCollected ? t.tutorial.demoAvoided : t.tutorial.demoTapBubble}
                 </div>
               </div>
             </div>
@@ -378,7 +226,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                 className="btn btn-sm btn-ghost"
                 onClick={() => setDemoCollected(false)}
               >
-                Reset Demo
+                {t.tutorial.demoReset}
               </button>
             ) : (
               <button
@@ -391,7 +239,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   fontSize: '0.95rem',
                 }}
               >
-                ! Tap Me
+                {t.tutorial.demoTapMe}
               </button>
             )}
           </div>
@@ -505,7 +353,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             onClick={onClose}
             aria-label="Skip or close tutorial"
           >
-            {isContextual ? 'Close' : 'Skip / Close'}
+            {isContextual ? t.common.close : t.tutorial.skipClose}
           </button>
         </div>
 
@@ -539,7 +387,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
         {/* Progress Dots (full guide only) */}
         {!isContextual && (
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.4rem' }}>
-            {STEPS.map((s, idx) => (
+            {localizedSteps.map((s, idx) => (
               <button
                 key={s.title}
                 type="button"
@@ -575,7 +423,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
             className={`btn btn-sm ${tutorialEnabled ? 'btn-ghost' : 'btn-sunny'}`}
             onClick={onToggleTutorialEnabled}
           >
-            {tutorialEnabled ? 'Auto-Tips: ON' : 'Auto-Tips: OFF'}
+            {tutorialEnabled ? t.tutorial.autoTipsOn : t.tutorial.autoTipsOff}
           </button>
 
           <div style={{ display: 'flex', gap: '0.45rem', marginLeft: 'auto' }}>
@@ -587,7 +435,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                     className="btn btn-sm btn-ghost"
                     onClick={onOpenFullGuide}
                   >
-                    Full Guide
+                    {t.tutorial.fullGuide}
                   </button>
                 )}
                 <button
@@ -595,7 +443,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   className="btn btn-sm btn-mint"
                   onClick={onClose}
                 >
-                  Got It!
+                  {t.common.gotIt}
                 </button>
               </>
             ) : (
@@ -606,7 +454,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                   disabled={isFirst}
                   onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
                 >
-                  Back
+                  {t.common.back}
                 </button>
                 {isLast ? (
                   <button
@@ -614,15 +462,15 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({
                     className="btn btn-sm btn-mint"
                     onClick={onClose}
                   >
-                    Got It!
+                    {t.common.gotIt}
                   </button>
                 ) : (
                   <button
                     type="button"
                     className="btn btn-sm btn-primary"
-                    onClick={() => setStepIdx((i) => Math.min(STEPS.length - 1, i + 1))}
+                    onClick={() => setStepIdx((i) => Math.min(localizedSteps.length - 1, i + 1))}
                   >
-                    Next
+                    {t.common.next}
                   </button>
                 )}
               </>

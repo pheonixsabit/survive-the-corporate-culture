@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { APP_VERSION } from './config/appVersion';
 import { useGameEngine } from './engine/useGameEngine';
 import {
@@ -17,6 +17,18 @@ import { AlmanacModal } from './components/AlmanacModal';
 import { TutorialModal } from './components/TutorialModal';
 import { IntroSlideshow } from './components/IntroSlideshow';
 import { UpdateModal } from './components/UpdateModal';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { useLanguage } from './i18n/LanguageContext';
+import { formatOrdinalCo } from './i18n/ui';
+import {
+  localizeCompany,
+  localizeEnding,
+  localizeInterviewNode,
+  localizeRank,
+  localizeRankTitle,
+  localizeScenario,
+  localizeTask,
+} from './i18n/localize';
 
 const CONFETTI_COLORS = ['#5B6CFF', '#2EC4B6', '#FFC145', '#FF6B6B', '#B8B5FF'];
 const INTRO_SEEN_KEY = 'survive_corp_bd_intro_seen_v1';
@@ -39,22 +51,8 @@ function saveIntroSeen(): void {
   }
 }
 
-function formatOrdinalCo(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th Co.`;
-  switch (n % 10) {
-    case 1:
-      return `${n}st Co.`;
-    case 2:
-      return `${n}nd Co.`;
-    case 3:
-      return `${n}rd Co.`;
-    default:
-      return `${n}th Co.`;
-  }
-}
-
 export function App() {
+  const { lang, t } = useLanguage();
   const {
     phase,
     stats,
@@ -144,7 +142,51 @@ export function App() {
     currentCompanyPastFailures,
     repeatCompanyNote,
     isTimeRigidCompany,
-  } = useGameEngine();
+  } = useGameEngine(lang);
+
+  const localizedCompany = useMemo(
+    () => localizeCompany(currentCompany, lang),
+    [currentCompany, lang]
+  );
+  const localizedCurrentRank = useMemo(
+    () => localizeRank(currentRank, lang),
+    [currentRank, lang]
+  );
+  const localizedNextRank = useMemo(
+    () => (nextRank ? localizeRank(nextRank, lang) : null),
+    [nextRank, lang]
+  );
+  const localizedInterviewNode = useMemo(
+    () => (interviewNode ? localizeInterviewNode(interviewNode, lang) : null),
+    [interviewNode, lang]
+  );
+  const localizedScenario = useMemo(
+    () => (currentScenario ? localizeScenario(currentScenario, lang, currentCompany) : null),
+    [currentScenario, lang, currentCompany]
+  );
+  const localizedCurrentNode = useMemo(() => {
+    if (!currentNode) return null;
+    if (localizedScenario?.nodes[currentNode.id]) {
+      return localizedScenario.nodes[currentNode.id];
+    }
+    return currentNode;
+  }, [currentNode, localizedScenario]);
+  const localizedEndings = useMemo(
+    () => allEndings.map((e) => localizeEnding(e, lang)),
+    [allEndings, lang]
+  );
+  const localizedActiveEnding = useMemo(
+    () => (activeEnding ? localizeEnding(activeEnding, lang) : null),
+    [activeEnding, lang]
+  );
+  const localizedNormalTasks = useMemo(
+    () => NORMAL_TASKS.map((task) => localizeTask(task, lang)),
+    [lang]
+  );
+  const localizedPromoRankTitle = useMemo(
+    () => localizeRankTitle(promotionSequence.newRankTitle, RANKS, lang),
+    [promotionSequence.newRankTitle, lang]
+  );
 
   const [showIntro, setShowIntro] = useState(() => !loadIntroSeen());
   const [isInterviewDropping, setIsInterviewDropping] = useState(false);
@@ -272,7 +314,7 @@ export function App() {
                 boxShadow: '0 3px 10px rgba(46, 196, 182, 0.28)',
               }}
             >
-              Bangladesh Edition • v{APP_VERSION} • {totalRanks} Ranks
+              {t.app.editionLabel} • v{APP_VERSION} • {totalRanks} {t.common.ranksSuffix}
             </span>
             <h1
               className="font-heading"
@@ -284,7 +326,7 @@ export function App() {
                 fontWeight: 700,
               }}
             >
-              Survive the Corporate Culture
+              {t.app.gameTitle}
             </h1>
             <p
               style={{
@@ -294,8 +336,11 @@ export function App() {
                 fontWeight: 600,
               }}
             >
-              Climb from Intern to Chairman in Dhaka without getting fired.
+              {t.app.tagline}
             </p>
+            <div style={{ width: '100%', paddingTop: '0.2rem' }}>
+              <LanguageSwitcher />
+            </div>
           </div>
 
           {/* Soft Illustrated Office Hero */}
@@ -341,7 +386,7 @@ export function App() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <polygon points="6,4 20,12 6,20" />
               </svg>
-              {isUpdateRequired ? 'Update Required to Play' : 'Start Career'}
+              {isUpdateRequired ? t.app.updateRequiredToPlay : t.app.startCareer}
             </button>
             <div
               style={{
@@ -355,22 +400,22 @@ export function App() {
                 className="btn btn-sunny"
                 onClick={() => setIsAlmanacOpen(true)}
               >
-                Collection ({unlockedEndings.length}/{allEndings.length})
+                {t.app.collection} ({unlockedEndings.length}/{allEndings.length})
               </button>
               <button
                 type="button"
                 className="btn btn-ghost"
                 onClick={toggleMute}
-                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+                aria-label={isMuted ? t.hud.unmuteSound : t.hud.muteSound}
               >
-                {isMuted ? 'Audio Off' : 'Audio On'}
+                {isMuted ? t.app.audioOff : t.app.audioOn}
               </button>
               <button
                 type="button"
                 className="btn btn-coral btn-sm"
                 onClick={handleResetProgress}
               >
-                Reset Progress
+                {t.app.resetProgress}
               </button>
             </div>
             <div
@@ -389,7 +434,7 @@ export function App() {
                 }}
                 onClick={openTutorial}
               >
-                Tutorial
+                {t.app.tutorial}
               </button>
               <button
                 type="button"
@@ -399,22 +444,22 @@ export function App() {
                   color: '#5B48E0',
                 }}
                 onClick={cycleBgmTrack}
-                title={`BGM ${bgmTrackIndex + 1}/${bgmTrackCount}: ${bgmTrackName}`}
-                aria-label={`Switch BGM track: ${bgmTrackName}`}
+                title={t.hud.switchBgm(bgmTrackIndex + 1, bgmTrackCount, bgmTrackName)}
+                aria-label={t.hud.switchBgm(bgmTrackIndex + 1, bgmTrackCount, bgmTrackName)}
               >
-                ♪ BGM {bgmTrackIndex + 1}/{bgmTrackCount}
+                {t.app.bgmPrefix} {bgmTrackIndex + 1}/{bgmTrackCount}
               </button>
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
                 onClick={() => setShowIntro(true)}
               >
-                Replay Intro
+                {t.app.replayIntro}
               </button>
             </div>
           </div>
         </main>
-      ) : phase === 'interview' && interviewNode ? (
+      ) : phase === 'interview' && localizedInterviewNode ? (
         <main
           style={{
             flex: 1,
@@ -446,13 +491,13 @@ export function App() {
                 className="font-heading"
                 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#2B2D42' }}
               >
-                Level 0: Job Interview
+                {t.interview.levelTitle}
               </div>
               <div style={{ fontSize: '0.84rem', color: '#5B6CFF', fontWeight: 700 }}>
-                {formatOrdinalCo(companyNumber)} • {currentCompany.name}
+                {formatOrdinalCo(companyNumber, lang)} • {localizedCompany.name}
               </div>
               <div style={{ fontSize: '0.78rem', color: '#8D99AE', fontWeight: 600 }}>
-                {interviewScenario.title}
+                {lang === 'en' ? interviewScenario.title : t.interview.defaultTitle}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.3rem' }}>
                 <span
@@ -464,7 +509,7 @@ export function App() {
                     padding: '2px 8px',
                   }}
                 >
-                  {currentCompany.sector}
+                  {t.sectors[currentCompany.sector]}
                 </span>
                 {currentCompany.cultureTier === 'heaven' && (
                   <span
@@ -477,7 +522,7 @@ export function App() {
                       boxShadow: '0 2px 10px rgba(46, 196, 182, 0.35)',
                     }}
                   >
-                    HEAVEN CULTURE — Supportive Team!
+                    {t.interview.heavenBadge}
                   </span>
                 )}
                 {currentCompany.cultureTier === 'hell' && (
@@ -491,7 +536,7 @@ export function App() {
                       boxShadow: '0 2px 10px rgba(255, 107, 107, 0.4)',
                     }}
                   >
-                    HELL CULTURE — Toxic Nightmare!
+                    {t.interview.hellBadge}
                   </span>
                 )}
                 {isRepeatCompany && repeatCompanyNote && (
@@ -518,10 +563,11 @@ export function App() {
                 fontSize: '0.72rem',
               }}
             >
-              Target:{' '}
-              {lastFiredRankIndex !== null
-                ? RANKS[Math.max(0, lastFiredRankIndex - 3)].title
-                : 'Intern'}
+              {t.interview.target}{' '}
+              {localizeRank(
+                RANKS[lastFiredRankIndex !== null ? Math.max(0, lastFiredRankIndex - 3) : 0],
+                lang
+              ).title}
             </span>
           </div>
 
@@ -537,9 +583,9 @@ export function App() {
             }}
           >
             <PixelStage
-              context={interviewNode.context}
-              weather={interviewNode.weather ?? 'sunny'}
-              speaker={interviewNode.speaker}
+              context={localizedInterviewNode.context}
+              weather={localizedInterviewNode.weather ?? 'sunny'}
+              speaker={localizedInterviewNode.speaker}
               rankIndex={
                 lastFiredRankIndex !== null
                   ? Math.max(0, lastFiredRankIndex - 3)
@@ -552,7 +598,7 @@ export function App() {
 
             {/* Floating Interview Question & Choices (drops out when pressed) */}
             <div
-              key={interviewNode.id}
+              key={localizedInterviewNode.id}
               style={{
                 position: 'absolute',
                 left: '0.6rem',
@@ -628,19 +674,19 @@ export function App() {
                       color: '#DC4B4B',
                     }}
                   >
-                    {interviewNode.speakerName}
+                    {localizedInterviewNode.speakerName}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: '#8D99AE', fontWeight: 600 }}>
-                    {interviewNode.speakerRole}
+                    {localizedInterviewNode.speakerRole}
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.38, color: '#2B2D42', fontWeight: 600 }}>
-                  {interviewNode.text}
+                  {localizedInterviewNode.text}
                 </p>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                {interviewNode.choices.map((choice, idx) => (
+                {localizedInterviewNode.choices.map((choice, idx) => (
                   <button
                     key={choice.id}
                     type="button"
@@ -679,8 +725,8 @@ export function App() {
           <HudBar
             day={day}
             companyNumber={companyNumber}
-            companyName={currentCompany.name}
-            department={currentCompany.department}
+            companyName={localizedCompany.name}
+            department={localizedCompany.department}
             cultureTier={currentCompany.cultureTier}
             isTimeRigid={isTimeRigidCompany}
             shiftTimeLabel={shiftTimeLabel}
@@ -688,8 +734,8 @@ export function App() {
             xp={xp}
             promotionChance={promotionChance}
             canAttemptPromotion={canAttemptPromotion}
-            currentRank={currentRank}
-            nextRank={nextRank}
+            currentRank={localizedCurrentRank}
+            nextRank={localizedNextRank}
             totalRanks={totalRanks}
             stats={stats}
             isMuted={isMuted}
@@ -774,7 +820,7 @@ export function App() {
                   pointerEvents: 'none',
                 }}
               >
-                Day {day}: {lastNotice}
+                {t.common.dayPrefix} {day}: {lastNotice}
               </div>
             )}
 
@@ -909,7 +955,7 @@ export function App() {
           </div>
 
           {/* Bottom 4-Tile Dock */}
-          <nav className="bottom-dock" aria-label="Office Actions">
+          <nav className="bottom-dock" aria-label={t.dock.ariaLabel}>
             {/* 1. Challenge -> Daily Desk Task List */}
             <button
               type="button"
@@ -921,7 +967,7 @@ export function App() {
                 <path d="M9 11l3 3L22 4" />
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
-              <span className="dock-tile-label">Challenge</span>
+              <span className="dock-tile-label">{t.dock.challenge}</span>
             </button>
 
             {/* 2. Skill -> Promotion Factors & Politics */}
@@ -935,7 +981,7 @@ export function App() {
                 <line x1="12" y1="20" x2="12" y2="4" />
                 <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
-              <span className="dock-tile-label">Skill</span>
+              <span className="dock-tile-label">{t.dock.skill}</span>
             </button>
 
             {/* 3. Collection -> Almanac */}
@@ -948,7 +994,7 @@ export function App() {
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
-              <span className="dock-tile-label">Collection</span>
+              <span className="dock-tile-label">{t.dock.collection}</span>
             </button>
 
             {/* 4. Part-time job -> doPartTimeJob() */}
@@ -962,7 +1008,7 @@ export function App() {
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
               </svg>
-              <span className="dock-tile-label">Part-time job</span>
+              <span className="dock-tile-label">{t.dock.partTimeJob}</span>
             </button>
           </nav>
         </>
@@ -992,7 +1038,7 @@ export function App() {
                 padding: '0.28rem 0.85rem',
               }}
             >
-              NEW DAY • DAY {String(day).padStart(2, '0')}
+              {t.newDay.pillPrefix} {String(day).padStart(2, '0')}
             </span>
 
             <div>
@@ -1005,7 +1051,7 @@ export function App() {
                   lineHeight: 1.25,
                 }}
               >
-                {currentCompany.name}
+                {localizedCompany.name}
               </h2>
               <div
                 className="font-heading"
@@ -1015,7 +1061,7 @@ export function App() {
                   marginTop: '0.15rem',
                 }}
               >
-                {formatOrdinalCo(companyNumber)} • {currentCompany.department} • {currentCompany.location}
+                {formatOrdinalCo(companyNumber, lang)} • {localizedCompany.department} • {localizedCompany.location}
               </div>
               <div style={{ marginTop: '0.4rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.35rem' }}>
                 <span
@@ -1026,7 +1072,7 @@ export function App() {
                     fontSize: '0.72rem',
                   }}
                 >
-                  {currentCompany.sector}
+                  {t.sectors[currentCompany.sector]}
                 </span>
                 {currentCompany.cultureTier === 'heaven' && (
                   <span
@@ -1038,7 +1084,7 @@ export function App() {
                       boxShadow: '0 2px 10px rgba(46, 196, 182, 0.35)',
                     }}
                   >
-                    HEAVEN CULTURE — Supportive Team!
+                    {t.interview.heavenBadge}
                   </span>
                 )}
                 {currentCompany.cultureTier === 'hell' && (
@@ -1051,7 +1097,7 @@ export function App() {
                       boxShadow: '0 2px 10px rgba(255, 107, 107, 0.4)',
                     }}
                   >
-                    HELL CULTURE — Toxic Nightmare!
+                    {t.interview.hellBadge}
                   </span>
                 )}
               </div>
@@ -1070,7 +1116,7 @@ export function App() {
                   </span>
                   {currentCompanyPastFailures > 0 && (
                     <span style={{ fontSize: '0.76rem', color: '#DC4B4B', fontWeight: 700 }}>
-                      Past failures at this company: {currentCompanyPastFailures}×
+                      {t.newDay.pastFailures(currentCompanyPastFailures)}
                     </span>
                   )}
                 </div>
@@ -1096,22 +1142,22 @@ export function App() {
               style={{ width: '100%', padding: '0.85rem', fontSize: '1rem' }}
               onClick={beginNewDay}
             >
-              Clock In (9:00 AM)
+              {t.newDay.clockIn}
             </button>
           </div>
         </div>
       )}
 
       {/* Conversation Modal (!! Senior Event) */}
-      {phase === 'playing' && isDialogueOpen && currentNode && currentScenario && (
+      {phase === 'playing' && isDialogueOpen && localizedCurrentNode && localizedScenario && (
         <DialogueBox
-          scenarioTitle={currentScenario.title}
-          node={currentNode}
+          scenarioTitle={localizedScenario.title}
+          node={localizedCurrentNode}
           phaseBanner={
             dayPhase === 'onboarding'
-              ? 'DAY 1 • DEPT INTRODUCTION'
+              ? t.dialogue.day1Banner
               : dayPhase === 'five_pm_twist'
-              ? `${shiftTimeLabel} • LEAVING-TIME TWIST!`
+              ? t.dialogue.leavingTimeBanner(shiftTimeLabel)
               : undefined
           }
           lastHistory={history[history.length - 1]}
@@ -1155,24 +1201,24 @@ export function App() {
                   className="font-heading"
                   style={{ margin: 0, fontSize: '1.1rem', color: '#2B2D42' }}
                 >
-                  Daily Desk Task List
+                  {t.tasksModal.title}
                 </h2>
                 <div style={{ fontSize: '0.84rem', color: '#8D99AE', fontWeight: 600 }}>
-                  Tasks Done: {totalTasksCompleted} • Senior events trigger randomly
+                  {t.tasksModal.subtitle(totalTasksCompleted)}
                 </div>
               </div>
               <button
                 type="button"
                 className="btn btn-sm btn-coral"
                 onClick={() => setIsTasksOpen(false)}
-                aria-label="Close tasks"
+                aria-label={t.tasksModal.closeAria}
               >
-                Close
+                {t.common.close}
               </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {NORMAL_TASKS.map((task) => {
+              {localizedNormalTasks.map((task) => {
                 const isDone = completedTaskIds.includes(task.id);
                 return (
                   <button
@@ -1254,21 +1300,26 @@ export function App() {
                 className="font-heading"
                 style={{ margin: 0, fontSize: '1.1rem', color: '#2B2D42' }}
               >
-                Promotion Factors
+                {t.skillModal.title}
               </h2>
               <button
                 type="button"
                 className="btn btn-sm btn-coral"
                 onClick={() => setIsSkillOpen(false)}
-                aria-label="Close skill modal"
+                aria-label={t.skillModal.closeAria}
               >
-                Close
+                {t.common.close}
               </button>
+            </div>
+
+            {/* Language Switcher inside Skill/Settings Modal */}
+            <div className="card" style={{ padding: '0.65rem 0.8rem' }}>
+              <LanguageSwitcher />
             </div>
 
             <div className="card" style={{ padding: '0.85rem' }}>
               <div className="font-heading" style={{ fontSize: '0.78rem', color: '#8D99AE' }}>
-                {currentRank.title} → {nextRank ? nextRank.title : 'Max Rank'}
+                {localizedCurrentRank.title} → {localizedNextRank ? localizedNextRank.title : t.skillModal.maxRank}
               </div>
               <div
                 className="font-heading"
@@ -1279,10 +1330,10 @@ export function App() {
                   marginTop: '0.2rem',
                 }}
               >
-                Promotion Chance: {promotionChance}%
+                {t.skillModal.promotionChance(promotionChance)}
               </div>
               <div style={{ fontSize: '0.82rem', color: '#8D99AE', fontWeight: 600, marginTop: '0.2rem' }}>
-                Base: 0% + Promotion Luck (+{luckBonus}%) + Office Diary (+{almanacBonus}%) + Politics &amp; Boss Favor Bonus (+{statBonus}%).
+                {t.skillModal.breakdown(luckBonus, almanacBonus, statBonus)}
               </div>
             </div>
 
@@ -1306,10 +1357,10 @@ export function App() {
               >
                 <div>
                   <span className="font-heading" style={{ fontSize: '0.82rem', color: '#2B2D42', display: 'block' }}>
-                    Wallet Upgrades
+                    {t.skillModal.walletUpgrades}
                   </span>
                   <span style={{ fontSize: '0.72rem', color: '#8D99AE', fontWeight: 600 }}>
-                    Wallet &amp; upgrades carry forward across companies
+                    {t.skillModal.carryForwardNote}
                   </span>
                 </div>
                 <span className="pill" style={{ backgroundColor: '#E6F9F7', color: '#1E9E92' }}>
@@ -1329,10 +1380,10 @@ export function App() {
               >
                 <div>
                   <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                    Work Speed ({workSpeed} / 10 pts/sec)
+                    {t.skillModal.workSpeedTitle(workSpeed)}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
-                    {isMaxWorkSpeed ? 'Max speed reached!' : 'Finish Light/Medium/Heavy tasks faster'}
+                    {isMaxWorkSpeed ? t.skillModal.workSpeedMax : t.skillModal.workSpeedDesc}
                   </div>
                 </div>
                 <button
@@ -1341,7 +1392,7 @@ export function App() {
                   disabled={isMaxWorkSpeed || stats.walletBdt < workSpeedCost}
                   onClick={buyWorkSpeedUpgrade}
                 >
-                  {isMaxWorkSpeed ? 'MAXED' : `UPGRADE +1 pt/s (৳${workSpeedCost.toLocaleString()})`}
+                  {isMaxWorkSpeed ? t.common.maxed : t.skillModal.workSpeedBtn(workSpeedCost.toLocaleString())}
                 </button>
               </div>
 
@@ -1357,12 +1408,12 @@ export function App() {
               >
                 <div>
                   <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                    Task Queue ({maxQueueSize} / 15 slots)
+                    {t.skillModal.taskQueueTitle(maxQueueSize)}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
                     {isMaxQueueSize
-                      ? 'Max task queue reached!'
-                      : `Newest task runs first (${taskQueue.length}/${maxQueueSize})`}
+                      ? t.skillModal.taskQueueMax
+                      : t.skillModal.taskQueueDesc(taskQueue.length, maxQueueSize)}
                   </div>
                 </div>
                 <button
@@ -1371,7 +1422,7 @@ export function App() {
                   disabled={isMaxQueueSize || stats.walletBdt < queueUpgradeCost}
                   onClick={buyQueueUpgrade}
                 >
-                  {isMaxQueueSize ? 'MAXED' : `+1 Slot (৳${queueUpgradeCost.toLocaleString()})`}
+                  {isMaxQueueSize ? t.common.maxed : t.skillModal.taskQueueBtn(queueUpgradeCost.toLocaleString())}
                 </button>
               </div>
 
@@ -1387,10 +1438,10 @@ export function App() {
               >
                 <div>
                   <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                    Auto Health Regen (Lv.{regenLevel})
+                    {t.skillModal.regenTitle(regenLevel)}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#FF6B6B', fontWeight: 700 }}>
-                    +{regenPerTick} HP / 4s
+                    {t.skillModal.regenDesc(regenPerTick)}
                   </div>
                 </div>
                 <button
@@ -1415,10 +1466,10 @@ export function App() {
               >
                 <div>
                   <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                    Promotion Luck (Lv.{luckLevel})
+                    {t.skillModal.luckTitle(luckLevel)}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
-                    +{luckBonus}% (Base 0%)
+                    {t.skillModal.luckDesc(luckBonus)}
                   </div>
                 </div>
                 <button
@@ -1427,7 +1478,7 @@ export function App() {
                   disabled={stats.walletBdt < luckCost}
                   onClick={buyLuckUpgrade}
                 >
-                  +5% (৳{luckCost.toLocaleString()})
+                  {t.skillModal.luckBtn(luckCost.toLocaleString())}
                 </button>
               </div>
 
@@ -1443,10 +1494,10 @@ export function App() {
               >
                 <div>
                   <div className="font-heading" style={{ fontSize: '0.84rem', color: '#2B2D42' }}>
-                    Office Diary: {unlockedEndings.length}/{allEndings.length} (+{almanacBonus}% Promo)
+                    {t.skillModal.diaryRowTitle(unlockedEndings.length, allEndings.length, almanacBonus)}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#5B6CFF', fontWeight: 700 }}>
-                    +2% promotion chance per unlocked ending
+                    {t.skillModal.diaryRowDesc}
                   </div>
                 </div>
                 <span
@@ -1458,7 +1509,7 @@ export function App() {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  PASSIVE
+                  {t.common.passive}
                 </span>
               </div>
             </div>
@@ -1466,9 +1517,9 @@ export function App() {
             {/* Progress Rows */}
             <div className="card" style={{ padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               {[
-                { label: 'Sanity (Health)', val: stats.sanity, color: '#2EC4B6' },
-                { label: 'Office Politics', val: stats.politics, color: '#B8B5FF' },
-                { label: 'Boss Favor', val: stats.bossFavor, color: '#5B6CFF' },
+                { label: t.skillModal.sanityLabel, val: stats.sanity, color: '#2EC4B6' },
+                { label: t.skillModal.politicsLabel, val: stats.politics, color: '#B8B5FF' },
+                { label: t.skillModal.bossFavorLabel, val: stats.bossFavor, color: '#5B6CFF' },
               ].map((item) => (
                 <div key={item.label}>
                   <div
@@ -1516,7 +1567,7 @@ export function App() {
                   setIsSkillOpen(false);
                 }}
               >
-                Attempt Promotion ({promotionChance}%)
+                {t.skillModal.attemptPromotion(promotionChance)}
               </button>
             )}
 
@@ -1543,36 +1594,36 @@ export function App() {
                   openTutorial();
                 }}
               >
-                Tutorial
+                {t.app.tutorial}
               </button>
               <button
                 type="button"
                 className={`btn btn-sm ${tutorialEnabled ? 'btn-mint' : 'btn-ghost'}`}
                 onClick={toggleTutorialEnabled}
               >
-                Auto-Show: {tutorialEnabled ? 'ON' : 'OFF'}
+                {t.skillModal.autoShow(tutorialEnabled)}
               </button>
               <button
                 type="button"
                 className="btn btn-sm btn-coral"
                 onClick={handleResetProgress}
               >
-                Reset Progress
+                {t.app.resetProgress}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {phase === 'ending' && activeEnding && (
+      {phase === 'ending' && localizedActiveEnding && (
         <EndingModal
-          ending={activeEnding}
+          ending={localizedActiveEnding}
           day={day}
-          currentRank={currentRank}
+          currentRank={localizedCurrentRank}
           walletBdt={stats.walletBdt}
           unlockedCount={unlockedEndings.length}
           totalEndings={allEndings.length}
-          triggerCount={endingTriggerCounts[activeEnding.id] ?? 1}
+          triggerCount={endingTriggerCounts[localizedActiveEnding.id] ?? 1}
           onPlayAgain={restartGame}
           onOpenAlmanac={() => setIsAlmanacOpen(true)}
           onGoTitle={goToTitle}
@@ -1581,7 +1632,7 @@ export function App() {
 
       {isAlmanacOpen && (
         <AlmanacModal
-          allEndings={allEndings}
+          allEndings={localizedEndings}
           unlockedEndings={unlockedEndings}
           endingTriggerCounts={endingTriggerCounts}
           onClose={() => setIsAlmanacOpen(false)}
@@ -1661,8 +1712,8 @@ export function App() {
                   }}
                 >
                   {promotionSequence.newRankTitle === 'Chairman'
-                    ? '👑 Crowned Chairman!'
-                    : 'Appraisal Passed'}
+                    ? t.promotion.crownedChairman
+                    : t.promotion.appraisalPassed}
                 </span>
                 <h2
                   className="font-heading"
@@ -1677,15 +1728,15 @@ export function App() {
                   }}
                 >
                   {promotionSequence.newRankTitle === 'Chairman'
-                    ? 'You Beat the Corporate Ladder!'
-                    : 'You Are Promoted!'}
+                    ? t.promotion.beatLadder
+                    : t.promotion.youArePromoted}
                 </h2>
                 <div className="card-inset" style={{ padding: '0.85rem' }}>
                   <div
                     className="font-heading"
                     style={{ fontSize: '1.1rem', fontWeight: 700, color: '#2B2D42' }}
                   >
-                    {promotionSequence.newRankTitle}
+                    {localizedPromoRankTitle}
                   </div>
                   {promotionSequence.newSalaryBdt !== undefined && (
                     <div
@@ -1696,7 +1747,7 @@ export function App() {
                         marginTop: '0.25rem',
                       }}
                     >
-                      Salary: ৳{promotionSequence.newSalaryBdt.toLocaleString()}/mo
+                      {t.promotion.salaryLabel(promotionSequence.newSalaryBdt.toLocaleString())}
                     </div>
                   )}
                   {promotionSequence.promotionBonusBdt !== undefined &&
@@ -1713,7 +1764,7 @@ export function App() {
                           display: 'inline-flex',
                         }}
                       >
-                        Promotion Bonus: +৳{promotionSequence.promotionBonusBdt.toLocaleString()}
+                        {t.promotion.promoBonusLabel(promotionSequence.promotionBonusBdt.toLocaleString())}
                       </div>
                     )}
                 </div>
@@ -1724,7 +1775,7 @@ export function App() {
                     style={{ flex: 1 }}
                     onClick={dismissPromotionSequence}
                   >
-                    Continue
+                    {t.common.continue}
                   </button>
                   {promotionSequence.newRankTitle === 'Chairman' && (
                     <button
@@ -1736,7 +1787,7 @@ export function App() {
                         restartGame();
                       }}
                     >
-                      New Career
+                      {t.promotion.newCareer}
                     </button>
                   )}
                 </div>
@@ -1765,7 +1816,7 @@ export function App() {
                   color: '#D97706',
                 }}
               >
-                Appraisal Failed
+                {t.promotion.appraisalFailed}
               </span>
               <h2
                 className="font-heading"
@@ -1776,7 +1827,7 @@ export function App() {
                   color: '#D97706',
                 }}
               >
-                Not Promoted
+                {t.promotion.notPromoted}
               </h2>
               <div
                 className="card-inset"
@@ -1789,7 +1840,7 @@ export function App() {
                 }}
               >
                 <p style={{ margin: 0, fontSize: '0.94rem', color: '#8D99AE', fontWeight: 600 }}>
-                  Better luck next appraisal.
+                  {t.promotion.betterLuck}
                 </p>
                 {promotionSequence.resistedNotice && (
                   <span
@@ -1811,7 +1862,7 @@ export function App() {
                 className="btn btn-sunny"
                 onClick={dismissPromotionSequence}
               >
-                Continue
+                {t.common.continue}
               </button>
             </div>
           )}
@@ -1845,15 +1896,14 @@ export function App() {
                   boxShadow: '0 4px 12px rgba(255, 107, 107, 0.25)',
                 }}
               >
-                FIRED!
+                {t.promotion.firedStamp}
               </div>
               <div
                 className="card-inset"
                 style={{ padding: '0.8rem', backgroundColor: '#FFF0F0' }}
               >
                 <p style={{ margin: 0, fontSize: '0.95rem', color: '#B91C1C', fontWeight: 700 }}>
-                  {promotionSequence.firedReason ??
-                    'HR has deactivated your biometric badge.'}
+                  {promotionSequence.firedReason ?? t.promotion.defaultFiredReason}
                 </p>
               </div>
               <button
@@ -1861,7 +1911,7 @@ export function App() {
                 className="btn btn-coral"
                 onClick={dismissPromotionSequence}
               >
-                Continue
+                {t.common.continue}
               </button>
             </div>
           )}
@@ -1900,14 +1950,14 @@ export function App() {
                 fontSize: '0.72rem',
               }}
             >
-              Danger Zone
+              {t.resetModal.dangerZone}
             </span>
             <h2
               id="reset-confirm-title"
               className="font-heading"
               style={{ margin: 0, fontSize: '1.2rem', color: '#2B2D42' }}
             >
-              Reset All Progress?
+              {t.resetModal.title}
             </h2>
             <div
               className="card-inset"
@@ -1919,11 +1969,11 @@ export function App() {
                 textAlign: 'left',
               }}
             >
-              This permanently clears your local save on this device:
+              {t.resetModal.bodyIntro}
               <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.15rem' }}>
-                <li>Wallet balance &amp; Skill upgrades</li>
-                <li>Current rank, day &amp; company history</li>
-                <li>Office Diary ({unlockedEndings.length}/{allEndings.length}) &amp; Resistance Log</li>
+                <li>{t.resetModal.bulletWallet}</li>
+                <li>{t.resetModal.bulletCareer}</li>
+                <li>{t.resetModal.bulletDiary(unlockedEndings.length, allEndings.length)}</li>
               </ul>
             </div>
             <div style={{ display: 'flex', gap: '0.55rem' }}>
@@ -1933,7 +1983,7 @@ export function App() {
                 style={{ flex: 1 }}
                 onClick={() => setIsResetConfirmOpen(false)}
               >
-                Cancel
+                {t.common.cancel}
               </button>
               <button
                 type="button"
@@ -1941,7 +1991,7 @@ export function App() {
                 style={{ flex: 1 }}
                 onClick={confirmResetProgress}
               >
-                Reset Everything
+                {t.resetModal.confirmBtn}
               </button>
             </div>
           </div>

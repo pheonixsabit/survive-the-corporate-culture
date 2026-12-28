@@ -1,4 +1,6 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { formatOrdinalCo } from '../i18n/ui';
 import type { CompanyCultureTier, DayPhase, Rank, Stats } from '../types/game';
 
 interface HudBarProps {
@@ -32,21 +34,6 @@ interface HudBarProps {
   onGoTitle: () => void;
 }
 
-function formatOrdinal(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
-  switch (n % 10) {
-    case 1:
-      return `${n}st`;
-    case 2:
-      return `${n}nd`;
-    case 3:
-      return `${n}rd`;
-    default:
-      return `${n}th`;
-  }
-}
-
 export const HudBar: React.FC<HudBarProps> = ({
   day,
   companyNumber,
@@ -77,6 +64,7 @@ export const HudBar: React.FC<HudBarProps> = ({
   onInspectPosition,
   onGoTitle,
 }) => {
+  const { lang, t } = useLanguage();
   const isMaxRank = !nextRank || currentRank.index >= totalRanks - 1;
   const xpReq = Math.max(1, currentRank.xpRequired ?? 100);
   const xpPct = isMaxRank ? 100 : Math.min(100, Math.round((xp / xpReq) * 100));
@@ -149,7 +137,7 @@ export const HudBar: React.FC<HudBarProps> = ({
                   flexShrink: 0,
                 }}
               >
-                Day {day}
+                {t.common.dayPrefix} {day}
               </div>
             )}
 
@@ -158,7 +146,7 @@ export const HudBar: React.FC<HudBarProps> = ({
                 backgroundColor: '#F3E9DC',
                 borderRadius: '999px',
                 padding: '0.16rem 0.55rem',
-                fontFamily: "'Nunito', sans-serif",
+                fontFamily: "var(--font-body)",
                 fontWeight: 700,
                 fontSize: '0.68rem',
                 color: '#2B2D42',
@@ -171,19 +159,19 @@ export const HudBar: React.FC<HudBarProps> = ({
               title={companyName && department ? `${companyName} — ${department}` : companyName}
             >
               {cultureTier === 'heaven' ? '✨ ' : cultureTier === 'hell' ? '🔥 ' : ''}
-              {companyName ?? `${formatOrdinal(companyNumber)} Co.`}
+              {companyName ?? formatOrdinalCo(companyNumber, lang)}
               {department ? ` • ${department}` : ''}
             </div>
 
             {isTimeRigid && (
               <span
-                title="Time-valuing company: normally exits at 6:00 PM sharp with paid OT on rare emergencies"
+                title={t.hud.otTooltip}
                 style={{
                   borderRadius: '999px',
                   padding: '0.14rem 0.42rem',
                   backgroundColor: '#E6F9F7',
                   border: '1px solid rgba(46, 196, 182, 0.4)',
-                  fontFamily: "'Fredoka', sans-serif",
+                  fontFamily: "var(--font-heading)",
                   fontWeight: 600,
                   fontSize: '0.62rem',
                   color: '#0F766E',
@@ -202,7 +190,7 @@ export const HudBar: React.FC<HudBarProps> = ({
                   padding: '0.16rem 0.55rem',
                   backgroundColor: isLateShift ? '#FFE8E8' : '#E8F7F5',
                   border: `1.5px solid ${isLateShift ? '#FF6B6B' : '#2EC4B6'}`,
-                  fontFamily: "'Fredoka', sans-serif",
+                  fontFamily: "var(--font-heading)",
                   fontWeight: 600,
                   fontSize: '0.7rem',
                   color: isLateShift ? '#D63B3B' : '#0F766E',
@@ -211,9 +199,9 @@ export const HudBar: React.FC<HudBarProps> = ({
                 }}
               >
                 {dayPhase === 'new_day'
-                  ? 'New Day'
+                  ? t.hud.newDay
                   : dayPhase === 'onboarding'
-                  ? 'Day 1 Intro'
+                  ? t.hud.day1Intro
                   : shiftTimeLabel}
               </div>
             )}
@@ -242,7 +230,7 @@ export const HudBar: React.FC<HudBarProps> = ({
               color: '#2B2D42',
             }}
           >
-            {formatOrdinal(companyNumber)} Co.
+            {formatOrdinalCo(companyNumber, lang)}
           </div>
 
           <div
@@ -260,7 +248,7 @@ export const HudBar: React.FC<HudBarProps> = ({
           >
             <span
               style={{
-                fontFamily: "'Nunito', sans-serif",
+                fontFamily: "var(--font-body)",
                 fontWeight: 700,
                 fontSize: '0.6rem',
                 color: '#8D99AE',
@@ -268,7 +256,7 @@ export const HudBar: React.FC<HudBarProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              Position
+              {t.hud.position}
             </span>
             <span
               style={{
@@ -369,7 +357,7 @@ export const HudBar: React.FC<HudBarProps> = ({
                 color: '#2B2D42',
               }}
             >
-              <span>Health</span>
+              <span>{t.hud.health}</span>
               <span>{stats.sanity}/100</span>
             </div>
           </div>
@@ -408,8 +396,8 @@ export const HudBar: React.FC<HudBarProps> = ({
                 textShadow: xpPct > 55 ? '0 1px 2px rgba(43,45,66,0.35)' : 'none',
               }}
             >
-              <span>Exp</span>
-              <span>{isMaxRank ? 'MAX' : `${xp}/${xpReq}`}</span>
+              <span>{t.hud.exp}</span>
+              <span>{isMaxRank ? t.common.max : `${xp}/${xpReq}`}</span>
             </div>
           </div>
         </div>
@@ -432,8 +420,8 @@ export const HudBar: React.FC<HudBarProps> = ({
               backgroundColor: isMuted ? '#F1F5F9' : '#E8F7F5',
             }}
             onClick={onToggleMute}
-            title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-            aria-label="Toggle Sound"
+            title={isMuted ? t.hud.unmuteSound : t.hud.muteSound}
+            aria-label={isMuted ? t.hud.unmuteSound : t.hud.muteSound}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={isMuted ? '#8D99AE' : '#2EC4B6'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill={isMuted ? 'none' : '#2EC4B6'} />
@@ -456,8 +444,8 @@ export const HudBar: React.FC<HudBarProps> = ({
               backgroundColor: isMuted ? '#F1F5F9' : '#EEF0FF',
             }}
             onClick={onCycleBgmTrack}
-            title={`Switch BGM (${bgmTrackIndex + 1}/${bgmTrackCount}: ${bgmTrackName})`}
-            aria-label={`Switch BGM (${bgmTrackName})`}
+            title={t.hud.switchBgm(bgmTrackIndex + 1, bgmTrackCount, bgmTrackName)}
+            aria-label={t.hud.switchBgm(bgmTrackIndex + 1, bgmTrackCount, bgmTrackName)}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isMuted ? '#8D99AE' : '#5B6CFF'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 18V5l12-2v13" />
@@ -493,8 +481,8 @@ export const HudBar: React.FC<HudBarProps> = ({
               backgroundColor: '#FFF6DB',
             }}
             onClick={onQuickTask}
-            title="Quick Desk Work"
-            aria-label="Quick Desk Work"
+            title={t.hud.quickDeskWork}
+            aria-label={t.hud.quickDeskWork}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B16" strokeWidth="2.4" strokeLinecap="round">
               <circle cx="12" cy="12" r="9" fill="#FFC145" stroke="#D99B16" />
@@ -522,9 +510,9 @@ export const HudBar: React.FC<HudBarProps> = ({
               boxShadow: '0 0 14px rgba(46, 196, 182, 0.55)',
               cursor: 'pointer',
             }}
-            title="XP Full! Tap to Attempt Promotion!"
+            title={t.hud.xpFullTooltip}
           >
-            Promotion {promotionChance}% ▲
+            {t.hud.promotion} {promotionChance}% ▲
           </button>
         ) : (
           <div
@@ -533,7 +521,7 @@ export const HudBar: React.FC<HudBarProps> = ({
               backgroundColor: '#FFFFFF',
               border: '1.5px solid rgba(43, 45, 66, 0.1)',
               boxShadow: '0 3px 10px rgba(43, 45, 66, 0.08)',
-              fontFamily: "'Fredoka', sans-serif",
+              fontFamily: "var(--font-heading)",
               fontWeight: 600,
               fontSize: '0.76rem',
               color: '#2B2D42',
@@ -541,7 +529,7 @@ export const HudBar: React.FC<HudBarProps> = ({
               whiteSpace: 'nowrap',
             }}
           >
-            {isMaxRank ? '👑 Chairman' : `Promotion ${promotionChance}%`}
+            {isMaxRank ? t.hud.chairmanCrown : `${t.hud.promotion} ${promotionChance}%`}
           </div>
         )}
 
@@ -554,8 +542,8 @@ export const HudBar: React.FC<HudBarProps> = ({
                 backgroundColor: '#FFF6DB',
               }}
               onClick={onOpenTutorial}
-              title="Tutorial & Guide"
-              aria-label="Tutorial and Guide"
+              title={t.hud.tutorialGuide}
+              aria-label={t.hud.tutorialGuide}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D99B16" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="9" fill="#FFC145" stroke="#D99B16" />
@@ -575,8 +563,8 @@ export const HudBar: React.FC<HudBarProps> = ({
             }}
             disabled={!hasDialogue}
             onClick={onOpenDialogue}
-            title={hasDialogue ? 'Open Conversation' : 'No active conversation'}
-            aria-label={hasDialogue ? 'Open Conversation' : 'No active conversation'}
+            title={hasDialogue ? t.hud.openConversation : t.hud.noActiveConversation}
+            aria-label={hasDialogue ? t.hud.openConversation : t.hud.noActiveConversation}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={hasDialogue ? '#5B6CFF' : '#8D99AE'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill={hasDialogue ? '#B8B5FF' : 'none'} />
@@ -590,8 +578,8 @@ export const HudBar: React.FC<HudBarProps> = ({
               backgroundColor: '#F3E9DC',
             }}
             onClick={onGoTitle}
-            title="Back to Title"
-            aria-label="Back to Title"
+            title={t.hud.backToTitle}
+            aria-label={t.hud.backToTitle}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />

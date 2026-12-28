@@ -721,3 +721,24 @@
 - Modified `src/data/companies.ts`, `src/data/introEvents.ts`, and `README.md`: Synced remaining `5 PM` deadline copy to `6 PM`.
 - Bumped version to `7.0.0` (`versionCode 11`) in `package.json`, `index.html`, `src/config/appVersion.ts`, `android/app/build.gradle`, and `README.md`.
 - Synced Capacitor Android and built signed release APK via `gradlew.bat assembleRelease` (`2,783,468` bytes, SHA-256 `C3B9D037BE1E498783C277AE94F272F93A3879BA7237CE91692D27CED4FCF220`, `v2`/`v3` verified).
+
+## [2026-12-24 01:31:50 +06:00]
+**Summary:** Created local handover document `hand over/v6.1 to 7.0 hand over.md` covering all v7.0.0 UX improvements, bug fixes, data audit, JDK build notes, verified APK hashes/signatures, and GitHub Release publishing steps.
+**Changes:**
+- Created `hand over/v6.1 to 7.0 hand over.md` (gitignored, stays strictly local).
+
+## [2026-12-28 14:21:00 +06:00]
+**Summary:** Added full 3-language localization (**English**, **বাংলা / Bangla**, and **Banglish**) across the entire game and bumped the project to major release **v8.0.0** (`versionCode 12`).
+**Changes:**
+- Created `src/i18n/types.ts`, `src/i18n/LanguageContext.tsx`, `src/i18n/ui.ts`, and `src/i18n/localize.ts`: Full localization engine with `localStorage` persistence (`survive_corp_bd_lang_v1`), dynamic `<html lang>` and `document.title` syncing, and complete UI/tutorial/HUD/modal/engine dictionaries in English, Bangla, and Banglish.
+- Created `src/i18n/data/ranksAndTasks.ts`, `src/i18n/data/endings.ts`, `src/i18n/data/companiesAndInterviews.ts`, `src/i18n/data/introEvents.ts`, and `src/i18n/data/scenarios.ts`: Translated all 18 ranks, 5 normal tasks, 33 endings (including 3 Easter eggs), 30 companies, 32 interview questions, 32 Day 1 intro events, and 34 office scenarios into natural Dhaka-style Bangla (`bn`) and Banglish (`banglish`).
+- Created `src/components/LanguageSwitcher.tsx`: Tactile 3-pill language switcher (`English` | `বাংলা` | `Banglish`) integrated on the Title screen, Intro Slideshow, and Skill/Settings modal.
+- Modified `src/App.tsx`, `src/main.tsx`, `src/index.css`, `src/engine/useGameEngine.ts`, `src/data/overtimeEvents.ts`, and UI components (`HudBar`, `DialogueBox`, `EndingModal`, `AlmanacModal`, `TutorialModal`, `IntroSlideshow`, `UpdateModal`): Wired reactive localization and Bengali font fallbacks across all screens and 6 PM overtime events.
+- Modified `package.json`, `src/config/appVersion.ts`, `index.html`, `android/app/build.gradle`, and `README.md`: Bumped release version from `v7.0.0` (`versionCode 11`) to `v8.0.0` (`versionCode 12`).
+- Verified `npm.cmd run build` (`tsc && vite build`) and `npx.cmd cap sync android` both pass with zero errors.
+
+## [2026-12-28 14:56:00 +06:00]
+**Summary:** Built signed Android release APK for **v8.0.0** (`versionCode 12`) and prepared GitHub release notes.
+**Changes:**
+- Built `android/app/build/outputs/apk/release/app-release.apk` (`com.bdcorp.survive`, `versionCode 12`, `versionName 8.0.0`, 2,883,544 bytes) using Temurin JDK 21 and Gradle `assembleRelease`.
+- Copied signed APK to `SurviveTheCorporateCulture-8.0.0.apk` and `SurviveTheCorporateCulture.apk` at the project root.
