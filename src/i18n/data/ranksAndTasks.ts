@@ -1,6 +1,6 @@
 import type { ScenarioTranslation } from '../types';
 
-export const RANK_TITLES: Record<'bn' | 'banglish', Record<number, string>> = {
+export const RANK_TITLES: Record<'bn', Record<number, string>> = {
   bn: {
     0: 'ইন্টার্ন',
     1: 'কন্ট্রাকচুয়াল',
@@ -21,32 +21,12 @@ export const RANK_TITLES: Record<'bn' | 'banglish', Record<number, string>> = {
     16: 'এমডি',
     17: 'চেয়ারম্যান',
   },
-  banglish: {
-    0: 'Intern',
-    1: 'Contractual',
-    2: 'Contract Person',
-    3: 'Full-time',
-    4: 'Mid-level Senior',
-    5: 'Assistant Manager',
-    6: 'Deputy Manager',
-    7: 'Manager',
-    8: 'Chief of Manager',
-    9: 'Associate General Manager',
-    10: 'Deputy General Manager',
-    11: 'General Manager',
-    12: 'Assistant Vice President',
-    13: 'Vice President',
-    14: 'Senior Vice President',
-    15: 'DMD',
-    16: 'MD',
-    17: 'Chairman',
-  },
 };
 
-export const NORMAL_TASK_TRANSLATIONS: Record<
-  'bn' | 'banglish',
-  Record<string, { title: string; description: string }>
-> = {
+export const NORMAL_TASK_TRANSLATIONS: {
+  bn: Record<string, { title: string; description: string }>;
+  en: Partial<Record<string, { title: string; description: string }>>;
+} = {
   bn: {
     task_biometric_sheet: {
       title: 'বায়োমেট্রিক শিট আপডেট',
@@ -69,32 +49,16 @@ export const NORMAL_TASK_TRANSLATIONS: Record<
       description: 'গত মাসের লেট নাইটের রিকশা আর পাঠাও ভাউচার জমা দাও।',
     },
   },
-  banglish: {
-    task_biometric_sheet: {
-      title: 'Biometric Sheet Update Koro',
-      description: 'HR dekhar agei Excel-e 42-ta late-punch excuse milai felo.',
-    },
-    task_pls_find_attached: {
-      title: '"Pls Find Attached" Pathao',
-      description: 'Subject-e "Gentle Reminder" diye same PDF 6 bar forward koro.',
-    },
-    task_photocopy_tender: {
-      title: 'Tender Docs Photocopy',
-      description: 'Jam hoye thaka Ricoh copier-er pashe daraye 300 page spiral binding koro.',
-    },
+  en: {
     task_singara_cha: {
-      title: 'Singara ar Cha Niye Asho',
-      description: 'Kamrul Sir-er bikel 4-tar snack break-er jonno nicher tong-e dour dao.',
-    },
-    task_overtime_voucher: {
-      title: 'Conveyance Bill Claim Koro',
-      description: 'Last month-er late night-er rickshaw ar Pathao voucher joma dao.',
+      title: 'Fetch Snacks & Tea',
+      description: 'Run to the downstairs tea stall for Kamrul Sir’s 4 PM snack break.',
     },
   },
 };
 
 export const EASTER_EGG_SCENARIO_TRANSLATIONS: Record<
-  'bn' | 'banglish',
+  'bn',
   Record<string, ScenarioTranslation>
 > = {
   bn: {
@@ -165,80 +129,6 @@ export const EASTER_EGG_SCENARIO_TRANSLATIONS: Record<
               hint: 'স্যানিটি -১০, পলিটিক্স +১০, +৫০ এক্সপি',
               replyText:
                 'তুড়ি বাজানোর আগেই জুম ডিসকানেক্ট হলে আমার চাকরি কিউ৪-এ বেঁচে যাবে!',
-            },
-          },
-        },
-      },
-    },
-  },
-  banglish: {
-    sc_ee_harassment: {
-      title: 'Unacceptable Boundary Crossing',
-      nodes: {
-        n1: {
-          speakerName: 'Senior Manager',
-          speakerRole: 'Department Manager',
-          text: 'Office hour shesh, puro floor pray faka. Tomar manager cabin-er dorja bondho kore opomanjonok personal kotha bolte thaken ar shorashori humki den: "Tomar confirmation ar next appraisal amar table diyei jabe. Chupchap thako ar cooperate koro."',
-          choices: {
-            c_ee_harass_stand: {
-              label: 'Shob document koro, humki reject koro, ar formal report file koro',
-              hint: 'Shokto position nao (Secret Ending #31 trigger hote pare)',
-              replyText:
-                'Ami kono dhoroner intimidation ba misconduct mene nebo na. Ami ei ghotona document korchi ar ekhoni ber hoye jachhi.',
-            },
-            c_ee_harass_witness: {
-              label: 'Sathe sathe room theke ber hou, date note koro, ar witness niye HR-e jao',
-              hint: 'Nijeke safe rakho & thikbhabe escalate koro',
-              replyText:
-                'Ei kotha ekhanei shesh. Daya kore kajer shob communication purely professional ar written rakhben.',
-            },
-          },
-        },
-      },
-    },
-    sc_ee_sick_fired: {
-      title: 'Medical Emergency & Sick Leave Pressure',
-      nodes: {
-        n1: {
-          speakerName: 'HR Representative',
-          speakerRole: 'Human Resources',
-          text: 'Tumi guru-toro oshusthota niye desk-e boshe koshto korcho, hate doctor-er signed prescription jekhane immediate bed rest lekha. HR pashe eshe aste kore warn korlo: "Deadline week-e tomar medical leave request-ke management unreliable attendance hishebe flag koreche."',
-          choices: {
-            c_ee_sick_rest: {
-              label: 'Doctor-er prescription submit kore proyojoniyo medical rest nao',
-              hint: 'Health-ke priority dao (Secret Ending #32 trigger hote pare)',
-              replyText:
-                'Ami doctor-er prescription joma diyechi ar proper notice process follow korechi. Amar shastho shobar age.',
-            },
-            c_ee_sick_stay: {
-              label: 'Doctor-er warning thakar poreo jor kore desk-e boshe kaj koro',
-              hint: 'Health -18, Boss Favor +5',
-              replyText:
-                'Ajker urgent deliverable shesh korar try korchi, tobe erpor amar oboshshoi recover korar jonno rest lagbe.',
-            },
-          },
-        },
-      },
-    },
-    sc_ee_thanos_snap: {
-      title: 'The Infinity Synergy Town Hall',
-      nodes: {
-        n1: {
-          speakerName: 'The Chairman',
-          speakerRole: 'Global Board (Gauntlet Mode)',
-          text: 'Hothat ekta emergency holographic board call floor-er shob monitor hijack kore nilo! Chairman 6-ta KPI gem boshano chokchoke Golden Synergy Gauntlet tule dhorlen: "Headcount control-er baire chole geche. Perfectly balanced, jemon shob Q4 budget howa uchit. 5 second-er moddhe 50% designation dhulo kore dichhi."',
-          choices: {
-            c_ee_thanos_snap: {
-              label: 'Chairman-er samne tomar perfectly balanced KPI present koro',
-              hint: 'Secret Ending #33 trigger korbe',
-              replyText:
-                'Sir, amar spreadsheet toh ekdom balanced—wait, amar keyboard dhulo hoye ure jachhe keno?!',
-            },
-            c_ee_thanos_duck: {
-              label: 'Snap korar agei table-er niche dive diye router-er plug khule felo',
-              hint: 'Sanity -10, Politics +10, +50 XP',
-              replyText:
-                'Snap korar agei Zoom drop korle amar headcount Q4-e beche jabe!',
             },
           },
         },

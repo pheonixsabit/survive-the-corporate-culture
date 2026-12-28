@@ -41,47 +41,6 @@ function buildStandardIntroBn(
   };
 }
 
-function buildStandardIntroBanglish(
-  companyName: string,
-  location: string,
-  department: string,
-  welcomeLine: string,
-  bossLine: string
-): Record<string, DialogueNodeTranslation> {
-  return {
-    intro_1: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR & People Lead',
-      text: `${location}-er ${companyName}-e welcome! Tumi ${department} department-e join korchho. ${welcomeLine}`,
-      choices: {
-        c_intro_1a: {
-          label: '“Day 1 thekei 110% dite ready, Apa!”',
-          replyText: 'Ekdom ready achhi, Apa!',
-        },
-        c_intro_1b: {
-          label: '“Team-er sathe porichito hoye settle hobo!”',
-          replyText: 'Floor-ta bujhe nilei kaaj shuru korbo, Apa.',
-        },
-      },
-    },
-    intro_2: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: bossLine,
-      choices: {
-        c_intro_2a: {
-          label: '“Bujhsi Sir! Shob agei submit korbo!”',
-          replyText: 'Ji Sir! 6 PM-er agei sob submit korbo!',
-        },
-        c_intro_2b: {
-          label: '“Thik ache Sir, desk-e jacchi ekhoni.”',
-          replyText: 'Shuru korchhi Sir!',
-        },
-      },
-    },
-  };
-}
-
 function makeCompanyBn(
   name: string,
   location: string,
@@ -99,24 +58,35 @@ function makeCompanyBn(
   };
 }
 
-function makeCompanyBanglish(
-  name: string,
-  location: string,
-  department: string,
-  tagline: string,
-  welcomeLine: string,
-  bossLine: string
-): CompanyTranslation {
-  return {
-    name,
-    location,
-    department,
-    tagline,
-    introNodes: buildStandardIntroBanglish(name, location, department, welcomeLine, bossLine),
-  };
-}
+export const STANDARD_EN_INTRO_NODES: Record<string, DialogueNodeTranslation> = {
+  intro_1: {
+    speakerName: 'Ms. Nusrat',
+    choices: {
+      c_intro_1a: {
+        label: '“Ready to give 110% from Day 1, Ms. Nusrat!”',
+        replyText: 'Completely ready, Ms. Nusrat!',
+      },
+      c_intro_1b: {
+        replyText: 'Once I learn the floor, I will jump right in!',
+      },
+    },
+  },
+  intro_2: {
+    choices: {
+      c_intro_2a: {
+        replyText: 'Yes Sir! I will submit everything before 6 PM!',
+      },
+      c_intro_2b: {
+        replyText: 'Getting started right away, Sir!',
+      },
+    },
+  },
+};
 
-export const COMPANY_TRANSLATIONS: Record<'bn' | 'banglish', Record<string, CompanyTranslation>> = {
+export const COMPANY_TRANSLATIONS: {
+  bn: Record<string, CompanyTranslation>;
+  en: Partial<Record<string, CompanyTranslation>>;
+} = {
   bn: {
     // 1. Government (5)
     co_gov_power: makeCompanyBn(
@@ -431,313 +401,90 @@ export const COMPANY_TRANSLATIONS: Record<'bn' | 'banglish', Record<string, Comp
     },
   },
 
-  banglish: {
-    // 1. Government (5)
-    co_gov_power: makeCompanyBanglish(
-      'Bijli Bhaban Power Authority',
-      'Motijheel',
-      'Grid & Load-Shedding Ops',
-      '3-ghontar file approval, cha-break ar "sub-station trip" memo.',
-      'Ekhane protita file-e tinta red-ink sign ar peon dispatch lage.',
-      '6 PM-er age substation memo clear koro—erpor generator bondho hoye jay!'
-    ),
-    co_gov_water: makeCompanyBanglish(
-      'Pani Supply & Drainage Board',
-      'Kawran Bazar',
-      'Monsoon Pump & Billing',
-      'Hatu-panir complaint, pump tender ar slow biometric line.',
-      'Ekhane paperwork khub shabdhan-e nore—holud docket kokhono haraba na.',
-      '6 PM-er age pump-house report sesh koro, noile shondhar inquiry-te porba!'
-    ),
-    co_gov_tax: makeCompanyBanglish(
-      'Rajoshsho & Stamp Directorate',
-      'Segunbagicha',
-      'Challan & File Audit',
-      'Dhulomakha ledger room, stamp paper-er line ar endless audit query.',
-      'Protita challan-er carbon copy intact rakhba—auditor-ra margin-o check kore.',
-      '6 PM-er age tax docket joma dao jate vault time-moto lock hoy!'
-    ),
-    co_gov_landline: makeCompanyBanglish(
-      'Tar & Landline Nigam',
-      'Gulistan',
-      'Copper Line & Trunk Ops',
-      'Rotary-juger bureaucracy, cable tender ar 4 PM-er singara meeting.',
-      'Amader purano exchange chole dhoirjo ar Rafiq Mama-r doodh cha-r upor.',
-      '6 PM-er age line-fault ticket clear koro—file pending rekho na!'
-    ),
-    co_gov_metro: makeCompanyBanglish(
-      'Dhaka Flyover & Rail Authority',
-      'Agargaon',
-      'Metro & Signal Control',
-      'Fita katar prep, VIP site walk ar traffic diversion chart.',
-      'High-visibility project mane jekono shomoy hothat inspection call ashbe.',
-      'Ministry review-er age 6 PM-er moddhe progress sheet wrap up koro!'
-    ),
-
-    // 2. Bank (5)
-    co_twintulip_bank: makeCompanyBanglish(
-      'TwinTulip Commercial Bank',
-      'Motijheel',
-      'Corporate Credit & Ops',
-      'Fast-booth line, 400-page loan file ar Motijheel-er jam.',
-      'Formal tie ar tin-sign-er voucher ekhane non-negotiable.',
-      '6 PM-er age credit file clear koro, ar 5:45 PM MD audit twist-er jonno ready thako!'
-    ),
-    co_goldcoin_bank: makeCompanyBanglish(
-      'GoldenTaka State Bank',
-      'Dilkhusha',
-      'Treasury & Voucher Clearing',
-      'Bishal ledger khata, cash-counter pressure ar 6 PM reconciliation.',
-      'Daily clearing bell bajar shomoy ek poisha-o gormil howa cholbe na.',
-      '6 PM-er age clearing sheet balance koro—late error-e Sanity jabe!'
-    ),
-    co_easternstar_bank: makeCompanyBanglish(
-      'EasternStar Mercantile Bank',
-      'Gulshan Avenue',
-      'Priority Banking & Cards',
-      'VIP lounge client, credit-card target ar jhokjhoke blazer.',
-      'High-net-worth client-ra instant reply ar spotless manner expect kore.',
-      'Amar favor chaile 6 PM-er age card-approval queue close koro!'
-    ),
-    co_bengalcrest_bank: makeCompanyBanglish(
-      'BengalCrest Islamic Bank',
-      'Paltan',
-      'Mudaraba & Trade Finance',
-      'LC documentation, import bill ar strict compliance audit.',
-      'Protita trade-finance LC Sharia ar audit check cleanly pass korte hobe.',
-      'Foreign bank close howar age 6 PM-er moddhei LC draft submit koro!'
-    ),
-    co_shonar_bank: makeCompanyBanglish(
-      'ShonarBangla Trust Bank',
-      'Banani',
-      'SME Loan & Recovery',
-      'Monthly recovery target, field visit ar raat 11 PM Excel tracker.',
-      'Protidin shokal 9:05 AM sharp recovery ratio review hoy.',
-      '6 PM-er age SME borrower call log koro, noile review-er jonno boshe thakte hobe!'
-    ),
-
-    // 3. NBFI (5)
-    co_pinkbird_paytech: makeCompanyBanglish(
-      'PinkBird PayTech Ltd.',
-      'Gulshan-1',
-      'Product & FinTech Ops',
-      'Pink-app cash-out sprint, 16°C AC ar 11:30 PM "Eid server hotfix".',
-      'Biometric punch 9:00 AM sharp, ar cash-out server alert kokhono ghumay na.',
-      'Amar favor chaile 6:00 PM-er agei FinTech ops ticket sesh koro!'
-    ),
-    co_orangewallet_fin: makeCompanyBanglish(
-      'OrangeWallet Digital Finance',
-      'Banani',
-      'Merchant QR & Cash-In Ops',
-      'QR onboarding drive, cashback promo ar weekend campaign launch.',
-      'Proti quarter-e merchant growth target double hoy—phone charge-e rekho.',
-      '6 PM-er age merchant dispute clear koro jate shondhar settlement smooth chole!'
-    ),
-    co_dhakalease_nbfi: makeCompanyBanglish(
-      'DhakaLease & Capital PLC',
-      'Kawran Bazar',
-      'Auto Loan & Leasing',
-      'Showroom tie-up, EMI schedule ar aggressive monthly disbursement.',
-      'Showroom close howar agei protita car lease file fast verify korte hoy.',
-      'Dealer-der khushi rakhte 6 PM-er agei lease docket approve koro!'
-    ),
-    co_crescent_finance: makeCompanyBanglish(
-      'Crescent Housing Finance',
-      'Dhanmondi',
-      'Home Mortgage & Appraisal',
-      'Apartment dolil check, RAJUK map ar endless legal vetting.',
-      'Ekta namjari kagoj missing thakle deal koyek shoptaho atke thake.',
-      '6 PM-er age property appraisal sesh koro—late kaaj energy drain kore!'
-    ),
-    co_delta_invest: makeCompanyBanglish(
-      'DeltaPrime Micro & SME Finance',
-      'Mohakhali',
-      'Field Recovery & Risk',
-      'Risk dashboard, portfolio-at-risk call ar Friday spreadsheet.',
-      'Risk number live track hoy—senior desk alert kokhono miss korba na.',
-      'MD sheet check korar agei 6 PM-er moddhe risk summary submit koro!'
-    ),
-
-    // 4. Software (5 — including 1 HEAVEN culture)
-    co_chayapoth_heaven: {
-      name: 'Chayapoth Software Ltd.',
-      location: 'Uttara Sector-11',
-      department: 'Full-Stack & DevOps',
-      tagline: 'HEAVEN CULTURE: Free ghoroya lunch, 5 PM sharp log-off, supportive mentor!',
+  en: {
+    co_gov_power: {
       introNodes: {
         intro_1: {
-          speakerName: 'Nusrat Apa',
-          speakerRole: 'People Happiness Lead',
-          text: 'Uttara-r Chayapoth Software Ltd.-e welcome! Ekhane kono micromanagement nai—free home-style lunch, ergonomic chair ar extra daily health recovery enjoy koro!',
+          speakerName: 'Ms. Nusrat',
+          text: 'Welcome to Bijli Bhaban Power Authority, Motijheel! You are joining Grid & Load-Shedding Ops. Every file needs three red-ink signatures and an office messenger dispatch.',
+        },
+      },
+    },
+    co_gov_landline: {
+      tagline: 'Rotary-era bureaucracy, cable tenders, and 4 PM samosa meetings.',
+      introNodes: {
+        intro_1: {
+          speakerName: 'Ms. Nusrat',
+          text: 'Welcome to Tar & Landline Nigam, Gulistan! You are joining Copper Line & Trunk Ops. Our legacy exchange runs on patience and Rafiq’s milk tea.',
+        },
+      },
+    },
+    co_chayapoth_heaven: {
+      introNodes: {
+        intro_1: {
+          speakerName: 'Ms. Nusrat',
           choices: {
             c_intro_1a: {
-              label: '“Dhaka corporate-e eta ki shotti?! Love it!”',
-              replyText: 'Free lunch ar supportive team? Dream job, Apa!',
+              replyText: 'Free lunch and a supportive team? Dream job!',
             },
             c_intro_1b: {
-              label: '“Shanti-te bhalo software banate chai!”',
-              replyText: 'Calm mind-e best code ship korbo, Apa!',
+              replyText: 'I will ship my best code with a calm mind!',
             },
           },
         },
         intro_2: {
-          speakerName: 'Kamrul Sir',
-          speakerRole: 'Engineering Mentor',
-          text: 'Shomoy nao, jekono shomoy proshno koro, ar 6 PM-er agei kaaj wrap up koro jate time-moto family-r kache jete paro!',
           choices: {
             c_intro_2a: {
-              label: '“Thank you Sir! Best boss ever!”',
-              replyText: 'Apnar moto mentor sob office-e thaka uchit, Sir!',
+              replyText: 'Every office should have a mentor like you, Sir!',
             },
             c_intro_2b: {
-              label: '“Darun ekta Day 1 shuru kori!”',
-              replyText: 'Shuru korchhi Sir!',
+              replyText: 'Getting started right away, Sir!',
             },
           },
         },
       },
     },
-    co_codestation_42: makeCompanyBanglish(
-      'CodeStation 42 Ltd.',
-      'Mohakhali DOHS',
-      'Enterprise Outsourcing',
-      'US-timezone standup, Jira ticket ar raat 10 PM client demo.',
-      'Amader US client-ra 6 PM-e ghum theke othe—Slack notification ready rekho.',
-      'US standup shuru howar age 6 PM-er moddhei sprint ticket clear koro!'
-    ),
-    co_tigerbyte_labs: makeCompanyBanglish(
-      'TigerByte AI & Cloud',
-      'Gulshan-2',
-      'Backend & Microservices',
-      'Docker build, AWS bill ar "ektu ChatGPT add kore dao" pitch.',
-      'Management buzzword bhalobashe—fast ship koro ar production green rakho.',
-      '6 PM-er age pull request deploy koro, noile shondhar debugging-e atke jaba!'
-    ),
-    co_rickshaw_apps: makeCompanyBanglish(
-      'RickshawTech Mobile Labs',
-      'Dhanmondi 27',
-      'Flutter & UI/UX',
-      'Pixel-perfect Figma spec, beanbag ar hothat scope creep.',
-      'Client dine tinbar button color change kore—flexible thakte hobe.',
-      'Next client revision-er age 6 PM-er moddhe mobile screen sesh koro!'
-    ),
-    co_bazarstack_erp: makeCompanyBanglish(
-      'BazarStack ERP Solutions',
-      'Mirpur DOHS',
-      'Garments ERP & Support',
-      'Factory floor deployment, SQL hotfix ar urgent support call.',
-      'Garment factory-r payroll freeze hole shobai eksathe jhapiye porte hoy.',
-      'Sanity bachate 6 PM-er agei ERP support ticket close koro!'
-    ),
-
-    // 5. Vendor (5)
-    co_silicon_bhaban: makeCompanyBanglish(
-      'SiliconBhaban IT Hardware',
-      'Elephant Road',
-      'Corporate Laptop & Toner Supply',
-      'Tender quotation, warranty claim ar urgent toner delivery.',
-      'Corporate client-ra 60-day credit-e gotokal-ei laptop delivery chay.',
-      '6 PM-er age hardware quotation clear koro jate van dispatch hote pare!'
-    ),
-    co_kagoz_supplies: makeCompanyBanglish(
-      'Kagoz & Clip Office Mart',
-      'Fakirapool',
-      'Stationery & Tender Printing',
-      'A4 ream carton, spiral binding rush ar govt tender bid.',
-      'Print deadline wait kore na—ekta typo mane 500 booklet abar print.',
-      'Press bondho howar age 6 PM-er moddhei print proof approve koro!'
-    ),
-    co_shahi_catering: makeCompanyBanglish(
-      'Shahi Dawat Corporate Catering',
-      'Badda',
-      'Boardroom Kacchi & Iftar Ops',
-      'AGM lunch box, VIP kacchi tray ar 12:55 PM delivery panic.',
-      'Boardroom lunch 5 minute late hole client contract cancel kore dey.',
-      'Kono miss charai 6 PM-er age kal-er catering order lock koro!'
-    ),
-    co_fastbox_courier: makeCompanyBanglish(
-      'FastBox Parcel & Logistics',
-      'Tejgaon',
-      'Same-Day Document Dispatch',
-      'Rider tracking, COD reconciliation ar monsoon delivery delay.',
-      'Ekta bank cheque kham haralei sathe sathe boro escalation hoy.',
-      'Rider-ra ferar age 6 PM-er moddhe dispatch manifest miliye nao!'
-    ),
-    co_rangdhanu_brand: makeCompanyBanglish(
-      'Rangdhanu Print & Branding',
-      'Katabon',
-      'Event Booths & Roll-Up Banners',
-      'Overnight stall setup, flex banner ar "font-ta arektu pop koro".',
-      'Trade-fair shokal shuru hoy bhor 6 AM-e—shob ager ratei prep korte hoy.',
-      'Overnight reprint avoid korte 6 PM-er agei booth artwork sign off koro!'
-    ),
-
-    // 6. Conglomerate (5 — including 1 HELL culture)
-    co_freshriver_group: makeCompanyBanglish(
-      'FreshRiver Group of Industries',
-      'Tejgaon I/A',
-      'Supply Chain & Procurement',
-      'Super-Fresh panir botole, atta challan ar traditional corporate respect.',
-      'Ekhane discipline, proper "Sir/Apa" etiquette ar zero error must.',
-      '6:00 PM-er age vendor challan clear koro jate truck time-moto Tejgaon chharte pare!'
-    ),
-    co_villagephone_net: makeCompanyBanglish(
-      'VillagePhone Network Ltd.',
-      'Bashundhara Glass-House',
-      'Enterprise Sales & Retention',
-      'Blue-flower SIM target, KPI dashboard ar 90-day notice policy.',
-      'Enterprise Sales KPI hourly track hoy ar 90-day notice policy khub strict.',
-      'Senior task nao, 6 PM-er age fast sesh koro, ar 5:45 PM call miss koro na!'
-    ),
-    co_yellowloom_exports: makeCompanyBanglish(
-      'YellowLoom Apparel & Exports',
-      'Uttara Sector-7',
-      'Merchandising & Compliance',
-      'European buyer deadline, fabric swatch ar Airport Road jam.',
-      'European buyer-ra zero-error shipment sheet ar spotless desk expect kore.',
-      'Europe team revision dewar age 6 PM-er moddhei buyer sample clear koro!'
-    ),
-    co_vroomride_tech: makeCompanyBanglish(
-      'VroomRide & FoodTech Ltd.',
-      'Banani Road-11',
-      'Growth & Campaigns',
-      'Red-helmet promo deck, cold brew ar "banner-ta arektu boro koro".',
-      'Amader din chole promo deck, rider campaign ar Road-11 tong break-e.',
-      '6 PM-er age promo deck clear koro, noile 6 PM wrap-up-e atke thakba!'
-    ),
-    co_kironmala_hell: {
-      name: 'KironMala MegaGroup',
-      location: 'Gulshan Circle-2',
-      department: 'Chairman’s Special Taskforce',
-      tagline: 'HELL CULTURE: Unpaid Saturday duty, 16°C freezer AC, relentless micromanagement!',
+    co_freshriver_group: {
+      tagline: 'Super-Fresh bottled water, flour invoices, and traditional corporate respect.',
       introNodes: {
         intro_1: {
-          speakerName: 'Nusrat Apa',
-          speakerRole: 'Chief Discipline Officer',
-          text: 'KironMala MegaGroup-e welcome! Leave ekhane myth, Saturday-o working day, ar CCTV tomar washroom break-o time kore. Parle survive koro.',
+          speakerName: 'Ms. Nusrat',
+          text: 'Welcome to FreshRiver Group of Industries, Tejgaon I/A! You are joining Supply Chain & Procurement. Here we value discipline, proper formal etiquette, and zero errors.',
+        },
+        intro_2: {
+          text: 'Clear vendor delivery notes before 6:00 PM so trucks can leave Tejgaon on time!',
+        },
+      },
+    },
+    co_vroomride_tech: {
+      introNodes: {
+        intro_1: {
+          speakerName: 'Ms. Nusrat',
+          text: 'Welcome to VroomRide & FoodTech Ltd., Banani Road-11! You are joining Growth & Campaigns. We live on promo decks, rider campaigns, and Road-11 tea breaks.',
+        },
+      },
+    },
+    co_kironmala_hell: {
+      introNodes: {
+        intro_1: {
+          speakerName: 'Ms. Nusrat',
           choices: {
             c_intro_1a: {
-              label: '“Dhok gile: Shob shojjho korbo, Apa!”',
-              replyText: 'Chakri bachanor jonno sob mene nibo, Apa...',
+              label: '“Swallow hard: I will endure everything!”',
+              replyText: 'I will accept anything just to keep this job...',
             },
             c_intro_1b: {
-              label: '“Wait—Saturday-o ki unpaid?!”',
-              replyText: 'Ekhane toh dekhi pura torture chamber!',
+              replyText: 'This place looks like a literal torture chamber!',
             },
           },
         },
         intro_2: {
-          speakerName: 'Kamrul Sir',
-          speakerRole: 'Taskforce Enforcer',
-          text: 'Ekhane desk ARO FAST explode kore! 6 PM-er age kaaj sesh na korle overtime-e extra Sanity jabe. Ami na bola porjonto keu ber hobe na!',
           choices: {
             c_intro_2a: {
-              label: '“Ji Sir! 2x speed-e kaaj korchhi, Sir!”',
-              replyText: 'Bujhsi Sir, ek second-o noshto korbo na!',
+              replyText: 'Understood Sir, I will not waste a single second!',
             },
             c_intro_2b: {
-              label: '“Allah bhorosha...”',
-              replyText: 'Bismillah bole boshlam Sir...',
+              replyText: 'Saying a quick prayer and sitting down, Sir...',
             },
           },
         },
@@ -746,10 +493,10 @@ export const COMPANY_TRANSLATIONS: Record<'bn' | 'banglish', Record<string, Comp
   },
 };
 
-export const INTERVIEW_NODE_TRANSLATIONS: Record<
-  'bn' | 'banglish',
-  Record<string, DialogueNodeTranslation>
-> = {
+export const INTERVIEW_NODE_TRANSLATIONS: {
+  bn: Record<string, DialogueNodeTranslation>;
+  en: Partial<Record<string, DialogueNodeTranslation>>;
+} = {
   bn: {
     // ── Factual Interview Questions (fiq_1 .. fiq_12) ──
     fiq_1: {
@@ -1336,587 +1083,210 @@ export const INTERVIEW_NODE_TRANSLATIONS: Record<
     },
   },
 
-  banglish: {
-    // ── Factual Interview Questions (fiq_1 .. fiq_12) ──
+  en: {
+    // ── Factual Interview Questions (clean pure-English overrides) ──
     fiq_1: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: '5,000 invoice row, column shift hoye gese. Safe Excel match konta?',
+      speakerName: 'Sajid',
       choices: {
-        pass_xlookup_exact: {
-          label: '“XLOOKUP / INDEX-MATCH (exact) + IFNA check.”',
-          replyText: 'Exact match ar unique key thakle silent mismatch hoy na.',
-        },
         fail_eyeball_telbaji: {
-          label: '“Sir, amar eye-check-i 100% accurate!”',
-          replyText: 'Telbaji diye duplicate invoice ID dhora jay na.',
-        },
-        fail_approx_vlookup: {
-          label: '“VLOOKUP TRUE tene round kore dibo.”',
-          replyText: 'Approximate match unsorted ID-te bhul row ane.',
+          label: '“Sir, my eyeball check is 100% accurate!”',
         },
       },
     },
     fiq_2: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: '৳4.5L vendor bill pay korar age ki must?',
+      speakerName: 'Ms. Nusrat',
       choices: {
         pass_nbr_compliance: {
-          label: '“PO, challan, Mushak-6.3 & AIT/VDS check.”',
-          replyText: '3-way match ar Mushak-6.3 NBR audit clean rakhe.',
+          label: '“PO, delivery note, VAT invoice & tax check.”',
+          replyText: '3-way match + proper VAT invoice keeps tax audits clean.',
         },
         fail_bypass_loyalty: {
-          label: '“Boss WhatsApp ping = age pay, kagoj pore!”',
-          replyText: 'Mushak-6.3 skip korle NBR audit-e instant fail.',
-        },
-        fail_chanda_receipt: {
-          label: '“Hate lekha bKash screenshot cholbe na?”',
-          replyText: 'Eta valid VAT/tax invoice na.',
-        },
-      },
-    },
-    fiq_3: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Sales 4 week-er kaaj 4 dine commit korse. Tomar call?',
-      choices: {
-        pass_phased_mvp: {
-          label: '“Phased MVP dibo & risk likhito janabo.”',
-          replyText: 'Transparent scoping client trust bachay.',
-        },
-        fail_midnight_yes: {
-          label: '“Ji Sir! 4 raat jege doa korbo!”',
-          replyText: 'Blind overpromise korle product crash kore.',
-        },
-        fail_blame_sales: {
-          label: '“Day 4-e bug ship kore Sales-ke dosh dibo.”',
-          replyText: 'Risk lukale puro team dubbe.',
-        },
-      },
-    },
-    fiq_4: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Q3 revenue 12% beshi dekhiye mail kore felsi. Next move?',
-      choices: {
-        pass_transparent_fix: {
-          label: '“Fast corrected version & variance pathabo.”',
-          replyText: 'Fast correction board-er bhul decision thekay.',
-        },
-        fail_hide_error: {
-          label: '“Next month chupichupi fix korbo. Keu dekheni.”',
-          replyText: 'Inflated number leadership-ke mislead kore.',
-        },
-        fail_blame_intern: {
-          label: '“Intern-ke dosh diye Sir-er praise korbo.”',
-          replyText: 'Onner ghare dosh chapale integrity fail.',
+          replyText: 'Skipping the VAT invoice fails tax audits instantly.',
         },
       },
     },
     fiq_5: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: 'Bill ৳5Cr, cost ৳4.6Cr, bokeya ৳60L. Asol cash koto?',
-      choices: {
-        pass_cashflow_math: {
-          label: '“৳20L cash deficit — collect matro ৳4.4Cr.”',
-          replyText: 'Paper profit ar bank-er cash ek na. Sharp!',
-        },
-        fail_paper_brag: {
-          label: '“৳5Cr revenue! Sir, amra rich!”',
-          replyText: 'Bokeya bill diye payroll dewa jay na.',
-        },
-        fail_ignore_receivables: {
-          label: '“৳40L profit. Bokeya count hoy na.”',
-          replyText: 'Receivables directly cashflow shukiye dey.',
-        },
-      },
+      speakerName: 'Sajid',
     },
     fiq_6: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: '“md-urgent@company-portal.co” ekhoni ৳2L wire chay.',
-      choices: {
-        pass_phishing_verify: {
-          label: '“Spoof domain flag kore known number-e call.”',
-          replyText: 'Alada channel-e callback wire fraud atkay.',
-        },
-        fail_wire_obedience: {
-          label: '“5 min-e wire korchhi! Loyalty first!”',
-          replyText: 'Phishing domain eimatro ৳2L churi korlo!',
-        },
-        fail_reply_email: {
-          label: '“Oi mail-ei reply diye confirm korbo.”',
-          replyText: 'Attacker-ke reply dile kichui verify hoy na.',
-        },
-      },
+      speakerName: 'Ms. Nusrat',
     },
     fiq_7: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: '5 jon mile barbar tomar master Excel formula bhenge felse.',
-      choices: {
-        pass_workbook_controls: {
-          label: '“Formula lock, input alada & versioning.”',
-          replyText: 'Clean access control #REF! bug sesh kore.',
-        },
-        fail_final_v9: {
-          label: '“WhatsApp-e Final_v9_BOSS.xlsx save korbo!”',
-          replyText: 'File sprawl mane bhul number guarantee.',
-        },
-        fail_blame_teammates: {
-          label: '“Khola rekhe ke bhanglo screenshot nibo.”',
-          replyText: 'Blame screenshot-e report thik hoy na.',
-        },
-      },
-    },
-    fiq_8: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Ad-e khoroch ৳3L: 200k like, gross sale ৳2.4L. ROI ki?',
-      choices: {
-        pass_cac_roi: {
-          label: '“Net negative ekhon — margin & LTV dekhbo.”',
-          replyText: 'Vanity like-er cheye unit economics boro.',
-        },
-        fail_vanity_likes: {
-          label: '“200k like! Viral genius, Sir!”',
-          replyText: 'Like diye payroll dewa jay na.',
-        },
-        fail_hide_cost: {
-          label: '“Shudhu click dekhabo, spend skip korbo.”',
-          replyText: 'Negative ROI lukale review-te fail.',
-        },
-      },
+      speakerName: 'Sajid',
     },
     fiq_9: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: 'Rival company-r bondhu salary/pricing sheet swap korte chay.',
+      speakerName: 'Ms. Nusrat',
       choices: {
-        pass_nda_refusal: {
-          label: '“Soja na — NDA-te pricing & pay pore.”',
-          replyText: 'Confidentiality niye kono compromise nai.',
-        },
         fail_trade_gossip: {
-          label: '“Tong-e cha khete khete rough figure dibo!”',
-          replyText: 'Eta textbook NDA breach.',
-        },
-        fail_blur_screenshot: {
-          label: '“WhatsApp View-Once screenshot pathabo.”',
-          replyText: 'Tateo serious data leak hoy.',
+          label: '“Swap rough numbers over street tea!”',
         },
       },
     },
     fiq_10: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: '45-min billing outage holo. Incident report-e ki must?',
-      choices: {
-        pass_blameless_rca: {
-          label: '“Timeline, root cause, impact & fix owner.”',
-          replyText: 'Blameless RCA repeat outage atkay.',
-        },
-        fail_praise_boss_outage: {
-          label: '“Boss-er thanda mathar praise-e dui para!”',
-          replyText: 'Telbaji-te bug fix hoy na.',
-        },
-        fail_isp_excuse: {
-          label: '“Fiber cut-er dosh diye ticket close.”',
-          replyText: 'Zero evidence, zero fix.',
-        },
-      },
+      speakerName: 'Sajid',
     },
     fiq_11: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: '2 PM: 3 PM legal filing, kal-er slide color, naki cha?',
-      choices: {
-        pass_priority_impact: {
-          label: '“3 PM legal filing age, slide pore.”',
-          replyText: 'Hard deadline ar penalty risk shobshomoy age.',
-        },
-        fail_loudest_ping: {
-          label: '“WhatsApp-e je shobcheye beshi ping korbe!”',
-          replyText: 'Noise shunte giye boro fine gunte hoy.',
-        },
-        fail_slide_colors: {
-          label: '“Sir-ke impress korte age slide color.”',
-          replyText: 'Hex code-er jonno legal filing miss!',
-        },
-      },
+      text: '2 PM: 3 PM legal filing, tomorrow’s slide colors, or tea?',
     },
     fiq_12: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: 'Final check: ei role theke tomar expectation ki?',
+      speakerName: 'Ms. Nusrat',
       choices: {
-        pass_merit_terms: {
-          label: '“Clear KPI, fair pay & shustho hour.”',
-          replyText: 'Clarity ar fairness ei panel-e pass!',
-        },
         fail_free_family_telbaji: {
-          label: '“Pay zero holeo cholbe — we’re family!”',
-          replyText: 'Ei panel telbaji skip kore.',
-        },
-        fail_flatter_panel: {
-          label: '“Apnader batash-e nishshash newai salary!”',
-          replyText: 'Empty telbaji ekhane chole na.',
+          label: '“Zero pay is fine too — we’re family!”',
         },
       },
     },
 
-    // ── Ethical Dilemma Interview Questions (eiq_1 .. eiq_10) ──
-    eiq_1: {
-      speakerName: 'Rafiqul Islam',
-      speakerRole: 'Department Head',
-      text: 'Raate ship chharbe — 8% maal-e stitching flaw. Tomar call?',
-      choices: {
-        pass_eiq_1: {
-          label: 'Buyer-ke ekhoni janiye replacement ba discount dibo.',
-        },
-        fail_eiq_1_a: {
-          label: 'Flawed carton majhkhane lukiye ship korbo.',
-        },
-        fail_eiq_1_b: {
-          label: 'Complain na korle QC sheet chepe rakhbo.',
-        },
-      },
-    },
-    eiq_2: {
-      speakerName: 'Taslima Begum',
-      speakerRole: 'HR Manager',
-      text: 'Tomar hiring panel-e close friend CV barai likhse.',
-      choices: {
-        pass_eiq_2: {
-          label: 'Conflict disclose kore recuse & HR-ke flag korbo.',
-        },
-        fail_eiq_2_a: {
-          label: 'Chup thakbo — shobai toh ektu CV polish kore.',
-        },
-        fail_eiq_2_b: {
-          label: 'Inside ally rakhte high score dibo.',
-        },
-      },
-    },
-    eiq_3: {
-      speakerName: 'Mahmudul Haque',
-      speakerRole: 'Department Head',
-      text: '৳40L tender bidder bashay ৳1L laptop hamper pathaise.',
-      choices: {
-        pass_eiq_3: {
-          label: 'HR diye return kore compliance log korbo.',
-        },
-        fail_eiq_3_a: {
-          label: 'Bhodrota kore rakhbo; “fair” thakar try korbo.',
-        },
-        fail_eiq_3_b: {
-          label: 'Lead-er sathe split korle “team gift” hobe.',
-        },
-      },
-    },
-    eiq_4: {
-      speakerName: 'Tariqul Hasan',
-      speakerRole: 'Senior Team Lead',
-      text: 'Bug-e 400 client 1.5% beshi bill dise. Target short.',
-      choices: {
-        pass_eiq_4: {
-          label: 'Billing halt kore escalate & shobaike refund.',
-        },
-        fail_eiq_4_a: {
-          label: 'Chupichupi patch kore ager overcharge lukabo.',
-        },
-        fail_eiq_4_b: {
-          label: 'Shudhu top 5 VIP account refund dibo.',
-        },
-      },
-    },
-    eiq_5: {
-      speakerName: 'Farhana Kabir',
-      speakerRole: 'Senior Team Lead',
-      text: 'Friday 11 PM: 50k customer NID public leak hoye gese!',
-      choices: {
-        pass_eiq_5: {
-          label: 'Lock kore log save & aj raatei escalate.',
-        },
-        fail_eiq_5_a: {
-          label: 'Access close kore chupichupi log wipe korbo.',
-        },
-        fail_eiq_5_b: {
-          label: 'IT bondhuke bole Sunday shokale fix korbo.',
-        },
-      },
-    },
-    eiq_6: {
-      speakerName: 'Nusrat Jahan',
-      speakerRole: 'HR Manager',
-      text: 'Inspection-er jonno manager backdated fire-drill log chay.',
-      choices: {
-        pass_eiq_6: {
-          label: 'Fake sign mana kore ekhoni live drill korbo.',
-        },
-        fail_eiq_6_a: {
-          label: 'License bachate ekbar sign kore dibo.',
-        },
-        fail_eiq_6_b: {
-          label: 'Junior-ke diye unsigned baniye rakhbo.',
-        },
-      },
-    },
-    eiq_7: {
-      speakerName: 'Nadia Rahman',
-      speakerRole: 'HR Manager',
-      text: 'Intern top manager-er harassment janiye chup thakte bollo.',
-      choices: {
-        pass_eiq_7: {
-          label: 'Proof save kore anti-harassment-e escalate.',
-        },
-        fail_eiq_7_a: {
-          label: 'Chup thakbo; take mute kore rakhte bolbo.',
-        },
-        fail_eiq_7_b: {
-          label: 'Off-the-record manager-ke warn kore dibo.',
-        },
-      },
-    },
-    eiq_8: {
-      speakerName: 'Kamrul Hasan',
-      speakerRole: 'Department Head',
-      text: 'Colleague tomar pitch deck-e rival-er leaked pricing dhukaise.',
-      choices: {
-        pass_eiq_8: {
-          label: 'Delete kore breach report & original pitch.',
-        },
-        fail_eiq_8_a: {
-          label: 'Number ektu tweak kore “different” banabo.',
-        },
-        fail_eiq_8_b: {
-          label: '“Industry benchmark” likhe chalai dibo.',
-        },
-      },
-    },
+    // ── Ethical Dilemma Interview Questions (clean pure-English overrides) ──
     eiq_9: {
-      speakerName: 'Sabbir Ahmed',
-      speakerRole: 'Senior Team Lead',
-      text: 'Printer tray-te draft layoff list-e tomar bondhur naam.',
       choices: {
-        pass_eiq_9: {
-          label: 'Ulte seal kore HR-ke ferot dibo.',
-        },
         fail_eiq_9_a: {
-          label: 'Tong-e cha khete khete bondhuke tip dibo.',
-        },
-        fail_eiq_9_b: {
-          label: 'Photo tule close team-ke dekhabo.',
-        },
-      },
-    },
-    eiq_10: {
-      speakerName: 'Tanvir Hossain',
-      speakerRole: 'Department Head',
-      text: 'Half-price vendor-er safety expired & khale dye fele.',
-      choices: {
-        pass_eiq_10: {
-          label: 'Reject kore compliant alternative pitch korbo.',
-        },
-        fail_eiq_10_a: {
-          label: 'Promise niye 90-day trial diye dekhbo.',
-        },
-        fail_eiq_10_b: {
-          label: '30% blend kore average lukai rakhbo.',
+          label: 'Tip off your friend over street tea.',
         },
       },
     },
 
     // ── Classic Dhaka Corporate Interview Pool (iq_1 .. iq_10) ──
     iq_1: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: 'CV dekhlum. Expected salary koto?',
+      speakerName: 'Ms. Nusrat',
+      text: 'Reviewed your CV. What is your expected salary?',
       choices: {
         pass_growth: {
-          label: '“Company policy onujayi, Apa.”',
-          replyText: 'Learning-i main focus, Apa!',
+          label: '“As per company policy.”',
+          replyText: 'Learning is my main focus!',
         },
         pass_hustle: {
-          label: '“Kom pay, 24/7 WhatsApp ready!”',
-          replyText: 'Traffic-o mane na, late night-o na!',
+          replyText: 'No traffic excuses, no late-night excuses!',
         },
         fail_salary: {
-          label: '“80k flat, strict 9-to-5.”',
-          replyText: '5-er pore call dhorbo na.',
+          replyText: 'I will not pick up calls after 5 PM.',
         },
       },
     },
     iq_2: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Thursday 11:30 PM ping: “Urgent MD deck.” Ki bolba?',
       choices: {
         pass_laptop: {
-          label: '“Laptop on, Sir! Raat 2 AM-e ready!”',
-          replyText: 'Coffee banaitesi Sir!',
+          replyText: 'Making coffee right now, Sir!',
         },
         pass_family: {
-          label: '“Amra toh family, Sir. Anytime!”',
-          replyText: 'Office-i second home Sir!',
+          replyText: 'The office is my second home, Sir!',
         },
         fail_balance: {
-          label: '“Work-life balance, Sir. Kal dekhbo.”',
-          replyText: '11:30 PM-e ghumai thaki.',
+          label: '“Work-life balance, Sir. I’ll check tomorrow.”',
+          replyText: 'I am asleep at 11:30 PM.',
         },
       },
     },
     iq_3: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: '4:58 PM-e Excel crash. Boss pichone. Ki korba?',
+      speakerName: 'Sajid',
       choices: {
         pass_calm: {
-          label: '“9 PM-e rebuild korbo. No panic.”',
-          replyText: 'Backup brain-ei ache Bhaiya!',
+          replyText: 'The backup is all in my head!',
         },
         pass_blame_pc: {
-          label: '“Windows Update-ke dosh diye hashi.”',
-          replyText: 'IT-r laptop slow, kore dichhi!',
+          replyText: 'The IT laptop is slow, fixing it now!',
         },
         fail_leave: {
-          label: '“5 PM sesh. Bashay jacchi.”',
-          replyText: 'Shift sesh toh kaaj sesh.',
+          label: '“It’s 5 PM. Going home.”',
+          replyText: 'Shift is over, so work is over.',
         },
       },
     },
     iq_4: {
-      speakerName: 'Interview Panel',
-      speakerRole: 'HR & Dept Heads',
-      text: '“Constructive boka” kibhabe handle koro?',
       choices: {
         pass_synergy: {
-          label: '“Senior-der theke shikhte pere grateful!”',
-          replyText: 'Apnader guidance-ei growth!',
+          replyText: 'Your guidance drives my growth!',
         },
         pass_yelling: {
-          label: '“Boka manei toh passionate mentorship!”',
-          replyText: 'Boka dilei toh shikhi Sir!',
+          replyText: 'Getting scolded is how I learn, Sir!',
         },
         fail_own_biz: {
-          label: '“2 bochor pore nijer startup dibo.”',
-          replyText: 'Just CV bhari korte ashchhi.',
+          label: '“I’ll start my own startup in 2 years.”',
+          replyText: 'I am just here to pad my CV.',
         },
       },
     },
     iq_5: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Borsha + Bijoy Sarani jam. Tobuo 9:00 AM punch?',
       choices: {
         pass_boat: {
-          label: '“6 AM-e ber hobo. Lagle nouka nibo.”',
-          replyText: '8:55-e punch confirm Sir!',
-        },
-        pass_sleep_office: {
-          label: '“Gulshan-er pashei ghumabo, Sir!”',
-          replyText: 'Attendance-e kono excuse nai!',
+          replyText: '8:55 AM punch-in confirmed, Sir!',
         },
         fail_wfh: {
-          label: '“Brishtite obviously WFH, Sir.”',
-          replyText: 'Pani-te bhije asha impossible.',
+          replyText: 'Coming in through flooded roads is impossible.',
         },
       },
     },
     iq_6: {
-      speakerName: 'Nusrat Apa',
-      speakerRole: 'HR Manager',
-      text: 'Probation 3 mash — “extendable.” Cool?',
+      speakerName: 'Ms. Nusrat',
       choices: {
         pass_prove: {
-          label: '“Nijeke prove korte raji, Apa!”',
-          replyText: 'Performance diyei prove korbo!',
+          label: '“Happy to prove myself!”',
+          replyText: 'I will prove it through performance!',
         },
         pass_learn: {
-          label: '“Confirmation-er cheye shekhai boro.”',
-          replyText: 'Experience-i boro kotha!',
+          replyText: 'Experience matters most!',
         },
         fail_contract: {
-          label: '“Late confirm? Labour law dekhabo.”',
-          replyText: 'Written policy chara kaaj na.',
+          replyText: 'I do not work without written policy.',
         },
       },
     },
     iq_7: {
-      speakerName: 'Sajid Bhaiya',
-      speakerRole: 'Senior Team Lead',
-      text: 'Senior tomar deck-er credit churi korlo. Ki korba?',
+      speakerName: 'Sajid',
       choices: {
         pass_team: {
-          label: '“Team win! MD pochondo korse etai boro.”',
-          replyText: 'Credit toh team-er-i!',
+          replyText: 'The credit belongs to the whole team!',
         },
         pass_quiet: {
-          label: '“Heshe next deck aro bhalo korbo.”',
-          replyText: 'Amar kaaj-i amar porichoy.',
+          replyText: 'My work speaks for itself.',
         },
         fail_expose: {
-          label: '“Edit history live dekhiye expose!”',
-          replyText: 'Credit churi chharbo na!',
+          replyText: 'I will not let anyone steal my credit!',
         },
       },
     },
     iq_8: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Majhe majhe amar DESCO bill pay korte parba?',
       choices: {
         pass_honor: {
-          label: '“Assist korte parle honor, Sir!”',
-          replyText: 'Sir-er kaaj = office-er kaaj!',
+          replyText: 'Your errand is office work, Sir!',
         },
         pass_rafiq: {
-          label: '“Rafiq Mama-r sathe coordinate korbo!”',
-          replyText: 'Smooth-ly sort kore dibo Sir!',
+          label: '“I’ll coordinate with Rafiq!”',
+          replyText: 'I will sort it out smoothly, Sir!',
         },
         fail_jd: {
-          label: '“Eta amar JD-te nai, Sir.”',
-          replyText: 'Ami PA na, corporate hire.',
+          label: '“That is not in my JD, Sir.”',
+          replyText: 'I am a corporate hire, not a PA.',
         },
       },
     },
     iq_9: {
-      speakerName: 'Interview Panel',
-      speakerRole: 'HR & Dept Heads',
-      text: 'Friday “Optional-Mandatory” workshop niye ki bhabo?',
       choices: {
         pass_workaholic: {
-          label: '“Friday synergy + singara darun!”',
-          replyText: 'Singara thaklei 100% present!',
+          label: '“Love Friday synergy and snacks!”',
+          replyText: 'If there are snacks, I am 100% in!',
         },
         pass_perfectionist: {
-          label: '“Ami ghori dekhe kaaj kori na.”',
-          replyText: 'Kaaj sesh na kore uthi na!',
+          replyText: 'I do not leave until the work is done!',
         },
         fail_sleep: {
-          label: '“Friday ghumai. Hard pass.”',
-          replyText: 'Weekend amar personal time.',
+          label: '“I sleep on Fridays. Hard pass.”',
         },
       },
     },
     iq_10: {
-      speakerName: 'Kamrul Sir',
-      speakerRole: 'Department Head',
-      text: 'Senior = “Sir” naki “Bhaiya”? Ar #OpenToWork?',
+      text: 'Seniors = “Sir” or first name? Also, #OpenToWork?',
       choices: {
         pass_sir: {
-          label: '“Always Sir! Zero #OpenToWork.”',
-          replyText: 'LinkedIn-e apnar post-i share dibo!',
+          replyText: 'I will even share your posts on LinkedIn!',
         },
         pass_loyal: {
-          label: '“Sir/Apa & 100% loyal!”',
-          replyText: 'Kono job-hunting nai Sir!',
+          label: '“Formal titles & 100% loyal!”',
+          replyText: 'Zero job-hunting, Sir!',
         },
         fail_bhaiya: {
-          label: '“Bhaiya dakbo, #OpenToWork on!”',
-          replyText: 'Modern office-e Sir dorkar ki?',
+          label: '“First names, #OpenToWork on!”',
+          replyText: 'Who needs “Sir” in a modern office?',
         },
       },
     },

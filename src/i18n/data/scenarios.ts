@@ -1,7 +1,7 @@
 import type { ScenarioTranslation } from '../types';
 
 export const SCENARIO_TRANSLATIONS: Record<
-  'bn' | 'banglish',
+  'bn' | 'en',
   Record<string, ScenarioTranslation>
 > = {
   bn: {
@@ -1016,47 +1016,272 @@ export const SCENARIO_TRANSLATIONS: Record<
         },
       },
     },
-  },
-  banglish: {
-    sc_biometric_traffic: {
-      title: 'Bijoy Sarani-te 9:03 AM',
+    sc_level0_interview: {
+      title: 'লেভেল ০: চাকরির ইন্টারভিউ',
       nodes: {
         n1: {
-          speakerName: 'Rafiq Mama',
-          speakerRole: 'Office Peon',
-          text: 'Mama! Apni kothay? Kamrul Sir biometric machine-er pashe dariye ghori dekhchhe! 9:01 baje gese!',
+          speakerName: 'নুসরাত আপা',
+          speakerRole: 'এইচআর ম্যানেজার',
+          text: 'আমাদের গুলশান হেডকোয়ার্টারে স্বাগতম! সিভি তো দেখলাম। প্রথম প্রশ্ন: কেন আমাদের এখানে জয়েন করতে চান, আর আপনার প্রত্যাশিত বেতন কত?',
+          choices: {
+            c_pass_1: {
+              label: '“গ্রোথ নিয়ে প্যাশনেট! বেতন কোম্পানি পলিসি অনুযায়ী।”',
+              replyText: 'লার্নিং আর কর্পোরেট কালচারই আমার মেইন ফোকাস, আপা!',
+            },
+            c_pass_2: {
+              label: '“বিজয় সরণির জ্যামে টিকে থাকি আর ২৪/৭ হোয়াটসঅ্যাপে রিপ্লাই দিই।”',
+              replyText: 'ট্রাফিকও মানি না, লেট নাইটও মানি না, আপা!',
+            },
+            fail_salary: {
+              label: '“৮০,০০০ টাকা স্টার্টিং আর স্ট্রিক্ট ৯-টু-৫ লাগবে!”',
+              replyText: '৫টার পরে একটা কলও ধরব না, ক্লিয়ার কথা।',
+            },
+          },
+        },
+        n2: {
+          speakerName: 'কামরুল স্যার',
+          speakerRole: 'ডিপার্টমেন্ট হেড',
+          text: 'হুম, ঠিক আছে। আমার শেষ টেস্ট: বৃহস্পতিবার রাত ১১:৩০-এ আর্জেন্ট এমডি ডেকের জন্য নক দিলে কী বলবেন?',
+          choices: {
+            pass_yes: {
+              label: '“ল্যাপটপ খুলছি স্যার! রাত ২টার মধ্যে পাঠিয়ে দিচ্ছি!”',
+              replyText: 'জি স্যার! কফি বানাইতেছি, এখনই বসছি!',
+            },
+            pass_family: {
+              label: '“আমরা একটা পরিবার, স্যার! টিমের জন্য যেকোনো সময়!”',
+              replyText: 'অফিস তো আমার সেকেন্ড হোম, স্যার!',
+            },
+            fail_boundary: {
+              label: '“স্যার, আমার ওয়ার্ক-লাইফ ব্যালেন্স আছে। কাল দেখব।”',
+              replyText: 'রাত ১১:৩০-এ ঘুমিয়ে থাকি স্যার, সরি।',
+            },
+          },
+        },
+      },
+    },
+    twist_555_bag_pack: {
+      title: '৫:৫৫-এ ব্যাগ গোছানোর অ্যাম্বুশ',
+      nodes: {
+        n1: {
+          speakerName: 'কামরুল স্যার',
+          speakerRole: 'ডিপার্টমেন্ট হেড',
+          text: '৫:৫৫ বাজে! ব্যাগ গোছাচ্ছ কেন? এমডি স্যার মাত্রই কালকের কেপিআই ট্র্যাকার নিয়ে সন্ধ্যা ৬:১৫-এ একটা "কুইক অ্যালাইনমেন্ট" চেয়েছেন। ৪৫ মিনিট থাকবে নাকি?',
           choices: {
             c1: {
-              label: 'Bijoy Sarani theke doure eshe scanner-e minoti koro',
-              hint: 'Risky: ghamano angul vs biometric',
-              replyText: 'Douraitesi Mama, CNG-wala chhere dise!',
+              label: 'হাসিমুখে ল্যাপটপ খুলে ৬:১৫-এর সিঙ্কে জয়েন করো',
+              replyText: 'অবশ্যই স্যার! ব্যাগ তো এমনিতেই চেক করছিলাম!',
             },
             c2: {
-              label: '৳250 Pathao bike niye footpath topke jao',
-              hint: 'Wallet -250, Boss Favor bachao',
-              replyText: 'Pathao mama, 100 taka extra dimu, flyover diye tanen!',
+              label: 'বলো "বাস মিস করলে ২ ঘণ্টা জ্যাম, স্যার" আর বেরিয়ে পড়ো',
+              replyText: 'স্যার, কাল সকাল ৮:৪৫-এ এসে ফার্স্ট থিং করে দিব!',
             },
             c3: {
-              label: 'Kamrul Sir-ke text dao: "Client site-e achhi Sir"',
+              label: 'রেগে বলো: "প্রতিদিন ৬টায় সারপ্রাইজ মিটিং—আমি রিজাইন দিলাম!"',
+              replyText: 'আমার জীবন কি অফিসেই শেষ হবে? আমি রিজাইন দিলাম!',
+            },
+          },
+        },
+      },
+    },
+    twist_545_sajid_revision: {
+      title: '৫:৪৫-এ "ছোট রিভিশন"',
+      nodes: {
+        n1: {
+          speakerName: 'সাজিদ ভাইয়া',
+          speakerRole: 'সিনিয়র টিম লিড',
+          text: 'ভাই, একদম ছোট একটা কাজ—৫:৪৫ বাজে, কিন্তু যাওয়ার আগে ক্লায়েন্টের ১৮টা স্লাইডের কালার থিম চেঞ্জ করতে হবে। ১০ মিনিট লাগবে!',
+          choices: {
+            c1: {
+              label: 'রাত ৭:৩০ পর্যন্ত খেটে ইমেইলে কামরুল স্যারকে CC করো',
+              replyText: 'করে দিচ্ছি ভাইয়া, বসকেও CC করে পাঠাব!',
+            },
+            c2: {
+              label: 'রফিক মামাকে চা আনতে বলে কাজটা ভাগ করে নাও',
+              replyText: 'চা খাইতেছি আর করছি ভাইয়া, ৩০ মিনিটে শেষ!',
+            },
+          },
+        },
+      },
+    },
+    twist_6pm_hr_culture: {
+      title: '৬:০০-এ "কালচার অ্যালাইনমেন্ট"',
+      nodes: {
+        n1: {
+          speakerName: 'নুসরাত আপা',
+          speakerRole: 'এইচআর ম্যানেজার',
+          text: '৬টায় লগ আউট করার আগে—এইচআর লক্ষ্য করেছে সকালের হাডলে তুমি কামরুল স্যারের জোক শুনে হাসোনি। চলো একটু "কালচার অ্যালাইনমেন্ট" নিয়ে কথা বলি।',
+          choices: {
+            c1: {
+              label: 'সরি বলো আর স্যারের সেন্স অব হিউমারের প্রশংসা করো',
+              replyText: 'আপা, স্যারের জোকটা চিন্তা করে পরে হাসি পাইছে!',
+            },
+            c2: {
+              label: 'তর্ক করো: "জোর করে হাসা আমার কনট্রাক্টে নেই, আপা!"',
+              replyText: 'কাজ করব নাকি স্ট্যান্ড-আপ কমেডি করব, আপা?',
+            },
+          },
+        },
+        n2_clash: {
+          speakerName: 'কামরুল স্যার',
+          speakerRole: 'ডিপার্টমেন্ট হেড',
+          text: 'এখানে কালচার ফিট নিয়ে কোনো ছাড় নেই! তুমি যদি প্রকাশ্যে এইচআর আর লিডারশিপের প্রত্যাশাকে অসম্মান করো, তবে এই কোম্পানি বোধহয় তোমার জন্য না।',
+          choices: {
+            c1: {
+              label: 'আরও কড়া হও: "আপনাদের টক্সিক কালচারই আসল সমস্যা!"',
+              replyText: 'কালচারের নামে গোলামি করব না, স্যার!',
+            },
+            c2: {
+              label: 'পিছিয়ে এসো আর কাল থেকে ভালো টিম স্পিরিটের প্রতিশ্রুতি দাও',
+              replyText: 'সরি স্যার, ক্লান্ত ছিলাম, কাল থেকে ফ্রেশ স্টার্ট।',
+            },
+          },
+        },
+      },
+    },
+    twist_elevator_client_call: {
+      title: '৬:০২-এ লিফটে হোয়াটসঅ্যাপ কল',
+      nodes: {
+        n1: {
+          speakerName: 'কামরুল স্যার',
+          speakerRole: 'ডিপার্টমেন্ট হেড',
+          text: '৬:০২-এ তুমি লিফটে উঠে গেছ?! ৪ নম্বর পেজে একটা টাইপো নিয়ে ক্লায়েন্ট মাত্রই চিৎকার করে কল দিল! এখনই ওপরে ফিরে এসে ঠিক করো!',
+          choices: {
+            c1: {
+              label: 'আবার ৫ম তলার বাটন চেপে ১৫ মিনিটে ঠিক করে দাও',
+              replyText: 'লিফট থেকে ফিরে আসছি স্যার, ১০ মিনিটে লাইভ করছি!',
+            },
+            c2: {
+              label: 'ভ্রুমরাইড বাইকে বসে ফোন থেকেই ঠিক করে দাও',
+              replyText: 'ভ্রুমরাইডে বসেই গুগল ডক এডিট করে দিছি স্যার!',
+            },
+          },
+        },
+      },
+    },
+    twist_550_chai_intel: {
+      title: '৫:৫০-এ টংয়ের দোকানের সতর্কতা',
+      nodes: {
+        n1: {
+          speakerName: 'রফিক মামা',
+          speakerRole: 'অফিস পিয়ন',
+          text: 'মামা, ৫:৫০ বাজে! কামরুল স্যারের কেবিনে আজকে এমডি স্যার আসছে—দুজন মিলে কাজ দেখছে। আজকে ৬:১৫ পর্যন্ত ডেস্কে থাকলে বড় সুনাম হবে!',
+          choices: {
+            c1: {
+              label: '৬:২০ পর্যন্ত চোখে পড়ার মতো টাইপ করো আর মামাকে ৳১০০ বকশিশ দাও',
+              replyText: 'দারুণ ইন্টেল মামা! এই নেন চায়ের টাকা, আমি ৬:২০ পর্যন্ত আছি।',
+            },
+            c2: {
+              label: 'মামাকে ধন্যবাদ দিয়ে বিশ্রাম নিতে সময়মতো বাসায় ফেরো',
+              replyText: 'ধন্যবাদ মামা, আজকে বাসায় গিয়ে ঘুমাব।',
+            },
+          },
+        },
+      },
+    },
+    twist_6pm_rain_surge: {
+      title: '৬:০০-এ বৃষ্টি ও উবার ৩x সার্জ',
+      nodes: {
+        n1: {
+          speakerName: 'সাজিদ ভাইয়া',
+          speakerRole: 'সিনিয়র টিম লিড',
+          text: '৬:০০ বাজে! বাইরে ঝড়-বৃষ্টি আর উবার ৳৯৫০ দেখাচ্ছে! কামরুল স্যার বলল ৬:৩০-এ একটা ফাইলে সাইন লাগবে—থেকে গিয়ে ৳৫০০ কনভেয়েন্স ক্লেইম করবা নাকি?',
+          choices: {
+            c1: {
+              label: 'বৃষ্টি কমা পর্যন্ত অপেক্ষা করে সাইন নিয়ে কনভেয়েন্স ক্লেইম করো',
+              replyText: 'বৃষ্টি কমুক, ফাইল সাইন করেই বের হব ভাইয়া।',
+            },
+            c2: {
+              label: 'এখনই ৳৪৫০ সিএনজি নিয়ে নিজের স্যানিটি বাঁচাও',
+              replyText: 'সিএনজি পেয়ে গেছি ভাইয়া, কাল সকালে সাইন করব!',
+            },
+          },
+        },
+      },
+    },
+  },
+  en: {
+    sc_level0_interview: {
+      title: 'Level 0: Job Interview',
+      nodes: {
+        n1: {
+          speakerName: 'Ms. Nusrat',
+          speakerRole: 'HR Manager',
+          text: 'Welcome to our Gulshan HQ! I checked your CV. First question: why do you want to join us, and what is your expected salary?',
+          choices: {
+            c_pass_1: {
+              label: '“Passionate about growth! Salary as per company policy.”',
+              replyText: 'Learning and corporate culture are my top priorities!',
+            },
+            c_pass_2: {
+              label: '“I survive Bijoy Sarani traffic & reply to WhatsApp 24/7.”',
+              replyText: 'Traffic doesn’t stop me, and neither do late nights!',
+            },
+            fail_salary: {
+              label: '“৳80,000 starting and a strict 9-to-5!”',
+              replyText: 'I won’t answer a single call after 5 PM, just to be clear.',
+            },
+          },
+        },
+        n2: {
+          speakerName: 'Kamrul Sir',
+          speakerRole: 'Department Head',
+          text: 'Hmm, okay. Final test from me: if I ping you at 11:30 PM on Thursday for an urgent MD deck, what will you say?',
+          choices: {
+            pass_yes: {
+              label: '“Opening my laptop right now, Sir! Sending by 2 AM sharp!”',
+              replyText: 'Yes, Sir! Making coffee and jumping on it now!',
+            },
+            pass_family: {
+              label: '“We are a family, Sir! Anytime for the team!”',
+              replyText: 'This office is basically my second home, Sir!',
+            },
+            fail_boundary: {
+              label: '“Sir, I value work-life balance. I’ll look at it tomorrow.”',
+              replyText: 'I’m asleep at 11:30 PM, Sir. Sorry.',
+            },
+          },
+        },
+      },
+    },
+    sc_biometric_traffic: {
+      title: '9:03 AM at Bijoy Sarani',
+      nodes: {
+        n1: {
+          speakerName: 'Uncle Rafiq',
+          speakerRole: 'Office Attendant',
+          text: 'Hey! Where are you? Kamrul Sir is standing right next to the biometric scanner staring at his watch! It’s already 9:01!',
+          choices: {
+            c1: {
+              label: 'Sprint from Bijoy Sarani & beg the scanner',
+              hint: 'Risky: sweaty thumb vs biometric',
+              replyText: 'Running as fast as I can—my auto-rickshaw driver bailed on me!',
+            },
+            c2: {
+              label: 'Pay ৳250 for a Pathao bike & hop the sidewalk',
+              hint: 'Wallet -250, save Boss Favor',
+              replyText: 'Rider, I’ll tip ৳100 extra—take the flyover and step on it!',
+            },
+            c3: {
+              label: 'Text Kamrul Sir: “At a client site, Sir”',
               hint: 'High Politics gamble',
-              replyText: 'Sir, Banani client-er sathe morning sync-e chhilam, 20 min-e aschhi.',
+              replyText: 'Sir, I was in a morning sync with the Banani client, reaching in 20 mins.',
             },
           },
         },
         n2_sprint: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: '9:04 AM! Eta multinational-standard office, varsity adda na. Tomar angul-e biometric machine red beep korchhe keno?',
+          text: '9:04 AM! This is a multinational-standard office, not a university hangout. Why is the biometric machine flashing red at your thumb?',
           choices: {
             c1: {
-              label: 'Honestly Dhaka traffic-er dosh dao',
-              hint: 'Boss excuse ekdom pochondo koren na',
-              replyText: 'Sir, Farmgate-e 90 minute jam chhilo, amar ki dosh?',
+              label: 'Blame the Dhaka traffic honestly',
+              hint: 'Boss hates excuses',
+              replyText: 'Sir, Farmgate was gridlocked for 90 minutes. How is that my fault?',
             },
             c2: {
-              label: 'Panjabi-te angul muchhe 3 bar sorry bolo',
-              hint: 'Pride gile survive koro',
-              replyText: 'Extremely sorry Sir, kal theke 7 AM-e ber hobo Sir.',
+              label: 'Wipe thumb on your shirt & apologize 3 times',
+              hint: 'Swallow pride, survive',
+              replyText: 'Extremely sorry, Sir. From tomorrow I’ll leave home at 7 AM, Sir.',
             },
           },
         },
@@ -1068,479 +1293,479 @@ export const SCENARIO_TRANSLATIONS: Record<
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Bhai, ghumay geso naki? Urgent. 8 AM board meeting-er jonno MD Sir 12-ta notun slide chan. Aj ratei kore felo. Khub simple.',
+          text: 'Are you asleep already? Urgent. The MD wants 12 new slides for the 8 AM board meeting. Please get it done tonight. Very simple.',
           choices: {
             c1: {
-              label: 'Laptop khule sararat jege kaaj koro',
+              label: 'Open laptop & pull an all-nighter',
               hint: 'Sanity -25, Boss Favor +15',
-              replyText: 'Ji Sir, jagtei achhi. 2 AM-er moddhe pathachhi Sir.',
+              replyText: 'Yes, Sir, wide awake. Sending it over by 2 AM, Sir.',
             },
             c2: {
-              label: '"Seen" kore group mute kore dao',
+              label: 'Leave it on “Seen” and mute the group',
               hint: 'Boss Favor -20, Sanity +5',
-              replyText: 'Sir, laptop office-e rekhe aschhi, kal 8 AM-ei kore dibo.',
+              replyText: 'Sir, I left my laptop at the office. I’ll finish it first thing at 8 AM.',
             },
             c3: {
-              label: 'Mejaj haraye 1-line resignation likhe dao',
-              hint: 'Burnout Ending trigger kore',
-              replyText: 'Sir, amar bhuna khichuri thanda hoye gese. I resign.',
+              label: 'Snap and type a 1-line resignation',
+              hint: 'Triggers Burnout Ending',
+              replyText: 'Sir, my dinner went cold waiting for you. I resign.',
             },
           },
         },
         n2_done: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: '👍 (3:14 AM-e pathano). BTW, font size 11 koro ar 7:30 AM-er age aro 4-ta chart add koro. Good job.',
+          text: '👍 (Sent at 3:14 AM). BTW, switch it to font size 11 and add 4 more charts before 7:30 AM. Good job.',
           choices: {
             c1: {
-              label: 'Black coffee kheye font thik koro',
+              label: 'Drink black coffee and fix the fonts',
               hint: 'Sanity -15, Boss Favor +10',
-              replyText: 'Ji Sir, korchhi...',
+              replyText: 'Yes, Sir, working on it...',
             },
             c2: {
-              label: 'Onek hoise. Group-e "Peace out" likhe dao',
-              hint: 'Burnout Ending trigger kore',
-              replyText: 'Peace out. Amar ar hoilo na.',
+              label: 'Enough. Send “Peace out” to the group',
+              hint: 'Triggers Burnout Ending',
+              replyText: 'Peace out. I’m officially done.',
             },
           },
         },
       },
     },
     sc_bhaiya_sir_townhall: {
-      title: 'Pronoun-er Minefield',
+      title: 'The Title Minefield',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Shono, townhall-e MD Sir aschhe. Kamrul Sir-er mood ajke khub kharap. Question korle careful—pronoun miss korba na.',
+          text: 'Heads up—the MD is coming to today’s town hall. Kamrul Sir is in a foul mood. If you ask a question, be careful—don’t mess up his title.',
           choices: {
             c1: {
-              label: 'Kamrul-ke casually "Kamrul Bhaiya" bole dako',
+              label: 'Address Kamrul casually as “Kamrul, bro”',
               hint: 'Fatal corporate sin',
-              replyText: 'Kamrul Bhaiya, amader Q3 target ki ektu revise hobe?',
+              replyText: 'Hey Kamrul, bro, are we revising our Q3 target at all?',
             },
             c2: {
-              label: 'Jore bolo "Respected Kamrul Sir"',
-              hint: 'Safe & telbaji',
-              replyText: 'Respected Kamrul Sir, apnar visionary leadership-er jonno thanks!',
+              label: 'Call him “Respected Kamrul Sir” loudly',
+              hint: 'Safe & shameless flattery',
+              replyText: 'Respected Kamrul Sir, thank you for your visionary leadership!',
             },
             c3: {
-              label: 'Projector-er pechone invisible hoye thako',
+              label: 'Stay invisible behind the projector',
               hint: 'Neutral survival',
-              replyText: '(Table-er niche phone dekhte dekhte chupchap matha narchhi)',
+              replyText: '(Nodding silently while checking phone under the table)',
             },
           },
         },
         n2_clash: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Excuse me? "Bhaiya"?! Amra ki Mohakhali bus stand-e adda dichhi? Nusrat Apa, ei corporate etiquette-er obhab-ta note koren!',
+          text: 'Excuse me? “Bro”?! Are we hanging out at the Mohakhali bus stand? Ms. Nusrat, please note this appalling lack of corporate etiquette!',
           choices: {
             c1: {
-              label: 'Ulto torko koro: "Amra toh ekta family, tai na?"',
-              hint: 'Ego Clash Ending trigger kore',
-              replyText: 'Kintu HR email-ei toh likhchilo we are a family!',
+              label: 'Double down: “We are one family, right?”',
+              hint: 'Triggers Ego Clash Ending',
+              replyText: 'But the HR email literally said we’re a family!',
             },
             c2: {
-              label: 'Dariye 90 degree jhuke "Sir" bolo',
-              hint: 'Dignity haraye kono mote bacho',
-              replyText: 'Slip of tongue Sir! Kamrul Sir! Extremely sorry Sir!',
+              label: 'Stand up, bow 90 degrees, say “Sir”',
+              hint: 'Barely survive with dignity loss',
+              replyText: 'Slip of the tongue, Sir! Kamrul Sir! Extremely sorry, Sir!',
             },
           },
         },
       },
     },
     sc_tong_gossip: {
-      title: 'Tong-er Dokane Cha Break',
+      title: 'Roadside Tea Stall Break',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Cholo niche tong theke ekta doodh cha ar singara khai. Btw, Kamrul Sir-er notun policy-ta kemon laglo? Purai faltu, tai na?',
+          text: 'Come downstairs for some milk tea and samosas at the corner stall. BTW, what did you think of Kamrul Sir’s new policy? Total nonsense, right?',
           choices: {
             c1: {
-              label: 'Mon khule jharo: "Company-ta ekdom toxic!"',
-              hint: 'Ke shunchhe kheyal rekho...',
-              replyText: 'Bhai, ekdom thik bolsen. Management-er kono matha nai.',
+              label: 'Vent freely: “This company is completely toxic!”',
+              hint: 'Careful who is listening...',
+              replyText: 'Man, you’re totally right. Management has lost its mind.',
             },
             c2: {
-              label: 'Kotha ghorao: "Mama cha-ta darun banay!"',
+              label: 'Deflect: “The tea maker really nails it here!”',
               hint: 'Wise corporate politics',
-              replyText: 'Haha, management bujhi na bhai, ajker cha-er bill amar.',
+              replyText: 'Haha, I don’t get management stuff—today’s tea bill is on me.',
             },
             c3: {
-              label: 'Tong-e dariye Kamrul Sir-er proshongsha koro',
+              label: 'Praise Kamrul Sir at the tea stall',
               hint: 'Politics +15, Sanity -5',
-              replyText: 'Sir-er vision kintu next level bhai, amra bujhte pari na.',
+              replyText: 'Honestly, Sir’s vision is next level—we just can’t keep up yet.',
             },
           },
         },
         n2_snitch: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: '4th floor-er keu shunechhe tumi tong-er dokane amader leadership-ke "toxic" bolso. Ar coincidentally, Q3-er missed KPI-er day tomar attitude-er upor-i aschhe.',
+          text: 'Someone from the 4th floor heard you calling our leadership “toxic” at the tea stall. And coincidentally, Q3’s missed KPI is being blamed on your attitude.',
           choices: {
             c1: {
-              label: 'Shikar koro ar office snitch-der mukhosh kholo',
-              hint: 'Politics Scapegoat Ending trigger kore',
-              replyText: 'Sajid Bhaiya nijey jiggesh korlo, ar ami scapegoat?!',
+              label: 'Admit it and call out the office snitches',
+              hint: 'Triggers Politics Scapegoat Ending',
+              replyText: 'Sajid literally baited me into it, and I’m the scapegoat?!',
             },
             c2: {
-              label: 'Bolo tumi tomar ex-er kotha bolchhila',
+              label: 'Claim you were talking about your ex',
               hint: 'Smooth save, Sanity -15',
-              replyText: 'Apa, ami amar ex-er kotha bolchhilam! Office niye kichui boli nai.',
+              replyText: 'I was talking about my ex! I didn’t say a word about the office!',
             },
           },
         },
       },
     },
     sc_increment_eid: {
-      title: 'Appraisal & Eid Bonus Alap',
+      title: 'Appraisal & Eid Bonus Talk',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Congratulations! Management e bochor 3% increment approve korse. Ar Eid bonus-ta performance-er sathe adjust kora hoise, so technically extra kichu nai.',
+          text: 'Congratulations! Management approved a 3% raise this year. And your Eid bonus was adjusted against performance, so technically zero extra.',
           choices: {
             c1: {
-              label: 'Dhaka basha bhara ar bazar receipt dekhao',
-              hint: 'Fair pay-er jonno loro',
-              replyText: 'Apa, ৳950 increment diye ki 1kg beef-o ashe? Inflation 10%!',
+              label: 'Show Dhaka house rent & grocery receipts',
+              hint: 'Fight for fair pay',
+              replyText: 'Does a ৳950 raise even buy 1 kg of beef? Inflation is 10%!',
             },
             c2: {
-              label: '"Alhamdulillah" bolo ar BDjobs update koro',
-              hint: 'Survive koro ar chupchap job khojo',
-              replyText: 'Thank you Apa, company-r situation bujhi. (LinkedIn khulchhi)',
+              label: 'Say “Thank goodness” and update BDjobs',
+              hint: 'Survive & quietly job hunt',
+              replyText: 'Thank you, I understand the company’s situation. (Opens LinkedIn)',
             },
             c3: {
-              label: 'Rafiq Mama-r kache ৳500 bKash loan chao',
+              label: 'Ask Uncle Rafiq for a ৳500 bKash loan',
               hint: 'Wallet +500, Sanity -10',
-              replyText: 'Mama, Eid-er pore diye dimu, ekhon bKash-e 500 pathao.',
+              replyText: 'Uncle, I’ll pay you back after Eid—send ৳500 on bKash for now.',
             },
           },
         },
         n2_burn: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: '"Market khub tough, bhai. Tomar je ekta desk ache tatei grateful thaka uchit." Hoy 3% letter sign koro, noy nijero future thik koro.',
+          text: '“The market is very tough. You should be grateful you even have a desk.” Either sign the 3% letter or decide your future.',
           choices: {
             c1: {
-              label: 'Kolom chhure fele freelance korte resign dao',
-              hint: 'Increment Illusion Ending trigger kore',
-              replyText: 'Upwork-e korleo er cheye beshi kamabo. I quit!',
+              label: 'Throw the pen and resign to freelance',
+              hint: 'Triggers Increment Illusion Ending',
+              replyText: 'I’d earn more on Upwork than this. I quit!',
             },
             c2: {
-              label: 'Kapa hate sign koro',
+              label: 'Sign with a trembling hand',
               hint: 'Sanity -20',
-              replyText: 'Ji Apa... dichhi sign.',
+              replyText: 'Yes... signing it now.',
             },
           },
         },
       },
     },
     sc_chotu_errands: {
-      title: 'Personal Errand Test',
+      title: 'The Personal Errand Test',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Tumi toh Uttara-r dike thako, tai na? Amar bashar DESCO bill-ta ar meyer school form-ta ektu joma diye asho toh. Rickshaw bhara pore niyo.',
+          text: 'You live near Uttara, don’t you? Drop off my house’s DESCO electricity bill and my daughter’s school form on your way. Claim the rickshaw fare later.',
           choices: {
             c1: {
-              label: 'Politely na bolo: "Eta amar JD-te nai, Sir"',
-              hint: 'Chotu Syndrome clash trigger kore',
-              replyText: 'Sir, amar Q3 report pending, personal kaaj kora tough hobe.',
+              label: 'Refuse politely: “Not in my job description, Sir”',
+              hint: 'Triggers Errand Boy clash',
+              replyText: 'Sir, my Q3 report is pending—personal errands will be tough.',
             },
             c2: {
-              label: 'Rafiq Mama-ke diye smooth-ly koray nao (+৳200)',
+              label: 'Delegate smoothly to Uncle Rafiq (৳200)',
               hint: 'Wallet -200, Politics +10',
-              replyText: 'Ji Sir! Ami ar Rafiq Mama mile ekhoni sort kore dichhi!',
+              replyText: 'Yes, Sir! Uncle Rafiq and I will get that sorted right away!',
             },
             c3: {
-              label: '38°C Dhaka gorome nijei dourao',
+              label: 'Go yourself in 38°C Dhaka heat',
               hint: 'Sanity -20, Boss Favor +20',
-              replyText: 'Sure Sir, amar jonno eta kono bepar na!',
+              replyText: 'Sure, Sir, that’s no trouble at all for me!',
             },
           },
         },
         n2_refuse: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'JD?! Amra ekhane team hishebe kaaj kori, tumi toh dekhi khub attitude dekhao! HR-ke bolte hobe tomader batch-er culture fit nai.',
+          text: 'Job description?! We work as a team here—you’ve got quite an attitude! I’ll have to tell HR your batch has no culture fit.',
           choices: {
             c1: {
-              label: 'Professional boundary-te otol thako',
-              hint: 'Chotu Syndrome Ending trigger kore',
-              replyText: 'Sir, ami executive, personal assistant na.',
+              label: 'Stand your ground on professional boundaries',
+              hint: 'Triggers Errand Boy Ending',
+              replyText: 'Sir, I’m an executive, not your personal assistant.',
             },
             c2: {
-              label: 'DESCO bill hate niye doure ber hoye jao',
+              label: 'Grab the DESCO bill and bolt out the door',
               hint: 'Sanity -20',
-              replyText: 'Jachhi Sir! Ekhoni jachhi!',
+              replyText: 'On it, Sir! Leaving right now!',
             },
           },
         },
       },
     },
     sc_dengue_leave: {
-      title: '103°F Jor & NS1 Positive',
+      title: '103°F Fever & NS1 Positive',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Tomar dengue report pelam. Platelet 45,000 toh? Okay, rest nao—just IV saline hate ekta live selfie pathao ar hospital theke 3 PM client Zoom-e join koro.',
+          text: 'Got your dengue report. Platelets at 45,000? Okay, get some rest—just send a live selfie with your IV drip and join the 3 PM client Zoom from the hospital.',
           choices: {
             c1: {
-              label: 'IV selfie pathao ar mute-e Zoom-e join koro',
+              label: 'Send the IV selfie and join Zoom on mute',
               hint: 'Sanity -30, Boss Favor +15',
-              replyText: 'Ji Apa, saline haate niyei Zoom-e dhuktesi...',
+              replyText: 'Okay, joining the Zoom call with the drip in my arm...',
             },
             c2: {
-              label: 'Ei inhuman no-leave culture-er protibad koro',
-              hint: 'Dengue Resignation Ending trigger kore',
-              replyText: 'Hospital-e pore achhi Apa, Zoom korar cheye resign kora bhalo!',
+              label: 'Call out the inhuman no-leave culture',
+              hint: 'Triggers Dengue Resignation Ending',
+              replyText: 'I’m literally in the hospital—I’d rather resign than join that Zoom!',
             },
             c3: {
-              label: 'Sajid Bhaiya-ke 3 PM call-ta cover korte bolo',
+              label: 'Ask Sajid to cover your 3 PM call',
               hint: 'Politics -10, Sanity -5',
-              replyText: 'Sajid Bhaiya, ajke amar call-ta ektu handle koren please.',
+              replyText: 'Sajid, could you please handle my call today?',
             },
           },
         },
       },
     },
     sc_credit_stealer: {
-      title: '40-Slide Strategy Deck',
+      title: 'The 40-Slide Strategy Deck',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: '3 AM-e 40-slide deck pathanor jonno thanks! Ami ektu format kore MD Sir-ke present korlam. Sir amar vision darun pochondo korsen! Tomar raw data-te kichu error chhilo.',
+          text: 'Thanks for sending the 40-slide deck at 3 AM! I tweaked the formatting and presented it to the MD. He loved MY vision! Your raw data had a few errors, though.',
           choices: {
             c1: {
-              label: 'Kamrul Sir-ke Google Slides edit history dekhao',
-              hint: 'Risky: Sajid boss-er favorite',
-              replyText: 'Sir, purata amar banano! Edit history dekhen!',
+              label: 'Show the Google Slides edit history to Kamrul Sir',
+              hint: 'Risky: Sajid is boss’s favorite',
+              replyText: 'Sir, I built the entire thing! Check the edit history!',
             },
             c2: {
-              label: 'Kosto chepe hasho ar next draft-e boss-ke CC koro',
+              label: 'Smile through pain & CC boss on the next draft',
               hint: 'Smart defense, Sanity -15',
-              replyText: 'Great teamwork Bhaiya! Next time direct boss-keo CC korbo.',
+              replyText: 'Great teamwork! Next time I’ll CC Kamrul Sir directly too.',
             },
           },
         },
         n2_pip: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Drama bondho koro! Sajid bolse tomar raw data-te formatting error chhilo. Amra tomake 30-day Performance Improvement Plan (PIP)-e rakhchhi.',
+          text: 'Stop creating drama! Sajid says your raw data had formatting errors. We are putting you on a 30-day Performance Improvement Plan (PIP).',
           choices: {
             c1: {
-              label: 'Rigged PIP refuse kore ber hoye jao',
-              hint: 'Credit-Stealer PIP Ending trigger kore',
-              replyText: 'Credit churi kore amake PIP?! Keep your PIP, Sir.',
+              label: 'Refuse the rigged PIP and walk out',
+              hint: 'Triggers Credit-Stealer PIP Ending',
+              replyText: 'He steals my credit and I get a PIP?! Keep it, Sir.',
             },
             c2: {
-              label: 'PIP mene niye chupchap khato',
+              label: 'Accept the PIP and grind quietly',
               hint: 'Sanity -25, survive',
-              replyText: 'Ji Sir, amar bhul hoyeche. PIP sign korchhi.',
+              replyText: 'Yes, Sir, my mistake. I’ll sign the PIP.',
             },
           },
         },
       },
     },
     sc_monsoon_hartal: {
-      title: 'Mirpur-e Komor-Shoman Pani',
+      title: 'Waist-Deep Water in Mirpur',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: '"Hartal ar brishti-te CNG nai" mane ki? Ami Gulshan theke Pajero niye chole aschhi! WFH suspended. 10 AM-er moddhe office-e asho.',
+          text: 'What do you mean “no auto-rickshaw because of the general strike and rain”? I drove in from Gulshan in my SUV! WFH is suspended. Be here by 10 AM.',
           choices: {
             c1: {
-              label: 'Reply dao: "Mirpur-e nouka cholche Sir, WFH please"',
-              hint: 'Absconding risk trigger kore',
-              replyText: 'Sir, komor porjonto pani, laptop bhije jabe!',
+              label: 'Reply: “There are boats in Mirpur, Sir—WFH please”',
+              hint: 'Triggers Absconding risk',
+              replyText: 'Sir, the water is waist-deep—my laptop will get soaked!',
             },
             c2: {
-              label: '৳800 Uber + rickshaw nouka combo niye jao',
+              label: 'Pay ৳800 for an Uber + rickshaw + boat combo',
               hint: 'Wallet -800, Boss Favor +15',
-              replyText: 'Ashchhi Sir, pant gujey nouka diye par hoitesi!',
+              replyText: 'On my way, Sir—rolling up my trousers and crossing by boat!',
             },
             c3: {
-              label: 'Colleague-er Banani flat-e uthe poro',
+              label: 'Crash at a colleague’s Banani flat',
               hint: 'Wallet -300, Politics +10',
-              replyText: 'Banani theke hete office dhuktesi Sir!',
+              replyText: 'Walking into the office from Banani now, Sir!',
             },
           },
         },
         n2_abscond: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'WFH excuse-e management-er zero tolerance. Biometric punch chara dui din = Automatic Absconding Termination.',
+          text: 'Management has zero tolerance for WFH excuses. Two days without a biometric punch equals automatic termination for job abandonment.',
           choices: {
             c1: {
-              label: 'Bashay shukno thako ar bhaggo mene nao',
-              hint: 'Monsoon Absconding Ending trigger kore',
-              replyText: 'Shantite ghumabo ajke. Bhalo thaken Apa.',
+              label: 'Stay dry at home and accept your fate',
+              hint: 'Triggers Monsoon Absconding Ending',
+              replyText: 'I’ll sleep in peace today. Take care.',
             },
           },
         },
       },
     },
     sc_noc_hostage: {
-      title: 'Gulshan MNC-r Offer',
+      title: 'The Gulshan MNC Offer',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Shunlam tumi naki Gulshan-er ekta MNC-te offer peyecho? Bhalo, kintu policy onujayi 90-day notice period. 3 jon intern train na korle kono NOC ba Release Letter nai!',
+          text: 'I heard you got an offer from a multinational in Gulshan? Fine, but policy says 90-day notice period. No NOC or Release Letter until you train 3 interns!',
           choices: {
             c1: {
-              label: 'Last month-er salary chhere free hoye ber hoye jao',
-              hint: 'NOC Hostage Ending trigger kore',
-              replyText: 'Last month-er salary rakhen Apa, ami gelam! Freedom!',
+              label: 'Forfeit final salary & walk out free',
+              hint: 'Triggers NOC Hostage Ending',
+              replyText: 'Keep last month’s salary—I’m out! Freedom!',
             },
             c2: {
-              label: '30-day buyout negotiate kore hasho',
-              hint: 'Wallet -5000, aro kichudin chakri-te thako',
-              replyText: 'Apa, notice buyout kore di, ekta smooth exit chai.',
+              label: 'Negotiate a 30-day buyout & smile',
+              hint: 'Wallet -5000, stay employed longer',
+              replyText: 'Let me buy out the notice period—I just want a smooth exit.',
             },
             c3: {
-              label: '"Loyalty"-r jonno MNC offer decline koro',
+              label: 'Decline the MNC offer for “loyalty”',
               hint: 'Boss Favor +20, Sanity -20',
-              replyText: 'Na Apa, eta rumour chhilo. Ekhanei thakbo!',
+              replyText: 'No, that was just a rumor. I’m staying right here!',
             },
           },
         },
       },
     },
     sc_rafiq_mama_intel: {
-      title: 'Rafiq Mama-r Secret Intel',
+      title: 'Uncle Rafiq’s Secret Intel',
       nodes: {
         n1: {
-          speakerName: 'Rafiq Mama',
-          speakerRole: 'Office Peon',
-          text: 'Mama, chupchap shonen. Kamrul Sir-er mood ajke bhalo—meyeta GPA-5 paise. Mistir packet ansen? Ajke ja chaben tai paben!',
+          speakerName: 'Uncle Rafiq',
+          speakerRole: 'Office Attendant',
+          text: 'Psst—listen closely. Kamrul Sir is in a fantastic mood today; his daughter just got top grades. Did you bring a box of sweets? Ask for anything today and it’s yours!',
           choices: {
             c1: {
-              label: '৳400-er Roshomalai anao ar Mama-ke ৳100 tip dao',
+              label: 'Spend ৳400 on milk sweets & tip Uncle ৳100',
               hint: 'Wallet -500, Boss Favor +20, Politics +15',
-              replyText: 'Ei nen Mama 500 taka, Roshomalai niye ashen!',
+              replyText: 'Here’s ৳500, Uncle—grab the best box of milk sweets you can find!',
             },
             c2: {
-              label: 'Just free lebu cha khao ar golpo koro',
+              label: 'Just drink free lemon tea and chat',
               hint: 'Sanity +15, Politics +5',
-              replyText: 'Thanks Mama! Ek cup lebu cha den toh.',
+              replyText: 'Thanks, Uncle! Pour me a cup of lemon tea instead.',
             },
           },
         },
       },
     },
     sc_biriyani_client: {
-      title: 'Kacchi Biriyani Client Lunch',
+      title: 'Biriyani Client Lunch',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: '1 PM-e client aschhe. Sultan’s Dine theke Kacchi order dao—accounts theke pore bill pass korbo. (Spoiler: accounts-e 4 mash lage).',
+          text: 'A client is coming at 1 PM. Order mutton biriyani from Sultan’s Dine—Accounts will reimburse you later. (Spoiler: Accounts takes 4 months.)',
           choices: {
             c1: {
-              label: 'Nijer bKash theke ৳2,500 pay koro',
+              label: 'Pay ৳2,500 from your own bKash',
               hint: 'Wallet -2500, Boss Favor +20',
-              replyText: 'Order kore disi Sir, extra borhani saho!',
+              replyText: 'Ordered, Sir—with extra spiced yogurt drinks!',
             },
             c2: {
-              label: 'Office canteen tehari suggest koro',
-              hint: 'Taka bachao, Boss Favor -10',
-              replyText: 'Sir, niche khub bhalo tehari pawa jay, hygienic!',
+              label: 'Suggest the office canteen beef rice instead',
+              hint: 'Save money, Boss Favor -10',
+              replyText: 'Sir, the canteen downstairs serves great spiced rice—super hygienic!',
             },
           },
         },
       },
     },
     sc_friday_seminar: {
-      title: '"Optional" Friday Workshop',
+      title: '“Optional” Friday Workshop',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Reminder! Agamikal (Friday 9 AM) amader "Optional" Synergy & Grit Workshop achhe. Kamrul Sir attendance note korben. Free singara thakbe!',
+          text: 'Reminder! Tomorrow (Friday, 9 AM) we have an “Optional” Synergy & Grit Workshop. Attendance will be noted by Kamrul Sir. Free samosas included!',
           choices: {
             c1: {
-              label: 'Free singara-r jonno Friday-r ghum sacrifice koro',
+              label: 'Sacrifice Friday sleep for free samosas',
               hint: 'Sanity -15, Boss Favor +15',
-              replyText: 'Learning session-er jonno wait korchhi, Apa! 🙏',
+              replyText: 'Looking forward to the learning session! 🙏',
             },
             c2: {
-              label: 'Bolo Narayanganj-e family dawat achhe',
+              label: 'Say you have a family dinner in Narayanganj',
               hint: 'Sanity +15, Boss Favor -10',
-              replyText: 'Apa, khub urgent family dawat pore gese, sorry!',
+              replyText: 'So sorry, an urgent family dinner popped up!',
             },
           },
         },
       },
     },
     sc_ac_war: {
-      title: '16°C Office AC War',
+      title: 'The 16°C Office AC War',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'AC-ta 16°C-te chharlam. Gulshan-er corporate feel-ta lagbe toh! Tumi jodi 24°C koro, Kamrul Sir bhabbe tumi ghumachho.',
+          text: 'I cranked the AC down to 16°C. Gotta keep that Gulshan corporate vibe! If you bump it up to 24°C, Kamrul Sir will think you’re falling asleep.',
           choices: {
             c1: {
-              label: 'Office-er bhetore hoodie pore chupchap kapo',
+              label: 'Wear a hoodie indoors and freeze quietly',
               hint: 'Sanity -10, Politics +10',
-              replyText: 'Thik bolsen Bhaiya, Siberia feel-ei kaaj bhalo hoy.',
+              replyText: 'True, Siberian office vibes really boost productivity.',
             },
             c2: {
-              label: 'Uni chole gele chupichupi AC 24°C kore dao',
+              label: 'Secretly set AC to 24°C when he leaves',
               hint: 'Sanity +15, Politics -5',
-              replyText: '(Beep! 24°C. Ah, shanti.)',
+              replyText: '(Beep! 24°C. Sweet relief.)',
             },
           },
         },
       },
     },
     sc_linkedin_humblebrag: {
-      title: 'Kamrul Sir-er LinkedIn Post',
+      title: 'Kamrul Sir’s LinkedIn Post',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'LinkedIn-e matro ekta thought-leadership post dilam: "9:02 AM-e ashar jonno keno amar best performer-ke fire korlam." Sobai please like, share ar comment koro!',
+          text: 'Just posted a thought-leadership piece on LinkedIn: “Why I fired my best performer for arriving at 9:02 AM.” Everyone please like, share, and comment!',
           choices: {
             c1: {
-              label: 'Comment koro: "Truly inspiring, Sir! #Hustle"',
+              label: 'Comment: “Truly inspiring, Sir! #Hustle”',
               hint: 'Boss Favor +15, Sanity -15',
-              replyText: 'Shared & commented Sir! Goosebumps!',
+              replyText: 'Shared and commented, Sir! Literal goosebumps!',
             },
             c2: {
-              label: '"Celebrate" react diye log off koro',
+              label: 'React “Celebrate” and log off',
               hint: 'Minimal effort',
-              replyText: 'Done Sir!',
+              replyText: 'Done, Sir!',
             },
           },
         },
       },
     },
     sc_bkash_chanda: {
-      title: 'MD Sir-er Birthday Chanda',
+      title: 'MD’s Birthday Collection',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'MD Sir-er surprise 5-tier cake ar Rolex pen-er jonno sobai bKash-e ৳1,500 dichhe. Ekdom voluntary—jodio amra Excel tracker rakhchhi.',
+          text: 'Everyone is chipping in ৳1,500 via bKash for the MD’s surprise 5-tier cake and Rolex pen. Completely voluntary—though we are keeping an Excel tracker.',
           choices: {
             c1: {
-              label: 'Cash Out fee shoho ekhoni ৳1,500 bKash koro',
+              label: 'bKash ৳1,500 immediately with Cash Out fee',
               hint: 'Wallet -1530, Politics +15',
-              replyText: 'Pathiye disi Apa! TrxID WhatsApp korchhi.',
+              replyText: 'Sent it! WhatsApping you the transaction ID.',
             },
             c2: {
-              label: '3 din dhore bolo "bKash server down"',
-              hint: 'Taka bachao, Politics -15',
-              replyText: 'Apa, amar app-e OTP aschhe na, kal dichhi!',
+              label: 'Say “bKash server is down” for 3 days',
+              hint: 'Save money, Politics -15',
+              replyText: 'My app isn’t sending the OTP—I’ll pay tomorrow!',
             },
           },
         },
@@ -1552,17 +1777,17 @@ export const SCENARIO_TRANSLATIONS: Record<
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Tumi jehetu ekhon management-e, MD jante chan amader Banani branch-er khoroch double hoilo keno. Kivabe spin korba?',
+          text: 'Now that you’re in management, the MD wants to know why our Banani branch expenses doubled. How do you spin this?',
           choices: {
             c1: {
-              label: 'Etake bolo "Strategic Brand Penetration"',
+              label: 'Call it “Strategic Brand Penetration”',
               hint: 'Politics +20, Boss Favor +15',
-              replyText: 'Sir, eta cost na, long-term brand equity investment!',
+              replyText: 'Sir, this isn’t a cost—it’s a long-term brand equity investment!',
             },
             c2: {
-              label: 'Asol honest number-ta present koro',
+              label: 'Present the actual honest numbers',
               hint: 'Sanity +10, Boss Favor -15',
-              replyText: 'Sir, kichu unnecessary vendor bill chhilo, cut korchhi.',
+              replyText: 'Sir, there were some unnecessary vendor bills—cutting them now.',
             },
           },
         },
@@ -1574,15 +1799,15 @@ export const SCENARIO_TRANSLATIONS: Record<
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Managing Director',
-          text: 'Top table-e welcome! Saturday 6 AM Kurmitola Golf Club-e ashba. Polo shirt pore ashba—asol deal green-e hoy, Excel-e na.',
+          text: 'Welcome to the top table! Show up at Kurmitola Golf Club this Saturday at 6 AM. Wear a polo shirt—real deals happen on the green, not in Excel.',
           choices: {
             c1: {
-              label: '৳4,000 polo kine icche kore MD-r kache here jao',
+              label: 'Buy a ৳4,000 polo & lose to the MD on purpose',
               hint: 'Wallet -4000, Boss Favor +25, Politics +20',
-              replyText: 'What a shot Sir! Apnar swing toh Tiger Woods-er moto!',
+              replyText: 'What a shot, Sir! Your swing puts Tiger Woods to shame!',
             },
             c2: {
-              label: 'Dominance dekhate golf-e MD-ke haray dao',
+              label: 'Beat the MD at golf to assert dominance',
               hint: 'Sanity +20, Boss Favor -20',
               replyText: 'Hole in one, Sir! Practice makes perfect.',
             },
@@ -1594,68 +1819,68 @@ export const SCENARIO_TRANSLATIONS: Record<
       title: 'Mandatory Friday Picnic',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Exciting news! Ei Friday 5:30 AM Gazipur Resort-e amader 100% Mandatory Annual Picnic! Salary theke ৳1,500 employee fee kata hobe. Gulshan theke bus sharp chharbe!',
+          text: 'Exciting news! This Friday at 5:30 AM we have our 100% Mandatory Annual Picnic at Gazipur Resort! A ৳1,500 employee fee will be deducted from salary. Bus leaves Gulshan sharp!',
           choices: {
             c1: {
-              label: '4:30 AM-e uthe musical chairs khelo',
+              label: 'Wake up at 4:30 AM & play musical chairs',
               hint: 'Sanity -20, Wallet -1500, Boss Favor +15',
-              replyText: '5:30 AM bus-er jonno wait kortesi, Apa! Best Friday ever!',
+              replyText: 'Can’t wait for the 5:30 AM bus! Best Friday ever!',
             },
             c2: {
-              label: 'Picnic skip koro: "Family dawat ache, Apa"',
-              hint: 'Sarcastic HR note, chakri jabe na',
-              replyText: 'Sorry Apa, Friday barite urgent dawat pore gese!',
+              label: 'Skip the picnic: “I have a family dinner”',
+              hint: 'Sarcastic HR note, no firing',
+              replyText: 'Sorry, an urgent family gathering came up on Friday!',
             },
           },
         },
         n2_skip: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Ekta picnic skip korle obviously chakri jabe na—just bhebo na Q4-er "team spirit" score-er somoy ami eta bhule jabo! Friday-r ghum enjoy koro.',
+          text: 'Skipping ONE picnic won’t get you fired, obviously—just don’t expect me to forget it during your Q4 “team spirit” score! Enjoy sleeping in.',
           choices: {
             c1: {
-              label: 'Heshe bolo "Next picnic-e 100% ashbo, Apa!"',
-              replyText: 'Done Apa, next time bus-e first seat-e thakbo!',
+              label: 'Smile & say “100% coming to the next one!”',
+              replyText: 'Deal—I’ll grab the front seat on the bus next time!',
             },
             c2: {
-              label: 'Protibad koro: "Unpaid Friday event force kora bondho koren!"',
-              replyText: 'Forced team-building ar culture-er name-e harassment sesh koren!',
+              label: 'Escalate: “Stop forcing unpaid Friday events!”',
+              replyText: 'Stop disguising harassment as mandatory team-building!',
             },
           },
         },
       },
     },
     sc_wrong_whatsapp: {
-      title: 'Bhul WhatsApp Group',
+      title: 'The Wrong WhatsApp Group',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Kamrul Sir matro Official Management Group-e "synergy" niye 40-minute voice note dilen. Darao—tumi ki matro onar tie niye moja kore sticker ar rant pathay dila?!',
+          text: 'Kamrul Sir just dropped a 40-minute voice note about “synergy” in the Official Management Group. Wait—did you just send a sticker + rant mocking his tie?!',
           choices: {
             c1: {
-              label: 'Panic kore slow 4G-te "Delete for Everyone" chapo',
-              hint: 'GP data buffering hochhe...',
-              replyText: 'Delete ho! Delete ho bhai!!',
+              label: 'Panic & hit “Delete for Everyone” on slow 4G',
+              hint: 'Mobile data is buffering...',
+              replyText: 'Delete! Delete already, come on!!',
             },
             c2: {
-              label: 'Sathe sathe likho "Haha hacked!"',
+              label: 'Follow up immediately with “Haha hacked!”',
               hint: 'Bold politics gamble',
-              replyText: 'Sorry Sir, amar chhoto bhai phone niye prank korse!',
+              replyText: 'Sorry, Sir, my little brother grabbed my phone as a prank!',
             },
           },
         },
         n2_caught: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Tomar "Delete for Everyone" load howar agei ami screenshot niye nisi. "Taka chhara ki tie-o kinte pare na"? 9 AM-e HR-e asho.',
+          text: 'I already took a screenshot before your “Delete for Everyone” loaded. “Can’t he even afford a decent tie”? Come to HR at 9 AM.',
           choices: {
             c1: {
-              label: 'Bhaggo mene niye nijer mug pack koro',
-              hint: 'Wrong WhatsApp Ending trigger kore',
-              replyText: 'Ji Sir... screenshot-er sathe ar ki argument korbo.',
+              label: 'Accept your fate and pack your mug',
+              hint: 'Triggers Wrong WhatsApp Ending',
+              replyText: 'Yes, Sir... no point arguing with a screenshot.',
             },
           },
         },
@@ -1665,31 +1890,31 @@ export const SCENARIO_TRANSLATIONS: Record<
       title: '16°C AC & Dress Code Police',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Excuse me! Tumi desk-e hoodie pore acho keno? Amader 2014 Dress Code Manual onujayi Gulshan corporate zone-e casual hoodie strictly forbidden.',
+          text: 'Excuse me! Why are you wearing a hoodie at your desk? Our 2014 Dress Code Manual strictly forbids casual hoodies in the Gulshan corporate zone.',
           choices: {
             c1: {
-              label: 'Dekhay dao AC 16°C, cold storage-er moto thanda',
-              hint: 'Dress Code Clash trigger kore',
-              replyText: 'Apa, 16 degree AC-te haat jome jachhe, tai hoodie porsi!',
+              label: 'Point out the AC is 16°C like a cold storage',
+              hint: 'Triggers Dress Code Clash',
+              replyText: 'My hands are literally freezing in this 16°C AC—that’s why I put on a hoodie!',
             },
             c2: {
-              label: 'Hoodie khule formal shirt-e kapte thako',
+              label: 'Take off the hoodie & shiver in a formal shirt',
               hint: 'Sanity -15, Boss Favor +10',
-              replyText: 'Sorry Apa, khule felchhi. Thanda-te shokto hoye thakbo.',
+              replyText: 'Sorry, taking it off. I’ll just freeze in silence.',
             },
           },
         },
         n2_manual: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Eta Dhanmondi-r kono startup na! Corporate decorum mante na parle HR ajkei tomar exit process korbe.',
+          text: 'This is not a startup in Dhanmondi! If you cannot respect corporate decorum, HR will process your exit today.',
           choices: {
             c1: {
-              label: 'Hoodie-r zip tene aram-e ber hoye jao',
-              hint: 'Dress Code Police Ending trigger kore',
-              replyText: 'Amar pneumonia theke hoodie-ta beshi important, Sir.',
+              label: 'Zip up the hoodie and walk out warm',
+              hint: 'Triggers Dress Code Police Ending',
+              replyText: 'This hoodie matters more than catching pneumonia, Sir.',
             },
           },
         },
@@ -1699,75 +1924,75 @@ export const SCENARIO_TRANSLATIONS: Record<
       title: 'CCTV Break-Time Audit',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Amra 4th-floor elevator CCTV check korsi. Tumi 11:12 AM-e cha khaite niche giye 11:26 AM-e firso. 10-minute break policy theke eta 4 minute beshi.',
+          text: 'We reviewed the 4th-floor elevator CCTV. You went down for tea at 11:12 AM and returned at 11:26 AM. That is 4 minutes over the 10-minute break policy.',
           choices: {
             c1: {
-              label: 'ID card rekhe bolo: "Ami ki jail-e achhi naki office-e?"',
-              hint: 'CCTV Audit Ending trigger kore',
-              replyText: '4 minute cha-er jonno CCTV?! Ei nen ID card, ami gelam!',
+              label: 'Drop your ID card: “Am I in jail or an office?”',
+              hint: 'Triggers CCTV Audit Ending',
+              replyText: 'CCTV surveillance over 4 extra minutes of tea?! Here’s my ID card—I’m out!',
             },
             c2: {
-              label: 'Claim koro Rafiq Mama-r sathe strategy discuss korchhila',
+              label: 'Claim you were discussing strategy with Uncle Rafiq',
               hint: 'Politics +10, Sanity -15',
-              replyText: 'Apa, elevator-e client-er call chhilo, tai 4 minute lagse!',
+              replyText: 'I took a client call in the elevator—that’s why it took 4 extra minutes!',
             },
           },
         },
       },
     },
     sc_md_bhaipo: {
-      title: 'MD-r Bhaipo Trainee',
+      title: 'The MD’s Nephew Trainee',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Meet Tanvir—MD Sir-er apon bhaipo, North South theke fresh pass. Tomar sob Excel macro, client contact oke hand over koro ar 2 week train koro.',
+          text: 'Meet Tanvir—the MD’s own nephew, fresh out of North South University. Hand over all your Excel macros and client contacts, and train him for 2 weeks.',
           choices: {
             c1: {
-              label: 'Sob document kore honestly oke train koro',
-              hint: 'Dangerous: o tomake replace korte pare...',
-              replyText: 'Ji Sir, amar sob Excel formula ar client sheet diye dichhi.',
+              label: 'Document everything & train him honestly',
+              hint: 'Dangerous: he might replace you...',
+              replyText: 'Yes, Sir, handing over all my Excel formulas and client sheets.',
             },
             c2: {
-              label: 'Basic VLOOKUP shekhao ar secret macro nije rakho',
+              label: 'Teach him basic VLOOKUP & hide your secret macros',
               hint: 'Smart survival, Politics +15',
-              replyText: 'Sure Sir! Tanvir-ke basics dekhiye dichhi, complex part ami handle korbo.',
+              replyText: 'Sure, Sir! Showing Tanvir the basics—I’ll handle the complex parts.',
             },
           },
         },
         n2_replaced: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Management redundancy-r karone tomar role "restructure" korar decision nise. Kal theke Tanvir tomar desk-e boshbe. Best of luck!',
+          text: 'Management has decided to “restructure” your role due to redundancy. Tanvir will take over your desk starting tomorrow. Best of luck!',
           choices: {
             c1: {
-              label: 'Bhaipo-r sathe handshake kore chupchap ber hoye jao',
-              hint: 'Nepotism Replacement Ending trigger kore',
-              replyText: 'Bah, apon bhaipo-r jonno redundancy. Classic.',
+              label: 'Shake the nephew’s hand and leave quietly',
+              hint: 'Triggers Nepotism Replacement Ending',
+              replyText: 'Ah, “redundancy” for the boss’s nephew. Classic.',
             },
           },
         },
       },
     },
     sc_loadshedding_hotspot: {
-      title: 'Load-Shedding & Hotspot Blame',
+      title: 'Blackout & Hotspot Blame',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: '9 PM foreign client demo-te tomar screen freeze hoilo keno?! "Mohammadpur-e DESCO load-shedding" kono acceptable excuse na!',
+          text: 'Why did your screen freeze during the 9 PM foreign client demo?! “DESCO power outage in Mohammadpur” is NOT an acceptable excuse!',
           choices: {
             c1: {
-              label: 'Explain koro bashay current ba fiber kichui chhilo na',
-              hint: 'Load-Shedding Blame Ending trigger kore',
-              replyText: 'Sir, purapuri current nai, GP hotspot-o 1 bar signal dichhe!',
+              label: 'Explain you had zero electricity or fiber',
+              hint: 'Triggers Blackout Blame Ending',
+              replyText: 'Sir, the whole neighborhood is pitch black and my mobile hotspot has 1 bar!',
             },
             c2: {
-              label: '৳500 Uber diye 24/7 Gulshan cafe-te jao',
+              label: 'Pay ৳500 Uber to a 24/7 Gulshan cafe',
               hint: 'Wallet -500, Boss Favor +15',
-              replyText: 'North End-e chole aschhi Sir, 5 minute-e rejoin korchhi!',
+              replyText: 'Just reached North End, Sir—rejoining in 5 minutes!',
             },
           },
         },
@@ -1777,75 +2002,75 @@ export const SCENARIO_TRANSLATIONS: Record<
       title: 'WFH Webcam Surveillance',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Great news! Ajke WFH approved—just 9 AM theke 6 PM tana Zoom camera & mic ON rakhba jeno Kamrul Sir tomake desk-e dekhte pan.',
+          text: 'Great news! WFH is approved today—just keep your Zoom camera & mic ON continuously from 9 AM to 6 PM so Kamrul Sir can watch you at your desk.',
           choices: {
             c1: {
-              label: '9 ghonta tana camera-r shamne jome boshe thako',
+              label: 'Sit frozen on camera for 9 hours straight',
               hint: 'Sanity -25, Boss Favor +15',
-              replyText: 'Camera on korchhi Bhaiya... washroom jete hole permission nibo.',
+              replyText: 'Turning my camera on now... I’ll ask permission before using the restroom.',
             },
             c2: {
-              label: 'Water break-e boka kheye laptop dham kore bondho koro',
-              hint: 'WFH Surveillance Ending trigger kore',
-              replyText: 'Pani khaite geleo boss-er permission? I resign!',
+              label: 'Slam laptop shut after getting scolded for a water break',
+              hint: 'Triggers WFH Surveillance Ending',
+              replyText: 'Asking permission to drink water in my own house? I resign!',
             },
           },
         },
       },
     },
     sc_infinite_chanda: {
-      title: 'Weekly Chanda Tracker',
+      title: 'The Weekly Collection Tracker',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Hi! Last week chhilo MD-r birthday, ei week Kamrul Sir-er anniversary + Sajid Bhaiya-r farewell-not-farewell + Iftar box. 4 PM-er moddhe ৳2,000 bKash koro.',
+          text: 'Hi! Last week was the MD’s birthday; this week it’s Kamrul Sir’s anniversary + Sajid’s farewell-not-farewell + Iftar boxes. Please bKash ৳2,000 by 4 PM.',
           choices: {
             c1: {
-              label: '৳2,000 pathao ar rate shudhu muri kheye thako',
+              label: 'Send ৳2,000 and eat plain puffed rice for dinner',
               hint: 'Wallet -2000, Politics +15',
-              replyText: 'Pathiye disi Apa... (khali wallet dekhchhi)',
+              replyText: 'Sent it... (stares sadly at empty wallet)',
             },
             c2: {
-              label: 'bKash balance bachate na bolo o resign dao',
-              hint: 'Chanda Drain Ending trigger kore',
-              replyText: 'Salary-r ordhek jodi chanda-tei jay, tahole chakri kore ki labh?',
+              label: 'Refuse & resign to save your bKash balance',
+              hint: 'Triggers Collection Drain Ending',
+              replyText: 'If half my salary goes to office collections, why am I even working here?',
             },
           },
         },
       },
     },
     sc_promised_yesterday: {
-      title: '"Promised Yesterday" Launch',
+      title: '“Promised Yesterday” Launch',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Choto ekta update: Ami client-ke bole disi amader 3-month portal-ta Friday launch hobe. Aj Wednesday. Live demo-te bug thakle kintu tomar naam jabe.',
+          text: 'Quick tiny update: I told the client our 3-month portal launches Friday. Today is Wednesday. If the live demo breaks, it’s on your head.',
           choices: {
             c1: {
-              label: 'Untested demo niye Friday-r meeting-e jhap dao',
+              label: 'Rush the untested demo into Friday’s meeting',
               hint: 'High crash risk...',
-              replyText: 'Bhaiya, 2 dine impossible, kintu try korchhi!',
+              replyText: 'Two days is impossible, man, but I’ll try!',
             },
             c2: {
-              label: 'Kamrul Sir-ke CC kore scope risk janaye email pathao',
+              label: 'Email flagging scope risk with Kamrul Sir CC’d',
               hint: 'Smart CYA move, Politics +15',
-              replyText: 'Sure Bhaiya, official timeline risk-ta email-e document kore dichhi.',
+              replyText: 'Sure—just documenting the timeline risks officially over email.',
             },
           },
         },
         n2_crash: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Client-er shamne portal 500 Internal Server Error kheye crash korse! Sajid bolse eta tomar execution failure. Desk guchao!',
+          text: 'The portal crashed with a 500 Internal Server Error in front of the client! Sajid says it was your execution failure. Pack your desk!',
           choices: {
             c1: {
-              label: 'Sajid-er fake deadline-er day mathay nao',
-              hint: 'Client Launch Crash Ending trigger kore',
-              replyText: 'Sajid Bhaiya sell korlo, ar scapegoat ami? Thik achhe Sir.',
+              label: 'Take the fall for Sajid’s fake deadline',
+              hint: 'Triggers Client Launch Crash Ending',
+              replyText: 'Sajid oversold it, and I’m the scapegoat? Fine, Sir.',
             },
           },
         },
@@ -1855,41 +2080,41 @@ export const SCENARIO_TRANSLATIONS: Record<
       title: 'Probation Extension #5',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Tomar 3-month probation-er 15th month cholche! Management mone korchhe tomar "leadership maturity" dekhte aro 3 mash probation barano uchit. Ekhono kono salary review nai.',
+          text: 'It’s month 15 of your 3-month probation! Management feels we should extend it another 3 months to observe your “leadership maturity.” Still no salary review.',
           choices: {
             c1: {
-              label: 'Extension #5 sign koro ar next quarter-er jonno doa koro',
+              label: 'Sign Extension #5 and pray for next quarter',
               hint: 'Sanity -25, Boss Favor +10',
-              replyText: 'Ji Apa... ar 3 mash dekhun amar maturity.',
+              replyText: 'Sure... take 3 more months to observe my maturity.',
             },
             c2: {
-              label: 'Infinite probation loop theke ber hoye jao',
-              hint: 'Infinite Probation Ending trigger kore',
-              replyText: '15 mash dhore probation?! Keep your confirmation letter, Apa!',
+              label: 'Walk out of the infinite probation loop',
+              hint: 'Triggers Infinite Probation Ending',
+              replyText: '15 months on probation?! Keep your confirmation letter!',
             },
           },
         },
       },
     },
     sc_eid_ticket_trap: {
-      title: 'Chand Raat-e Leave Cancel',
+      title: 'Eid Eve Leave Cancellation',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Urgent notice! Hothat client audit-er karone tomar Eid leave cancel kora hoise. Kal sokale sobaike office-e ashte hobe—Bogura-r bus ticket kata thakleo.',
+          text: 'Urgent notice! Your Eid leave is cancelled due to a sudden client audit. Everyone must report tomorrow morning—even if you already bought your Bogura bus ticket.',
           choices: {
             c1: {
-              label: '৳1,800-er Eid ticket cancel kore Dhaka-y theke jao',
+              label: 'Cancel your ৳1,800 Eid ticket & stay in Dhaka',
               hint: 'Wallet -1800, Sanity -25, Boss Favor +15',
-              replyText: 'Ji Apa... Amma-ke bole dichhi ei Eid-e bari jete parbo na.',
+              replyText: 'Okay... I’ll call Mom and tell her I’m missing Eid again.',
             },
             c2: {
-              label: 'Bogura-r bus-e uthe WhatsApp-e resign dao',
-              hint: 'Eid Leave Rejection Ending trigger kore',
-              replyText: 'Chand Raat-e leave cancel?! Bus chhere dise Apa, I resign!',
+              label: 'Board the Bogura bus & resign on WhatsApp',
+              hint: 'Triggers Eid Leave Rejection Ending',
+              replyText: 'Cancelling leave on Eid Eve?! My bus just pulled out—I resign!',
             },
           },
         },
@@ -1901,129 +2126,268 @@ export const SCENARIO_TRANSLATIONS: Record<
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'European buyer-ra 5th floor-e aschhe! Darao—tomar desk-e ordhek khawa doodh cha-er cup ar singara-r kagoj keno?!',
+          text: 'European buyers are walking onto the 5th floor! Wait—why is there a half-empty milk tea cup and greasy samosa paper on YOUR desk?!',
           choices: {
             c1: {
-              label: 'Sob drawer-e dhukaye buyer-ke jhuke salam dao',
+              label: 'Sweep it into your drawer & bow to the buyer',
               hint: 'Sanity -15, Politics +10',
-              replyText: 'Clean desk Sir! Welcome to our workspace!',
+              replyText: 'Clean desk, Sir! Welcome to our workspace!',
             },
             c2: {
-              label: 'Bolo "Rafiq Mama matro diye gese, Sir"',
-              hint: 'VIP walk-e boss excuse hate koren',
-              replyText: 'Sir, tea break-er cup-ta Mama ekhono tule nai!',
+              label: 'Say “Uncle Rafiq just served it, Sir”',
+              hint: 'Boss hates excuses during VIP walk',
+              replyText: 'Sir, the attendant hasn’t cleared the tea-break cup yet!',
             },
           },
         },
         n2_fired: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Foreign buyer-der shamne peon-er dosh dichho?! Ei sloppy housekeeping amader multinational image nosto korse. HR tomar termination issue korbe.',
+          text: 'Blaming the office attendant in front of foreign buyers?! This sloppy housekeeping ruined our multinational image. HR will issue your termination.',
           choices: {
             c1: {
-              label: 'Cha-er cup-ta hate niye ber hoye jao',
-              hint: 'Floor Inspection Ending trigger kore',
-              replyText: 'Ekta cha-er cup-er jonno chakri gelo? Fine, Sir.',
+              label: 'Pick up your tea cup and leave',
+              hint: 'Triggers Floor Inspection Ending',
+              replyText: 'Fired over a single tea cup? Fine, Sir.',
             },
           },
         },
       },
     },
     sc_excel_ref_scapegoat: {
-      title: '#REF! Master Sheet',
+      title: 'The #REF! Master Sheet',
       nodes: {
         n1: {
-          speakerName: 'Sajid Bhaiya',
+          speakerName: 'Sajid',
           speakerRole: 'Senior Team Lead',
-          text: 'Bhai, Master Revenue Sheet-e sob cell `#REF!` hoye gese! Darao—2 minute age "Last Modified"-e tomar naam dekhachhe!',
+          text: 'Every single cell in the Master Revenue Sheet just turned into `#REF!`! Wait—Excel shows YOUR name under “Last Modified” 2 minutes ago!',
           choices: {
             c1: {
-              label: 'Local backup ber kore 5 minute-e chupchap fix kore dao',
+              label: 'Pull your local backup & fix it quietly in 5 mins',
               hint: 'Sanity -15, Politics +15, Boss Favor +10',
-              replyText: 'Tension niyen na Bhaiya, amar kache backup chhilo, restore kore disi!',
+              replyText: 'Don’t panic—I had a local backup, already restored it!',
             },
             c2: {
-              label: 'Kamrul Sir-ke bolo: "Sajid Bhaiya tab delete korse!"',
-              hint: 'Dangerous: Kamrul Sajid-ke trust koren',
-              replyText: 'Sir, Version History dekhen—Sajid Bhaiya-i tab delete korse!',
+              label: 'Tell Kamrul Sir: “Sajid deleted the tab!”',
+              hint: 'Dangerous: Kamrul trusts Sajid',
+              replyText: 'Sir, check Version History—Sajid was the one who deleted the tab!',
             },
           },
         },
         n2_blame: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'Ami Last Modified-e tomar naam dekhchhi! Version History-r excuse diye amar time nosto korba na. Emon negligence unacceptable.',
+          text: 'I see YOUR name on Last Modified! Don’t waste my time with Version History excuses. Negligence like this is unacceptable.',
           choices: {
             c1: {
-              label: '#REF! scapegoat termination mene nao',
-              hint: 'Excel #REF! Ending trigger kore',
-              replyText: 'Excel-er Last Modified-e jibon sesh. Bhalo thaken Sir.',
+              label: 'Accept the #REF! scapegoat termination',
+              hint: 'Triggers Excel #REF! Ending',
+              replyText: 'Career ended by Excel’s Last Modified column. Take care, Sir.',
             },
           },
         },
       },
     },
     sc_vip_gridlock: {
-      title: '4-Ghontar VIP Protocol Jam',
+      title: '4-Hour VIP Protocol Jam',
       nodes: {
         n1: {
           speakerName: 'Kamrul Sir',
           speakerRole: 'Department Head',
-          text: 'VIP protocol-e Airport Road bondho?! Ota tomar problem! 15 minute-er moddhe Gulshan hotel venue-te asho, noy ar ashar dorkar nai!',
+          text: 'Airport Road closed for VIP protocol?! That’s your problem! Get to the Gulshan hotel venue in 15 minutes or don’t bother coming back!',
           choices: {
             c1: {
-              label: 'Bus chhere dress shoes pore 4 km dourao',
+              label: 'Abandon the bus & run 4 km in dress shoes',
               hint: 'Sanity -25, Wallet -300, Boss Favor +15',
-              replyText: 'Bus chhere douraitesi Sir! Sweat-e bhije gesi kintu aschhi!',
+              replyText: 'Ditching the bus and sprinting, Sir! Drenched in sweat but almost there!',
             },
             c2: {
-              label: '2% battery-te resignation text pathaye hete bashay fero',
-              hint: 'VIP Gridlock Ending trigger kore',
-              replyText: '4 ghonta Kakoli-te atke achhi, ar parbo na Sir. I resign.',
+              label: 'Send resignation text with 2% battery & walk home',
+              hint: 'Triggers VIP Gridlock Ending',
+              replyText: 'Stuck at Kakoli for 4 hours—I can’t do this anymore, Sir. I resign.',
             },
           },
         },
       },
     },
     sc_linkedin_snitch: {
-      title: '#OpenToWork Screenshot',
+      title: 'The #OpenToWork Screenshot',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'Keu Kamrul Sir-ke tomar LinkedIn profile-er screenshot pathaise jekhane "Open to Work" dewa. Tumi company family-r sathe betray korchho keno?',
+          text: 'Someone sent Kamrul Sir a screenshot of your LinkedIn profile showing “Open to Work”. Why are you betraying the company family?',
           choices: {
             c1: {
-              label: 'Claim koro eta "networking & market research"-er jonno chhilo',
+              label: 'Claim it was for “networking & market research”',
               hint: 'Politics +10, Sanity -15, Boss Favor -5',
-              replyText: 'Apa, ekdom misunderstanding! Ami just industry trend dekhchhilam!',
+              replyText: 'Total misunderstanding! I was just tracking industry trends!',
             },
             c2: {
-              label: 'Admit koro tumi better pay ar growth chao',
-              hint: 'LinkedIn Snitch Ending trigger kore',
-              replyText: 'Hae Apa, 3% increment diye ar koto din cholbo?',
+              label: 'Admit you want better pay & growth',
+              hint: 'Triggers LinkedIn Snitch Ending',
+              replyText: 'Honestly, yes—how long can I survive on 3% raises?',
             },
           },
         },
       },
     },
     sc_moonlighting_bust: {
-      title: 'Office Wi-Fi-te Upwork Tab',
+      title: 'Upwork Tab on Office Wi-Fi',
       nodes: {
         n1: {
-          speakerName: 'Nusrat Apa',
+          speakerName: 'Ms. Nusrat',
           speakerRole: 'HR Manager',
-          text: 'IT matro tomar company Wi-Fi log forward korse! Office hour-e 2:15 PM-e Fiverr-e US client-er logo upload korchhila keno?',
+          text: 'IT just forwarded your company Wi-Fi logs! Why were you uploading a US client’s logo on Fiverr at 2:15 PM during office hours?',
           choices: {
             c1: {
-              label: 'Claim koro eta "Kamrul Sir-er jonno UI benchmark study" chhilo',
+              label: 'Claim it was a “UI benchmark study for Kamrul Sir”',
               hint: 'Politics +10, Sanity -15, Boss Favor -10',
-              replyText: 'Apa, market research chhilo! Sir-ke dekhanor jonno!',
+              replyText: 'It was market research! I was prepping it to show Kamrul Sir!',
             },
             c2: {
-              label: 'Admit koro Dhaka basha bhara dite extra income lage',
-              hint: 'Caught Moonlighting Ending trigger kore',
-              replyText: '8,000-25,000 taka diye Dhaka basha bhara hoy na Apa!',
+              label: 'Admit you need extra income to pay Dhaka rent',
+              hint: 'Triggers Caught Moonlighting Ending',
+              replyText: 'You can’t pay Dhaka rent on ৳8,000–৳25,000 a month!',
+            },
+          },
+        },
+      },
+    },
+    twist_555_bag_pack: {
+      title: '5:55 PM Bag Pack Ambush',
+      nodes: {
+        n1: {
+          speakerName: 'Kamrul Sir',
+          speakerRole: 'Department Head',
+          text: '5:55 PM! Why are you packing your bag? The MD just asked for a 6:15 PM “quick alignment” on tomorrow’s KPI tracker. Stay back 45 mins?',
+          choices: {
+            c1: {
+              label: 'Unpack laptop & join the 6:15 PM sync with a smile',
+              replyText: 'Of course, Sir! I was just double-checking my bag!',
+            },
+            c2: {
+              label: 'Say “If I miss this bus it’s a 2-hour jam, Sir” & leave',
+              replyText: 'Sir, I’ll come in at 8:45 AM tomorrow and knock it out first thing!',
+            },
+            c3: {
+              label: 'Snap: “Every day 6 PM surprise meeting—I quit!”',
+              replyText: 'Is my entire life going to end inside this office? I resign!',
+            },
+          },
+        },
+      },
+    },
+    twist_545_sajid_revision: {
+      title: '5:45 PM “Tiny Revision”',
+      nodes: {
+        n1: {
+          speakerName: 'Sajid',
+          speakerRole: 'Senior Team Lead',
+          text: 'Hey, super tiny favor—it’s 5:45 PM, but we need to change the color theme on 18 client slides before you leave. It’ll only take 10 minutes!',
+          choices: {
+            c1: {
+              label: 'Grind till 7:30 PM & CC Kamrul Sir on the email',
+              replyText: 'On it—I’ll CC Kamrul Sir when I send it over too!',
+            },
+            c2: {
+              label: 'Ask Uncle Rafiq for tea & split the work',
+              replyText: 'Sipping tea and powering through—we’ll finish in 30 mins!',
+            },
+          },
+        },
+      },
+    },
+    twist_6pm_hr_culture: {
+      title: '6:00 PM “Culture Alignment”',
+      nodes: {
+        n1: {
+          speakerName: 'Ms. Nusrat',
+          speakerRole: 'HR Manager',
+          text: 'Before you clock out at 6 PM—HR noticed you didn’t laugh at Kamrul Sir’s joke in the morning huddle. Let’s have a quick “culture alignment” chat.',
+          choices: {
+            c1: {
+              label: 'Apologize & praise Sir’s sense of humor',
+              replyText: 'It was a delayed laugh—once I thought about it later, it cracked me up!',
+            },
+            c2: {
+              label: 'Argue: “Forced laughter isn’t in my contract!”',
+              replyText: 'Am I supposed to do my job or perform at a stand-up comedy night?',
+            },
+          },
+        },
+        n2_clash: {
+          speakerName: 'Kamrul Sir',
+          speakerRole: 'Department Head',
+          text: 'Culture fit is non-negotiable here! If you openly disrespect HR and leadership expectations, maybe this company isn’t for you.',
+          choices: {
+            c1: {
+              label: 'Double down: “Your toxic culture is the problem!”',
+              replyText: 'I refuse to be a servant disguised as “culture fit,” Sir!',
+            },
+            c2: {
+              label: 'Back down & promise better team spirit tomorrow',
+              replyText: 'Sorry, Sir, I was exhausted—fresh start tomorrow.',
+            },
+          },
+        },
+      },
+    },
+    twist_elevator_client_call: {
+      title: '6:02 PM Elevator WhatsApp Call',
+      nodes: {
+        n1: {
+          speakerName: 'Kamrul Sir',
+          speakerRole: 'Department Head',
+          text: 'You’re in the elevator at 6:02 PM?! The client just called screaming about a typo on page 4! Go back up and fix it now!',
+          choices: {
+            c1: {
+              label: 'Press 5th floor again & fix it in 15 mins',
+              replyText: 'Heading back up from the elevator, Sir—it’ll be live in 10 mins!',
+            },
+            c2: {
+              label: 'Fix it on your phone from a VroomRide bike',
+              replyText: 'Edited the Google Doc straight from the back of a VroomRide, Sir!',
+            },
+          },
+        },
+      },
+    },
+    twist_550_chai_intel: {
+      title: '5:50 PM Tea Stall Warning',
+      nodes: {
+        n1: {
+          speakerName: 'Uncle Rafiq',
+          speakerRole: 'Office Attendant',
+          text: 'Hey, it’s 5:50 PM! The MD is inside Kamrul Sir’s cabin right now reviewing everyone’s work together. Stay visibly at your desk till 6:15 and you’ll win big brownie points!',
+          choices: {
+            c1: {
+              label: 'Stay visibly typing till 6:20 PM & tip Uncle ৳100',
+              replyText: 'Top-tier intel, Uncle! Here’s tea money—I’m parked here till 6:20.',
+            },
+            c2: {
+              label: 'Thank Uncle & head home on time to rest',
+              replyText: 'Thanks, Uncle—I’m heading straight home to crash today.',
+            },
+          },
+        },
+      },
+    },
+    twist_6pm_rain_surge: {
+      title: '6:00 PM Rain & Uber 3x Surge',
+      nodes: {
+        n1: {
+          speakerName: 'Sajid',
+          speakerRole: 'Senior Team Lead',
+          text: 'It’s 6:00 PM! There’s a storm outside and Uber is quoting ৳950! Kamrul Sir said a file needs signing at 6:30 PM—wanna wait it out and claim ৳500 conveyance?',
+          choices: {
+            c1: {
+              label: 'Wait out the rain, get the sign & claim conveyance',
+              replyText: 'Let the rain calm down—I’ll get the file signed before I head out.',
+            },
+            c2: {
+              label: 'Pay ৳450 for a CNG auto-rickshaw now & save your sanity',
+              replyText: 'Grabbed a CNG auto-rickshaw already—I’ll sign it tomorrow morning!',
             },
           },
         },

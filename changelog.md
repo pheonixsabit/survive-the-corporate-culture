@@ -742,3 +742,27 @@
 **Changes:**
 - Built `android/app/build/outputs/apk/release/app-release.apk` (`com.bdcorp.survive`, `versionCode 12`, `versionName 8.0.0`, 2,883,544 bytes) using Temurin JDK 21 and Gradle `assembleRelease`.
 - Copied signed APK to `SurviveTheCorporateCulture-8.0.0.apk` and `SurviveTheCorporateCulture.apk` at the project root.
+
+## [2026-12-28 15:01:00 +06:00]
+**Summary:** Committed and pushed `v8.0.0` (`7ef5dbb`) to GitHub `main` and published GitHub Release `v8.0.0` with the signed APK attached.
+**Changes:**
+- Pushed commit `7ef5dbb` (`Release v8.0.0 (versionCode 12): English, Bangla & Banglish localization`) to `origin/main`.
+- Published GitHub Release `v8.0.0` (`https://github.com/pheonixsabit/survive-the-corporate-culture/releases/tag/v8.0.0`) with release notes and `SurviveTheCorporateCulture-8.0.0.apk` attached.
+
+## [2026-12-29 01:27:30 +06:00]
+**Summary:** Realigned the 3-language system so **Banglish (`banglish`)** passes through the exact original `v7.0.0` game version untouched, **English (`en`)** displays clean pure English, and **বাংলা (`bn`)** remains full Bengali script (plus added missing `bn` translations for all 6 `FIVE_PM_TWISTS` scenarios and `sc_level0_interview`).
+**Changes:**
+- Modified `src/i18n/LanguageContext.tsx`: Set default language to `'banglish'` (original game version).
+- Modified `src/i18n/types.ts`: Allowed optional fields in translation overlays so pure-English `en` overrides stay minimal.
+- Modified `src/i18n/ui.ts`: Restored exact original `v7.0.0` UI strings for `banglish` (`ORIGINAL_BANGLISH_UI`), derived `en` with pure-English overrides (`Tea Stall • Tea Break`, removed `telbaji` and `cha & singara at the corner tong`), and kept `bn` untouched.
+- Modified `src/data/overtimeEvents.ts`: Simplified so `banglish` and `en` share the exact original English overtime strings while `bn` uses Bengali.
+- Modified `src/i18n/data/ranksAndTasks.ts`, `endings.ts`, `companiesAndInterviews.ts`, `introEvents.ts`, and `scenarios.ts`: Removed redundant rewritten `banglish` blocks, added clean pure-English `en` overlays (replacing Banglish words/honorifics/sentences while keeping Dhaka locations and `৳` currency), preserved all existing `bn` translations, and added `bn` + `en` translations for all 6 `FIVE_PM_TWISTS` scenarios and `sc_level0_interview`.
+- Modified `src/i18n/localize.ts` & `src/App.tsx`: Flipped pass-through from `'en'` to `'banglish'`, merged `STANDARD_EN_INTRO_NODES` before company-specific `en` overrides, and updated `interviewScenario.title` & `resistedPrefix` checks.
+- Verified `npm.cmd run build` (`tsc && vite build`, bundle shrunk from `642.07 kB` to `605.97 kB`) and `npx.cmd cap sync android` pass with zero errors.
+
+## [2026-12-29 01:52:00 +06:00]
+**Summary:** Bumped version to **v8.1.0** (`versionCode 13`), built the signed Android release APK, and prepared release for GitHub.
+**Changes:**
+- Modified `package.json`, `src/config/appVersion.ts`, `index.html`, `android/app/build.gradle`, and `README.md`: Bumped version from `8.0.0` (`versionCode 12`) to `8.1.0` (`versionCode 13`).
+- Built `android/app/build/outputs/apk/release/app-release.apk` (`com.bdcorp.survive`, `versionCode 13`, `versionName 8.1.0`, `2,869,112 bytes`) using Temurin JDK 21 and Gradle `assembleRelease`.
+- Copied signed APK to `SurviveTheCorporateCulture-8.1.0.apk` and `SurviveTheCorporateCulture.apk` at the project root.

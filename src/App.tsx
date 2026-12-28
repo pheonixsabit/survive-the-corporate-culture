@@ -497,7 +497,7 @@ export function App() {
                 {formatOrdinalCo(companyNumber, lang)} • {localizedCompany.name}
               </div>
               <div style={{ fontSize: '0.78rem', color: '#8D99AE', fontWeight: 600 }}>
-                {lang === 'en' ? interviewScenario.title : t.interview.defaultTitle}
+                {lang === 'bn' ? t.interview.defaultTitle : interviewScenario.title}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.3rem' }}>
                 <span
@@ -630,7 +630,8 @@ export function App() {
                 <div
                   className="font-heading"
                   style={
-                    lastNotice.startsWith('Resisted')
+                    lastNotice.startsWith('Resisted') ||
+                    lastNotice.startsWith(t.engine.resistedPrefix)
                       ? {
                           backgroundColor: '#E6F9F7',
                           border: '1px solid rgba(46, 196, 182, 0.35)',

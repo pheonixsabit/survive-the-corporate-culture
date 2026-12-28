@@ -690,3 +690,21 @@
 2. Stage and commit all v8.0.0 changes (excluding ignored/untracked APK artifacts per `.gitignore` if applicable) and push to `origin`.
 3. Tag `v8.0.0` and publish the GitHub Release with the v8.0.0 release notes and signed APK asset(s).
 4. Verify the pushed commit and published release URL, then update `changelog.md`.
+
+## [2026-12-29 01:21:29 +06:00]
+**Intent:** Make `banglish` map directly to the original v7.0.0 version of the game (English UI + original Dhaka Banglish dialogues/banter untouched), turn `en` into clean pure English, and keep `bn` as full Bengali script (including the 6 `FIVE_PM_TWISTS` scenarios).
+**Planned Approach:**
+1. Update `LanguageContext.tsx` default language to `'banglish'` and relax `src/i18n/types.ts` fields to allow partial pure-English overlays.
+2. Restore exact original UI strings into `UI_STRINGS.banglish`, clean up remaining Banglish words in `UI_STRINGS.en`, and simplify `overtimeEvents.ts` so `banglish` and `en` share the clean original English strings.
+3. Remove redundant `banglish` blocks from `src/i18n/data/*.ts`, replace them with clean pure-English `en` overlays where original text contains Banglish, and add `bn` translations for all 6 `FIVE_PM_TWISTS` scenarios.
+4. Flip pass-through checks in `src/i18n/localize.ts` from `'en'` to `'banglish'` and update `src/App.tsx` accordingly.
+5. Verify with `npm.cmd run build` and `npx.cmd cap sync android`, then append results to `changelog.md`.
+
+## [2026-12-29 01:49:32 +06:00]
+**Intent:** Bump the project to **v8.1.0** (`versionCode 13`), build the signed Android APK, push to `origin/main`, and publish GitHub Release `v8.1.0`.
+**Planned Approach:**
+1. Update version references in `package.json`, `src/config/appVersion.ts`, `index.html`, `android/app/build.gradle`, and `README.md` to `8.1.0` (`versionCode 13`).
+2. Run `npm.cmd run build` and `npx.cmd cap sync android`.
+3. Build signed release APK with Gradle (`assembleRelease`) and copy to `SurviveTheCorporateCulture-8.1.0.apk` and `SurviveTheCorporateCulture.apk`.
+4. Append release entry to `changelog.md`, commit all changes, and push to `origin/main`.
+5. Publish GitHub Release `v8.1.0` with release notes and `SurviveTheCorporateCulture-8.1.0.apk` attached.

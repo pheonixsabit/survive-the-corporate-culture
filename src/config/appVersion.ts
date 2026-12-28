@@ -1,4 +1,4 @@
-export const APP_VERSION = '8.0.0';
+export const APP_VERSION = '8.1.0';
 
 /**
  * GitHub repository slug in "owner/repo" format.

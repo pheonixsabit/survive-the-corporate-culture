@@ -287,8 +287,7 @@ export function formatOrdinalCo(n: number, lang: Language): string {
   return `${ord} Co.`;
 }
 
-export const UI_STRINGS: Record<Language, UiDictionary> = {
-  en: {
+const ORIGINAL_BANGLISH_UI: UiDictionary = {
     common: {
       languageLabel: 'Language',
       close: 'Close',
@@ -716,7 +715,57 @@ export const UI_STRINGS: Record<Language, UiDictionary> = {
       purpleGlow: '✨ A faint purple glow hums around your Position badge...',
       gauntletGleam: '🫰 The Chairman’s Golden Gauntlet gleams... one more tap to snap!',
     },
+};
+
+const PURE_ENGLISH_UI: UiDictionary = {
+  ...ORIGINAL_BANGLISH_UI,
+  dialogue: {
+    ...ORIGINAL_BANGLISH_UI.dialogue,
+    contextHeaders: {
+      ...ORIGINAL_BANGLISH_UI.dialogue.contextHeaders,
+      tong: 'Tea Stall • Tea Break',
+    },
   },
+  tutorial: {
+    ...ORIGINAL_BANGLISH_UI.tutorial,
+    milestones: {
+      ...ORIGINAL_BANGLISH_UI.tutorial.milestones,
+      interview: {
+        ...ORIGINAL_BANGLISH_UI.tutorial.milestones.interview,
+        bullets: [
+          ORIGINAL_BANGLISH_UI.tutorial.milestones.interview.bullets[0],
+          'Some companies quietly hate flattery — read the vibe!',
+          ORIGINAL_BANGLISH_UI.tutorial.milestones.interview.bullets[2],
+        ],
+      },
+    },
+    steps: ORIGINAL_BANGLISH_UI.tutorial.steps.map((step, idx) =>
+      idx === 0
+        ? {
+            ...step,
+            bullets: [
+              step.bullets[0],
+              'Watch out: some companies secretly reject flattery, and ethical dilemma questions can appear randomly.',
+              step.bullets[2],
+              step.bullets[3],
+            ],
+          }
+        : step
+    ),
+  },
+  engine: {
+    ...ORIGINAL_BANGLISH_UI.engine,
+    morningCommutes: ORIGINAL_BANGLISH_UI.engine.morningCommutes.map((msg, idx) =>
+      idx === 1
+        ? 'Clear Dhaka morning! Grabbed a quick tea & snacks at the corner stall before heading up to the floor.'
+        : msg
+    ),
+  },
+};
+
+export const UI_STRINGS: Record<Language, UiDictionary> = {
+  en: PURE_ENGLISH_UI,
+  banglish: ORIGINAL_BANGLISH_UI,
 
   bn: {
     common: {
@@ -1145,436 +1194,6 @@ export const UI_STRINGS: Record<Language, UiDictionary> = {
       resumingTask: (cat) => `আবার শুরু: ${cat}`,
       purpleGlow: '✨ আপনার পদবী ব্যাজের চারপাশে হালকা বেগুনি আভা ঝলকাচ্ছে...',
       gauntletGleam: '🫰 চেয়ারম্যানের গোল্ডেন গন্টলেট চকচক করছে... আর একবার ট্যাপ করলেই স্ন্যাপ!',
-    },
-  },
-
-  banglish: {
-    common: {
-      languageLabel: 'Bhasha',
-      close: 'Bondho',
-      cancel: 'Cancel',
-      continue: 'Chaliye Jao',
-      back: 'Pichone',
-      next: 'Poroborti',
-      skip: 'Skip',
-      gotIt: 'Bujhechi!',
-      reset: 'Reset',
-      max: 'MAX',
-      maxed: 'MAXED',
-      passive: 'PASSIVE',
-      dayPrefix: 'Din',
-      daysSuffix: 'Din',
-      coSuffix: 'Co.',
-      ranksSuffix: 'Ranks',
-      on: 'ON',
-      off: 'OFF',
-    },
-    app: {
-      gameTitle: 'Survive the Corporate Culture',
-      editionLabel: 'Bangladesh Edition',
-      tagline: 'Fire na hoye Dhaka-te Intern theke Chairman porjonto utho.',
-      startCareer: 'Career Shuru Koro',
-      updateRequiredToPlay: 'Khelte Update Lagbe',
-      collection: 'Collection',
-      audioOn: 'Audio On',
-      audioOff: 'Audio Off',
-      resetProgress: 'Reset Progress',
-      tutorial: 'Tutorial',
-      replayIntro: 'Intro Dekho',
-      bgmPrefix: '♪ BGM',
-    },
-    intro: {
-      skipArrow: 'Skip →',
-      slides: [
-        {
-          badge: '01 / 04 • DHAKA 8:45 AM',
-          title: 'Dhaka Shokal 8:45 AM',
-          subtitle: 'Dhaka-r corporate grind-e shagotom...',
-        },
-        {
-          badge: '02 / 04 • 6 SECTORS',
-          title: '6 Sector-e 30-ta Office',
-          subtitle: 'Rare Heaven team theke toxic Hell tower porjonto.',
-        },
-        {
-          badge: '03 / 04 • OFFICE RUSH',
-          title: '6 PM-er Agei Kaaj Shesh',
-          subtitle: 'Health, Politics, Boss Favor samle 18-ta rank par hou.',
-        },
-        {
-          badge: '04 / 04 • BANGLADESH EDITION',
-          title: 'Survive the Corporate Culture',
-          subtitle: 'Bangladeshi corporate industry-te tike thako — Intern to Chairman!',
-        },
-      ],
-    },
-    hud: {
-      newDay: 'Notun Din',
-      day1Intro: 'Day 1 Intro',
-      position: 'Podobi',
-      health: 'Health',
-      exp: 'Exp',
-      promotion: 'Promotion',
-      chairmanCrown: '👑 Chairman',
-      otTooltip: 'Time-valuing company: sadharonoto 6:00 PM sharp chhuti, emergency-te paid OT',
-      unmuteSound: 'Sound On Koro',
-      muteSound: 'Sound Off Koro',
-      quickDeskWork: 'Quick Desk Kaaj',
-      xpFullTooltip: 'XP Full! Promotion try korte tap koro!',
-      tutorialGuide: 'Tutorial & Guide',
-      openConversation: 'Kotha Khulo',
-      noActiveConversation: 'Kono active kotha nei',
-      backToTitle: 'Title-e Firo',
-      switchBgm: (i, count, name) => `BGM Bodlao (${i}/${count}: ${name})`,
-    },
-    dock: {
-      ariaLabel: 'Office Actions',
-      challenge: 'Challenge',
-      skill: 'Skill',
-      collection: 'Diary',
-      partTimeJob: 'Part-time',
-    },
-    interview: {
-      levelTitle: 'Level 0: Job Interview',
-      target: 'Target:',
-      heavenBadge: 'HEAVEN CULTURE — Supportive Team!',
-      hellBadge: 'HELL CULTURE — Toxic Nightmare!',
-      defaultTitle: 'Dhaka Job Interview',
-    },
-    newDay: {
-      pillPrefix: 'NOTUN DIN • DIN',
-      pastFailures: (count) => `Ei company-te ager fail: ${count}×`,
-      clockIn: 'Office-e Dhuko (9:00 AM)',
-    },
-    dialogue: {
-      tapToSkip: 'Skip korte tap koro',
-      chooseResponse: 'Tomar uttor beche nao',
-      closeAria: 'Kotha bondho koro',
-      day1Banner: 'DAY 1 • DEPT PORICHITI',
-      leavingTimeBanner: (time) => `${time} • CHHUTIR SHOMOYER TWIST!`,
-      contextHeaders: {
-        whatsapp: 'WhatsApp • Office Group',
-        office: '#office-floor • Gulshan HQ',
-        meeting: '#boardroom • Mandatory Sync',
-        tong: 'Tong-er Dokan • Cha Break',
-        commute: 'Dhaka Traffic • Biometric Rush',
-      },
-    },
-    tasksModal: {
-      title: 'Daily Desk Task List',
-      subtitle: (done) => `Kaaj Shesh: ${done} • Senior event random-e ashe`,
-      closeAria: 'Task list bondho koro',
-    },
-    skillModal: {
-      title: 'Promotion Factors & Skill',
-      closeAria: 'Skill modal bondho koro',
-      maxRank: 'Max Rank',
-      promotionChance: (pct) => `Promotion Chance: ${pct}%`,
-      breakdown: (luck, diary, stat) =>
-        `Base: 0% + Promotion Luck (+${luck}%) + Office Diary (+${diary}%) + Politics & Boss Favor (+${stat}%).`,
-      walletUpgrades: 'Wallet Upgrades',
-      carryForwardNote: 'Wallet ar upgrades porer company-teo theke jay',
-      workSpeedTitle: (speed) => `Kaajer Speed (${speed} / 10 pts/sec)`,
-      workSpeedMax: 'Max speed hoye geche!',
-      workSpeedDesc: 'Light/Medium/Heavy kaaj druto shesh koro',
-      workSpeedBtn: (cost) => `UPGRADE +1 pt/s (৳${cost})`,
-      taskQueueTitle: (size) => `Task Queue (${size} / 15 slots)`,
-      taskQueueMax: 'Max task queue full!',
-      taskQueueDesc: (len, max) => `Notun kaaj age chole (${len}/${max})`,
-      taskQueueBtn: (cost) => `+1 Slot (৳${cost})`,
-      regenTitle: (lv) => `Auto Health Regen (Lv.${lv})`,
-      regenDesc: (perTick) => `+${perTick} HP / 4s`,
-      luckTitle: (lv) => `Promotion Luck (Lv.${lv})`,
-      luckDesc: (bonus) => `+${bonus}% (Base 0%)`,
-      luckBtn: (cost) => `+5% (৳${cost})`,
-      diaryRowTitle: (u, tot, bonus) => `Office Diary: ${u}/${tot} (+${bonus}% Promo)`,
-      diaryRowDesc: 'Protiti unlocked ending-e +2% promotion chance',
-      sanityLabel: 'Sanity (Health)',
-      politicsLabel: 'Office Politics',
-      bossFavorLabel: 'Boss Favor',
-      attemptPromotion: (pct) => `Promotion Try Koro (${pct}%)`,
-      autoShow: (enabled) => `Auto-Tips: ${enabled ? 'ON' : 'OFF'}`,
-    },
-    promotion: {
-      crownedChairman: '👑 Chairman Hoye Gecho!',
-      appraisalPassed: 'Appraisal Pass!',
-      beatLadder: 'Corporate Ladder Joy Korecho!',
-      youArePromoted: 'Tomar Promotion Hoyeche!',
-      salaryLabel: (s) => `Salary: ৳${s}/mash`,
-      promoBonusLabel: (b) => `Promotion Bonus: +৳${b}`,
-      newCareer: 'Notun Career',
-      appraisalFailed: 'Appraisal Fail',
-      notPromoted: 'Promotion Hoyni',
-      betterLuck: 'Porer appraisal-e bhalo hobe.',
-      firedStamp: 'FIRED!',
-      defaultFiredReason: 'HR tomar biometric card off kore diyeche.',
-    },
-    resetModal: {
-      dangerZone: 'Danger Zone',
-      title: 'Shob Progress Reset Korbe?',
-      bodyIntro: 'Eita tomar device-er local save permanently muche felbe:',
-      bulletWallet: 'Wallet balance ar Skill upgrades',
-      bulletCareer: 'Bortoman rank, din ar company history',
-      bulletDiary: (u, tot) => `Office Diary (${u}/${tot}) ar Resistance Log`,
-      confirmBtn: 'Shob Reset Koro',
-    },
-    endingModal: {
-      endingOf: (n, tot) => `Ending #${n} / ${tot}`,
-      easterEgg: 'EASTER EGG',
-      firedStamp: 'FIRED',
-      resignedStamp: 'RESIGNED',
-      realWorldNote: 'Bastob Kotha',
-      cosmicNote: 'Cosmic Survival Note',
-      survivalTip: 'Corporate Survival Tip',
-      survivedLabel: 'TIKE CHILE',
-      finalRankLabel: 'SHESH RANK',
-      walletLabel: 'WALLET',
-      carriesForward: 'Poreo thakbe',
-      resistanceHit: (count) => `Resistance Log • Hit #${count}`,
-      nextResistance: (pct, isMax, delta) =>
-        `Next Resistance: ${pct}%${isMax ? ' MAX' : delta > 0 ? ` (+${delta}%)` : ''}`,
-      playAgain: 'Abar Khelo',
-      officeDiaryBtn: (u, tot) => `Office Diary (${u}/${tot})`,
-      titleBtn: 'Home',
-    },
-    almanac: {
-      title: 'Office Diary',
-      progressSub: (u, tot, bonus) => `${u}/${tot} (+${bonus}% promo)`,
-      collectionProgress: 'Collection Progress',
-      resistanceInfo: 'Resistance Log: Eki karone bar bar fire hole 0% → 99% resistance hoy (+10%/hit)',
-      filterAll: (tot) => `Shob (${tot})`,
-      filterUnlocked: (c) => `Unlocked (${c})`,
-      filterLocked: (c) => `Locked (${c})`,
-      filterEaster: (c) => `Easter Eggs (${c})`,
-      emptyFilter: 'Ei filter-e ekhono kono ending nei. Khelte thako!',
-      lockedBadge: 'LOCKED',
-      facedPrefix: 'Faced:',
-      facePrefix: 'Face:',
-      resistanceLabel: (pct, isMax) => `Resistance: ${pct}%${isMax ? ' (MAX)' : ''}`,
-      resistanceShort: (pct) => `${pct}% Resistance`,
-      notePrefix: 'Note',
-      tipPrefix: 'Tip',
-      hiddenEasterText: 'Secret Easter Egg ekhono khuje paoa jayni.',
-      hiddenRegularText: 'Dhaka HQ-r lukano corporate porinoti ekhono baki.',
-    },
-    tutorial: {
-      skipClose: 'Skip / Bondho',
-      autoTipsOn: 'Auto-Tips: ON',
-      autoTipsOff: 'Auto-Tips: OFF',
-      fullGuide: 'Full Guide',
-      demoCollected: '+10 XP Peye Gecho!',
-      demoTryTap: 'Alert-e tap kore dekho:',
-      demoAvoided: 'Darun! Bomb theke beche gecho.',
-      demoTapBubble: 'Holud (!) bubble-e tap koro',
-      demoReset: 'Reset Demo',
-      demoTapMe: '! Tap Koro',
-      milestones: {
-        interview: {
-          badge: 'Quick Tip • Interview',
-          title: 'Level 0: 2-ta Proshne Pass',
-          summary: 'Dhaka interview — smart uttor diye offer letter nao.',
-          bullets: [
-            'Proti interview-te 2-ta random proshno. Dutoi thik hole chakri confirm.',
-            'Kichu company telbaji pochondo kore na — vibe bujhe uttor dao!',
-            'Ekta fail korle Office Diary #26 unlock hobe.',
-          ],
-        },
-        intern_basics: {
-          badge: 'Quick Tip • Intern Basics',
-          title: 'Tomar Prothom Shift',
-          summary: 'Intern hishebe tike thakar main niyom:',
-          bullets: [
-            'Senior desk-e holud (!) ba lal (!!) bubble-e tap kore kaaj nao.',
-            'Bomb hoye fatar agei kaaj shesh koro (noile auto-fired!).',
-            'Health bar kheyal rakho ar 6:00 PM-er age submit koro.',
-          ],
-        },
-        first_promotion: {
-          badge: 'Notun Rank • Appraisals',
-          title: 'Promotion Kibhabe Kaj Kore',
-          summary: 'Tumi upore uthecho! Porer appraisal-er niyom:',
-          bullets: [
-            'Base promotion chance 0%. Luck, Politics, Boss Favor ar Diary (+2% each) diye barao.',
-            'Proti promotion-e notun salary-r 50% bonus pabe.',
-            'Tana 3 bar fail korle 4th bar-e fire hoye jabe.',
-          ],
-        },
-        am_leadership: {
-          badge: 'Notun Rank • Assistant Manager',
-          title: 'Ghumonto Junior-der Jagao (Zzz)',
-          summary: 'Leadership unlock hoyeche! Ekhon junior-der dekhbhal korbe.',
-          bullets: [
-            'Full-time, Contract ar Intern desk-e "z z Z" bubble kheyal rakho.',
-            'Ghumonto junior-der tap kore jagale free +10 XP ar +2 Politics pabe!',
-          ],
-        },
-        manager_leadership: {
-          badge: 'Notun Rank • Manager',
-          title: 'Assistant Manager Samlano',
-          summary: 'Boro rank, boro desk: tomar nojor ekhon uporer row-te.',
-          bullets: [
-            'Ekhon Assistant Manager-der "z z Z" bubble dekhe jagao.',
-            'Uporer senior-der kaaje besi taka (৳1,000 middle, ৳2,000 top).',
-          ],
-        },
-        exec_row: {
-          badge: 'Notun Rank • Executive Row',
-          title: 'Top Floor-e Shagotom',
-          summary: 'Ekhon shudhu top leadership tomar upore ache.',
-          bullets: [
-            'VP/DMD/MD kaaj kom ashe kintu protita ৳2,000 dey.',
-            'Health ar Politics thik rakho — Chairman khub kachei!',
-          ],
-        },
-      },
-      steps: [
-        {
-          badge: 'Step 1 of 7 • Chakri Paoa',
-          title: 'Shagotom & Level 0 Interview',
-          summary:
-            'Bangladeshi corporate industry-te tike thako! Protiti career shuru hoy interview table-e — 2-ta random proshner shothik uttor dao.',
-          bullets: [
-            'Proshno gulo random-e ashe — kono duto interview ek noy.',
-            'Shabdhan: kichu company telbaji ghrena kore, ar ethical dilemma-o ashte pare.',
-            'Dutoi pass korle Intern (ba ager rank theke 3 dhap niche) join korbe.',
-            'Fail korle Office Diary #26 ("Interview Not Passed") unlock hobe!',
-          ],
-        },
-        {
-          badge: 'Step 2 of 7 • Office Hierarchy',
-          title: 'Office Layout & Task Rewards',
-          summary:
-            'Office-e 3 row desk ache. Uporer row besi BDT dey, ar task difficulty & XP random!',
-          bullets: [
-            'Bottom Row (Intern..AM): fixed ৳500.',
-            'Middle Row (Manager..GM): fixed ৳1,000.',
-            'Top Row (VP, DMD, MD): fixed ৳2,000.',
-            'Difficulty: Light (10 pts, 2 XP), Medium (25 pts, 5 XP), Heavy (50 pts, 10 XP).',
-            'Notun kaaj desk-er shurute ashe (shurute max 5 hold).',
-          ],
-        },
-        {
-          badge: 'Step 3 of 7 • Interactive Demo',
-          title: '4-State Overhead Alerts',
-          summary:
-            'Senior desk-er upore bubble dekho. Bomb hoye fatar agei tap koro!',
-          bullets: [
-            'Holud (!) -> Notun kaaj. Tap kore XP nao ba scenario khulo.',
-            'Lal (!!) -> Urgent! Shomoy shesh howar agei shesh koro.',
-            'Bomb -> Neglect of Duty! Fatlei fired (Office Diary #29).',
-          ],
-        },
-        {
-          badge: 'Step 4 of 7 • Leadership',
-          title: 'Ghumonto Junior-der (Zzz) Jagano',
-          summary:
-            'Rank barle junior-ra desk-e ghumiye porbe ar "z z Z" bubble bhasbe.',
-          bullets: [
-            'Assistant Manager hole Zzz management unlock hoy.',
-            'Manager+ hole Assistant Manager-der jagate hobe.',
-            'Tap kore jagale free +10 XP ar +2 Politics pabe!',
-          ],
-        },
-        {
-          badge: 'Step 5 of 7 • Appraisals',
-          title: 'Exp Bar, Cutscenes & Firing Rules',
-          summary:
-            'Exp bar full hole HUD-er glowing Promotion pill-e tap kore Appraisal dao!',
-          bullets: [
-            'Cutscene: 3x yellow flash -> blackout -> Promoted, Not Promoted, ba Fired.',
-            'Proti promotion-e notun salary-r 50% cash bonus!',
-            'Intern obosthay prothom promotion fail korlei Fired (Diary #28).',
-            'Tana 3 bar fail korar por 4th bar-e Fired (Diary #27).',
-            'Fired hole ager rank theke 3 dhap niche abar interview dite parbe.',
-          ],
-        },
-        {
-          badge: 'Step 6 of 7 • Strategy',
-          title: 'Promotion Chance Barano (Shuru 0%)',
-          summary:
-            'Proti notun career 0% base chance diye shuru hoy. Bonus jomiye appraisal pass koro!',
-          bullets: [
-            'Skill Upgrades: Work Speed, Task Queue, Promotion Luck (+5%) ar Auto Health Regen kino.',
-            'Stats: Politics ar Boss Favor barale extra % bonus pabe.',
-            'Diary: Proti unlocked Ending +2% dey permanently (33-ta = +66% max!).',
-            'Resistance Log: Eki karone bar bar fire hole 99% porjonto resistance toiri hoy!',
-          ],
-        },
-        {
-          badge: 'Step 7 of 7 • Controls & Saving',
-          title: 'Bottom Dock & Local Save',
-          summary:
-            'Nicher 4-ta button diye office chalao — tomar shob progress device-e auto save hoy.',
-          bullets: [
-            'Challenge: Quick daily desk tasks (5 XP each) & random events.',
-            'Skill: Promotion %, Wallet upgrades, Bhasha change ar tutorial settings.',
-            'Diary: Shob 33-ta ending (3-ta secret Easter Egg shoho!) ar Resistance Log.',
-            'Part-time: Heavy Health (-24) khoroch kore extra taka, dhora porar risk ache (Diary #30!).',
-            'Local Save: Shob data offline-e device-ei save thake.',
-          ],
-        },
-      ],
-    },
-    updateModal: {
-      requiredBadge: 'Update Dorkar • N-1 Policy',
-      optionalBadge: 'Notun Version Esheche',
-      requiredTitle: 'Khelte Update Koro',
-      optionalTitle: (ver) => `v${ver}-e Update Korbe?`,
-      requiredBody: (cur, lat) =>
-        `Tomar version (v${cur}) latest release (v${lat}) theke ek-er besi purono. Khela chaliye jete update install koro.`,
-      optionalBody: (cur, lat) =>
-        `GitHub-e version v${lat} esheche. Ekhoni update korte paro ba v${cur}-e khelte paro.`,
-      installedLabel: 'INSTALLED',
-      latestLabel: 'LATEST',
-      preserveNote:
-        'Ager app-er upor install korle tomar Wallet, Skill upgrades, Office Diary ar Resistance Log thik thakbe.',
-      downloadBtn: (ver) => `Update Download (v${ver})`,
-      checking: 'Check hochhe...',
-      checkAgain: 'Abar Check Koro',
-      later: 'Pore',
-      skipVer: (ver) => `Skip v${ver}`,
-    },
-    sectors: {
-      Government: 'Sorkari',
-      Bank: 'Bank',
-      NBFI: 'NBFI',
-      Software: 'Software',
-      Vendor: 'Vendor',
-      Conglomerate: 'Conglomerate',
-    },
-    engine: {
-      repeatCompanyWithFails: (fails) => `Abar ei company-te! (Age ${fails}× fail korecho)`,
-      repeatCompany: 'Abar ei company-te!',
-      morningCommutes: [
-        'Bijay Sarani signal-e 45 min atke chile, kintu Pathao niye thik 9:00 AM-e biometric punch korecho!',
-        'Darun shokal Dhaka-y! Floor-e othar age tong theke cha ar singara kheye nile.',
-        'Hothat brishtite rastay pani — rickshaw bhara double, juta bhija, kintu attendance safe!',
-        'Farmgate flyover 5 km/h-e cholche. HR dekhar agei konomote biometric punch korle.',
-        'Metro Rail-e prochondo bhir, tobu 2 min hate niye lift-e pouchale. Fresh start!',
-        'Shokaler bhari brishti ar jolaboddhota! Chata ulte geche, tobu kaajer jonno ready.',
-      ],
-      taskCategories: {
-        light: 'Light Kaaj',
-        medium: 'Medium Kaaj',
-        heavy: 'Heavy Kaaj',
-      },
-      resistedPrefix: 'Resisted',
-      survivedFiring: (chance) => `${chance}% Resistance-e fire howa theke beche gecho!`,
-      resistedBurnout: (chance) => `${chance}% Resistance-e Burnout samle nile!`,
-      notPromotedNotice: (fails) => `PROMOTION HOYNI (${fails}/3)! XP barate thako.`,
-      wokeJunior: 'Ghumonto junior-ke jagiye dile! (+10 XP, +2 Politics)',
-      upgradedLuck: (pct) => `Promotion Luck +${pct}%-e upgrade hoyeche!`,
-      upgradedSpeed: (speed) => `Work Speed ${speed} pts/sec-e upgrade hoyeche!`,
-      upgradedQueue: (size) => `Max Task Queue ${size}-ta kaaje upgrade hoyeche!`,
-      upgradedRegen: (perTick) => `Auto Health Regen +${perTick} HP / 4s-e upgrade hoyeche!`,
-      progressReset: 'Shob progress reset hoyeche!',
-      clockedIn: (day) => `9:00 AM-e office-e dhukle — Din ${day}!`,
-      acceptedTask: (cat, by, money) => `${by} theke ${cat} nile (+৳${money})`,
-      queuedTask: (len, max, cat, by, money) =>
-        `Notun priority kaaj (${len}/${max}): ${by} theke ${cat} (+৳${money})`,
-      resumingTask: (cat) => `Abar shuru: ${cat}`,
-      purpleGlow: '✨ Tomar Podobi badge-er charpashe halka beguni alo jolche...',
-      gauntletGleam: '🫰 Chairman-er Golden Gauntlet chokchok korche... ar ek tap korlei snap!',
     },
   },
 };

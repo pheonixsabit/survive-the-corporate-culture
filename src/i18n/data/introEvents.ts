@@ -15,7 +15,7 @@ export interface Day1IntroTranslation {
 }
 
 export const DAY1_INTRO_TRANSLATIONS: Record<
-  'bn' | 'banglish',
+  'bn' | 'en',
   Record<string, Day1IntroTranslation>
 > = {
   bn: {
@@ -584,93 +584,93 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       },
     },
   },
-  banglish: {
+  en: {
     d1_intro_01: {
       title: 'Biometric Thumbprint Scanner Rejection',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.name} (${c.location})-e welcome! Day 1-er prothom pera: ${c.department}-er dorjay amader biometric machine tomar ghamano angul tinbar reject korse. Security guard takaye ache.`,
+        `Welcome to ${c.name} (${c.location})! First Day 1 hurdle: our biometric machine rejected your sweaty thumb three times at the ${c.department} door. The security guard is watching.`,
       choices: {
         wipe_thumb: {
-          label: '“Tissue diye angul muchhe duita index finger register kori, Apa!”',
-          replyText: 'Eibar beep korse Apa! 8:59 AM punch confirmed!',
+          label: '“Wipe my thumb on a tissue and register both index fingers, Ms. Nusrat!”',
+          replyText: 'It finally beeped, Ms. Nusrat! 8:59 AM punch confirmed!',
         },
         joke_scanner: {
-          label: '“Scanner-er ektu cha lagbe mone hoy, Apa!”',
-          replyText: 'Haha, Rafiq Mama-ke diye ekhoni clean korai nibo.',
+          label: '“Looks like the scanner needs a cup of tea, Ms. Nusrat!”',
+          replyText: 'Haha, I’ll have Rafiq wipe it clean right away.',
         },
         sigh_queue: {
-          label: '“9:01 AM punch line-e chupchap darai shash ni.”',
-          replyText: 'Shanti moto line-e darai register korlam.',
+          label: '“Stand quietly in the 9:01 AM punch line and breathe.”',
+          replyText: 'Stood patiently in line and got registered.',
         },
       },
     },
     d1_intro_02: {
-      title: 'Sir vs Bhaiya Hierarchy Guide',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Sir vs. Senior Hierarchy Guide',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `Ei shono, ${c.name}-er ${c.department}-e welcome! Mukh kholar age quick survival tip: tomar dui grade upor-er sobai "Sir" ba "Apa"—management-er shamne bhuleo "Bhaiya" bolba na.`,
+        `Psst, welcome to ${c.department} at ${c.name}! Quick survival lesson before you open your mouth: anyone two grades above you is "Sir" or "Ma'am"—never address them casually in front of management.`,
       choices: {
         memorize_chart: {
-          label: '“Noted Bhaiya! Ekhoni Sir/Apa chart mukhosto kortesi!”',
-          replyText: 'Ekdom clear Bhaiya—kono shombodhoner risk nibo na!',
+          label: '“Noted! Memorizing the hierarchy chart right now!”',
+          replyText: 'Crystal clear—zero risk of using the wrong title!',
         },
         ask_boss_pref: {
-          label: '“Email-e Kamrul Sir-ke ‘Boss’ dakbo naki ‘Sir’?”',
-          replyText: 'Always "Dear Sir", bujhe gesi!',
+          label: '“Should I call Kamrul Sir ‘Boss’ or ‘Sir’ in emails?”',
+          replyText: 'Always "Dear Sir"—got it!',
         },
       },
     },
     d1_intro_03: {
-      title: '6-ta Official WhatsApp Group-e Add',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Added to 6 Official WhatsApp Groups',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `Ping! Tomake matro ${c.name}-er 6-ta WhatsApp group-e add kora hoilo: "${c.department} Ops", "${c.sector} War Room", "Morning Punch Check", "Urgent-ASAP", "Birthday Chanda", ar "Tong Sync".`,
+        `Ping! You just got added to 6 WhatsApp groups for ${c.name}: "${c.department} Ops", "${c.sector} War Room", "Morning Punch Check", "Urgent-ASAP", "Birthday Pool", and "Tea Break Sync".`,
       choices: {
         thumbs_up_all: {
-          label: '“6-ta group-ei 👍 diye War Room chat pin kore rakho!”',
-          replyText: 'Joined & noted in all 6 groups, Bhaiya!',
+          label: '“Send 👍 in all 6 groups and pin the War Room chat!”',
+          replyText: 'Joined and noted in all 6 groups!',
         },
         mute_tong: {
-          label: '“Ops ar War Room pin kore Birthday ar Tong 8 ghontar jonno mute koro.”',
-          replyText: 'Important gulo pin kore rakhlam, shanti!',
+          label: '“Pin Ops & War Room, quietly mute Birthday & Tea Break for 8 hours.”',
+          replyText: 'Pinned the important ones—peace at last!',
         },
       },
     },
     d1_intro_04: {
-      title: 'Rafiq Mama-r Prothom Doodh Cha Diplomacy',
-      speakerName: 'Rafiq Mama',
+      title: 'Rafiq’s First Milk Tea Diplomacy',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Assalamu Alaikum mama! ${c.name}-er ${c.department} floor-e welcome! Ami Rafiq. Ei office-er sob secret intel amar kachhei thake—ajke doodh cha naki lal cha khaben?`,
+        `Good morning! Welcome to ${c.name}'s ${c.department} floor! I'm Rafiq. I hold all the secret intel in this office—would you like milk tea or black tea today?`,
       choices: {
         doodh_cha: {
-          label: '“Ek cup kadak doodh cha, Mama! Apnar number save korlam.”',
-          replyText: 'Mama, apni toh amar Day 1 ally!',
+          label: '“One strong cup of milk tea, Rafiq! Saving your number right now.”',
+          replyText: 'Rafiq, you’re officially my Day 1 ally!',
         },
         lal_cha: {
-          label: '“Lebu diye lal cha, Mama—boss-er mood kemon janaben kintu!”',
-          replyText: 'Fresh lal cha ar floor-er khobor duitai lagbe Mama!',
+          label: '“Black tea with lemon, Rafiq—and keep me posted on the boss’s mood!”',
+          replyText: 'Fresh black tea and floor updates—I need both!',
         },
       },
     },
     d1_intro_05: {
-      title: 'IT-r Celeron Laptop Handover',
-      speakerName: 'Nusrat Apa',
+      title: 'IT Celeron Laptop Handover',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `IT matro ${c.department}-er jonno tomar ${c.name} workstation diye gese: 2017 saler 4GB RAM laptop, tinta keycap nai, ar charger-e kalo scotch tape pechano.`,
+        `IT just dropped off your ${c.name} workstation for ${c.department}: a 2017 laptop with 4GB RAM, three missing keycaps, and a charger wrapped in black electrical tape.`,
       choices: {
         smile_accept: {
-          label: '“Thank you Apa! Asol craftsman hardware-er dosh dey na!”',
-          replyText: '4GB RAM-ei 40-tab Excel chalabo Apa!',
+          label: '“Thank you, Ms. Nusrat! A true craftsman never blames the hardware!”',
+          replyText: 'I’ll run 40 Excel tabs on this 4GB RAM if I have to!',
         },
         ask_it_ram: {
-          label: '“Asset form sign kore IT-ke aste kore ekta extra mouse chao.”',
-          replyText: 'Asset sign kore disi, ekta spare mouse arrange hoye gese!',
+          label: '“Sign the asset form & politely whisper to IT for an extra mouse.”',
+          replyText: 'Asset form signed, and IT arranged a spare mouse!',
         },
       },
     },
@@ -679,244 +679,244 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `${c.name}-e tomar notun ${c.department} desk thik 16°C central AC vent-er niche. Baire ${c.location}-e 36°C gorom; bhetore mone hoy cold storage.`,
+        `Your new ${c.department} desk at ${c.name} sits directly under the 16°C central AC vent. Outside ${c.location} it is 36°C; inside feels like a frozen cold storage.`,
       choices: {
         embrace_ac: {
-          label: '“Thanda-ta darun Sir! Matha thanda rekhe Excel kora jay!”',
-          replyText: 'Ekdom European office feel dichhe Sir!',
+          label: '“Love the chill, Sir! Keeps my spreadsheets crisp!”',
+          replyText: 'Feels just like a European office, Sir!',
         },
         ask_blazer_rule: {
-          label: '“AC theke bachte chair-er pechone ekta formal blazer rekhe di.”',
-          replyText: 'Formal blazer thakle thanda-o lagbe na, dress code-o safe!',
+          label: '“Keep a formal blazer on my chair back for AC survival.”',
+          replyText: 'A formal blazer keeps me warm and dress-code compliant!',
         },
       },
     },
     d1_intro_07: {
-      title: 'Mandatory Morning Huddle Self-Intro',
+      title: 'Mandatory Morning Huddle Self-Introduction',
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `Attention ${c.department}! ${c.name}-e kaaj shurur age amader notun joiner 14 jon colleague-er shamne 30 second-er "high-energy" intro ar ekta fun fact bolbe.`,
+        `Attention ${c.department}! Before we start at ${c.name}, our new joiner will give a 30-second "high-energy" intro plus one fun fact in front of all 14 teammates.`,
       choices: {
         fun_fact_excel: {
-          label: '“Hi team! Fun fact: Ami shopneo VLOOKUP dekhi ar deadline bhalobashi!”',
-          replyText: 'Sobai clap dichhe—solid first impression!',
+          label: '“Hi team! Fun fact: I dream in VLOOKUP & love deadlines!”',
+          replyText: 'Everyone is clapping—solid first impression!',
         },
         fun_fact_cricket: {
-          label: '“Sobai theke shikte chai—ar tong-e cricket addar jonno always ready!”',
-          replyText: 'Team-er mukhe hashi fute gese!',
+          label: '“Excited to learn from you all—and always down for tea-stall cricket talk!”',
+          replyText: 'That put a smile on the whole team’s faces!',
         },
         short_polite: {
-          label: '“Crisp kore bole mishti heshe 15 second-e boshe poro.”',
+          label: '“Keep it crisp, smile warmly, and sit down in 15 seconds.”',
           replyText: 'Short & sweet, zero awkwardness!',
         },
       },
     },
     d1_intro_08: {
       title: 'Blurry ID Lanyard Photo',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `Ei nao tomar official ${c.name} lanyard! Chobi-ta 2009-er webcam mugshot-er moto hoise, ar ${c.location} HQ-r bhetore sobsomoy golay jhulano mandatory.`,
+        `Here is your official ${c.name} lanyard! Your photo looks like a 2009 webcam mugshot, and HR requires it visible around your neck everywhere inside ${c.location} HQ.`,
       choices: {
         wear_proud: {
-          label: '“Proud-ly pore felo—lanyard badge energy unlocked, Apa!”',
-          replyText: 'ID card golay jhulaye official hoye gelam Apa!',
+          label: '“Wear it proudly—lanyard badge energy unlocked, Ms. Nusrat!”',
+          replyText: 'ID card around my neck—officially one of the team!',
         },
         crop_smirk: {
-          label: '“Colleague-der sathe heshe bol: ‘Passport photo-r sathe at least milse!’”',
-          replyText: 'Sobai nije-nijeder ID photo dekhiye hashchhe!',
+          label: '“Laugh it off with colleagues: ‘At least it matches my passport photo!’”',
+          replyText: 'Everyone is comparing their own ID photos and laughing!',
         },
       },
     },
     d1_intro_09: {
-      title: 'Keyboard-er Niche Mysterious Sticky Note',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Mysterious Sticky Note Under Keyboard',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `${c.name}-er ${c.department} desk muchhar somoy keyboard-er niche ekta holud sticky note pele: "Master Sheet-er column Z kokhono touch korba na. Keno, kauke jiggesh korba na."`,
+        `While wiping your ${c.department} desk at ${c.name}, you find a yellow sticky note taped under the keyboard: "NEVER touch column Z in the Master Sheet. Ask nobody why."`,
       choices: {
         heeed_warning: {
-          label: '“Note-ta pocket-e rekhe shapoth nao kokhono column Z edit korba na.”',
-          replyText: 'Previous person-er warning maantei hobe Bhaiya!',
+          label: '“Pocket the note & swear an oath never to edit column Z.”',
+          replyText: 'Definitely obeying the previous employee’s warning!',
         },
         ask_sajid_hint: {
-          label: '“Sajid Bhaiya-ke casually dekhao ar jiggesh koro sheet-ta ke maintain korto.”',
-          replyText: 'Sajid Bhaiya aste bollo: "Good catch, ami pore explain korbo."',
+          label: '“Show Sajid casually & ask who maintained this sheet.”',
+          replyText: 'Sajid whispered: "Good catch, I’ll explain later."',
         },
       },
     },
     d1_intro_10: {
       title: 'Office Wi-Fi Password & Blocked Sites',
-      speakerName: 'Sajid Bhaiya',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `${c.name}-e welcome! IT matro tomake ${c.department} Wi-Fi password dilo ("${c.sector}@2026#NoYoutube"). Office LAN-e YouTube, Spotify ar job portal blocked.`,
+        `Welcome to ${c.name}! IT just gave you the ${c.department} Wi-Fi password ("${c.sector}@2026#NoYoutube"). YouTube, Spotify, and job portals are blocked on office LAN.`,
       choices: {
         focus_mode: {
-          label: '“Office-er spreadsheet eto thrilling hole YouTube lagbe keno!”',
-          replyText: 'Pure focus mode on office Wi-Fi, Bhaiya!',
+          label: '“Who needs YouTube when office spreadsheets are this thrilling!”',
+          replyText: 'Pure focus mode on office Wi-Fi!',
         },
         use_mobile_data: {
-          label: '“Just Spotify-er jonno chupchap mobile data standby rakho.”',
+          label: '“Quietly keep mobile data on standby just for Spotify.”',
           replyText: 'Lo-fi beats on headphones + mobile data = peace!',
         },
       },
     },
     d1_intro_11: {
-      title: 'New Joiner 10:30 AM Singara Treat Tradition',
-      speakerName: 'Rafiq Mama',
+      title: 'New Joiner 10:30 AM Snack Treat Tradition',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Mama, ${c.name}-er ${c.department} team bole new joiner ashle naki Day 1-e singara-samucha treat dey! 6 jon colleague desk theke takaye achhe.`,
+        `Hey, the ${c.department} team at ${c.name} says every new joiner brings hot samosas and snacks on Day 1! Six colleagues are peeking over from their desks.`,
       choices: {
         buy_singara_treat: {
-          label: '“Puro row-ke ৳150-er gorom singara ar cha khaoao!”',
+          label: '“Treat the whole row to ৳150 hot samosas & tea!”',
           hint: 'Wallet -150, Politics +10',
-          replyText: 'Ei nen Mama ৳150, sobaike gorom singara den!',
+          replyText: 'Here’s ৳150, Rafiq—bring hot samosas for everyone!',
         },
         promise_first_salary: {
-          label: '“Heshe first salary-r din mega biryani treat-er promise koro!”',
-          replyText: 'First salary-tei boro treat hobe, promise!',
+          label: '“Laugh & promise a mega biryani treat on first salary day!”',
+          replyText: 'Big treat coming on first payday, I promise!',
         },
         share_biscuits: {
-          label: '“Bag theke ek packet Olympic biscuit ber kore share koro.”',
-          replyText: 'Cha-er sathe biscuit share korlei mood fresh!',
+          label: '“Bring out a pack of Olympic biscuits from your bag instead.”',
+          replyText: 'Sharing biscuits over tea lifted everyone’s mood!',
         },
       },
     },
     d1_intro_12: {
       title: 'HR Email Signature Calibri Police',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.name} theke kono email pathanor age tomar ${c.department} signature strictly Calibri 11pt navy blue ar amader ${c.sector} slogan diye set korba. Kamrul Sir dur thekei Arial dhore felen!`,
+        `Before sending any email from ${c.name}, set your ${c.department} signature strictly to Calibri 11pt navy blue with our ${c.sector} slogan. Kamrul Sir spots Arial from across the floor!`,
       choices: {
         exact_calibri: {
-          label: '“Exact template copy-paste kore nijeke test email pathao, Apa!”',
-          replyText: 'Pixel-perfect Calibri 11pt signature set kore disi Apa!',
+          label: '“Copy-paste the exact template & test-send it to myself, Ms. Nusrat!”',
+          replyText: 'Pixel-perfect Calibri 11pt signature is all set!',
         },
         thank_detail: {
-          label: '“Day 1-ei formatting-er boka theke bachanor jonno Apa-ke thanks dao.”',
-          replyText: 'Bhalo warning dilen Apa, bachay dilen!',
+          label: '“Thank Ms. Nusrat for saving me from a Day 1 formatting scolding.”',
+          replyText: 'Great heads-up, Ms. Nusrat—you just saved me!',
         },
       },
     },
     d1_intro_13: {
-      title: 'Boss-er Cricket Team Loyalty Test',
+      title: 'Boss’s Cricket Team Loyalty Test',
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `Tomake ${c.name}-er prothom file dewar age ${c.department} culture-er boro proshno: aj rater BPL match-e tumi Dhaka, Cumilla, naki je jite tar supporter?`,
+        `Before we assign your first ${c.name} file—big question for ${c.department} culture: BPL match tonight—do you support Dhaka, Cumilla, or whichever team wins?`,
       choices: {
         support_boss_team: {
-          label: '“Apni je team support koren ami-o tai Sir—apnar cricket sense sera!”',
-          replyText: 'Kamrul Sir choura hashi dilen: "Smart boy/girl!"',
+          label: '“Always whichever team you back, Sir—you clearly know cricket!”',
+          replyText: 'Kamrul Sir smiled wide: "Smart hire!"',
         },
         diplomatic_bd: {
-          label: '“Bangladesh-er tiger-ra bhalo khellei ami protita six-e tali di, Sir!”',
-          replyText: 'Safe & diplomatic answer—sobai matha narlo!',
+          label: '“As long as the Bangladesh Tigers shine, I cheer every six, Sir!”',
+          replyText: 'Safe & diplomatic answer—everyone nodded!',
         },
       },
     },
     d1_intro_14: {
       title: '40-Slide "We Are a Family" Orientation',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.name}-er Day 1 deck-er 38 no. slide: "${c.sector}-e ${c.department} shudhu ekta team na—amra ekta family!" Projector-ta tana 45 minute dhore bho-bho korchhe.`,
+        `Slide 38 of ${c.name}’s Day 1 deck: "In ${c.sector}, ${c.department} isn't just a team—we are a family!" The projector has been humming for 45 minutes straight.`,
       choices: {
         nod_take_notes: {
-          label: '“Eye contact rekhe notebook-e ‘Family Values’ likhe rakho.”',
-          replyText: 'HR tomar notebook dekhe khushi hoye matha narlen!',
+          label: '“Scribble ‘Family Values’ in your notebook while making eye contact.”',
+          replyText: 'HR nodded approvingly at your notebook!',
         },
         sip_water_stay_zen: {
-          label: '“Thanda pani khao ar mone mone 6 PM escape route plan koro.”',
-          replyText: '40 slide jure matha thanda rakhlam!',
+          label: '“Sip cold water & mentally plan your 6 PM escape route.”',
+          replyText: 'Calm mind preserved through all 40 slides!',
         },
       },
     },
     d1_intro_15: {
-      title: 'Bashar Tiffin vs Hotel Biryani Debate',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Lunch Box vs. Hotel Biryani Debate',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `${c.name} (${c.location})-e Day 1 lunch scene: ${c.department}-er ordhek lok ekta choto microwave-e bashar tiffin gorom kore, ar baki ordhek roj jhal kacchi order dey.`,
+        `Day 1 lunch preview at ${c.name} (${c.location}): half of ${c.department} heats home-cooked lunch boxes in one tiny microwave, and the other half orders spicy biryani every day.`,
       choices: {
         join_tiffin_club: {
-          label: '“Team Bashar Tiffin! Taka-o bache, dupurer ghum-o ashe na!”',
-          replyText: 'Basha-r khabar-ei energy thakbe!',
+          label: '“Team Home-Cooked Lunch! Saves cash and prevents afternoon sleepiness!”',
+          replyText: 'Home-cooked food keeps my energy steady!',
         },
         join_biryani_crew: {
-          label: '“Mix kore choli—networking-er jonno group lunch table-e boshi!”',
-          replyText: 'Lunch table-ei sob department politics shikha jay!',
+          label: '“Mix it up—join the group lunch table to network!”',
+          replyText: 'The lunch table is where you really learn office politics!',
         },
       },
     },
     d1_intro_16: {
       title: 'Jammed Ricoh Copier Baptism',
-      speakerName: 'Rafiq Mama',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Mama! ${c.name}-er ${c.department} printer-ta abar paper jam korse! Proti new joiner-ke secret "tray 2 khule side-e alto chapor dewa" ritual shikhte hoy.`,
+        `Uh-oh! The ${c.department} printer at ${c.name} jammed again! Every new joiner has to learn the secret "open tray 2, tap the side gently" ritual.`,
       choices: {
         learn_ritual: {
-          label: '“Mama-r technique dekhe smooth-ly jam howa A4 kagoj ber koro!”',
-          replyText: 'Printer chalu! Office hardware boshe chole ashse!',
+          label: '“Watch Rafiq’s technique & clear the jammed A4 sheet smoothly!”',
+          replyText: 'Printer’s back online! Office hardware officially tamed!',
         },
         help_staple: {
-          label: '“Print-er stack dhore thako ar Mama-ke staple korte help koro.”',
-          replyText: 'Rafiq Mama heshe bollen: "Apni toh boro helpful!"',
+          label: '“Hold the stack of prints & help Rafiq staple them neatly.”',
+          replyText: 'Rafiq grinned: "You’re really helpful!"',
         },
       },
     },
     d1_intro_17: {
       title: 'Final_v2_FINAL_Approved_NEW.xlsx Handover',
-      speakerName: 'Sajid Bhaiya',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `Ei nao ${c.name}-er ${c.department} shared drive. Always "Report_Final_v2_FINAL_Approved_NEW.xlsx" khulba—bhuleo "Report_Final_FINAL.xlsx" na, ota 2023 saler!`,
+        `Here is the shared ${c.department} drive for ${c.name}. Always open "Report_Final_v2_FINAL_Approved_NEW.xlsx"—never "Report_Final_FINAL.xlsx", that one belongs to 2023!`,
       choices: {
         bookmark_exact_file: {
-          label: '“Exact file-ta star kore rakho ar timestamped local backup nao!”',
-          replyText: 'Wrong version-er trap-e ar porbo na Bhaiya!',
+          label: '“Star the exact file & keep a timestamped local backup!”',
+          replyText: 'Not falling into the wrong-version trap!',
         },
         laugh_naming: {
-          label: '“Heshe bolo: ‘Classic corporate versioning—ami fluent FINAL_v9 bujhi!’”',
-          replyText: 'Sajid Bhaiya heshe bollen: "Tumi jaldi pick kore niba!"',
+          label: '“Smile: ‘Classic corporate versioning—I speak fluent FINAL_v9!’”',
+          replyText: 'Sajid laughed: "You’ll pick things up fast!"',
         },
       },
     },
     d1_intro_18: {
       title: 'Elevator Dress-Code Audit',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.name}-er ${c.location} lobby reminder: ${c.department}-e Mon–Thu strict business formal. Blazer chara sneakers ba hoodie porlei HR-er bhru kuchke jabe.`,
+        `Quick ${c.location} lobby reminder for ${c.name}: Mon–Thu is strict business formal in ${c.department}. Sneakers or hoodies without a blazer earn an instant HR eyebrow raise.`,
       choices: {
         ironed_collar: {
-          label: '“Proti weekday istri kora shirt ar tucked-in discipline, Apa!”',
-          replyText: 'Dress code niye kono complaint paben na Apa!',
+          label: '“Ironed shirt & tucked-in discipline every single weekday, Ms. Nusrat!”',
+          replyText: 'Zero dress-code complaints from me!',
         },
         casual_friday_hope: {
-          label: '“Got it Apa—Smart Casual Thursday/Friday-r jonno din guntesi!”',
-          replyText: 'Weekend-er kachhe gele ektu relief pabo!',
+          label: '“Got it—counting down to Smart Casual Thursday/Friday!”',
+          replyText: 'Just waiting for the end-of-week dress-code relief!',
         },
       },
     },
     d1_intro_19: {
-      title: '48 Excel Tab Khola Silent Senior',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Silent Senior with 48 Excel Tabs',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `${c.name}-er ${c.department} bay-r konay ek senior boshe achhen jini 8:30 AM theke chokher polok felen nai ar onar 48-ta Excel tab khola. Kivabe ice break korba?`,
+        `Over in the corner of ${c.name}’s ${c.department} bay sits a senior who hasn't blinked since 8:30 AM and has 48 open Excel tabs. How do you break the ice?`,
       choices: {
         quiet_respect: {
-          label: '“Respectful nod dao ar proshno thakle tidy bullet list-e niye jeo.”',
-          replyText: 'Smart move—disturb na korle senior-ra darun mentor hoy!',
+          label: '“Give a respectful nod & bring questions only in a tidy bullet list.”',
+          replyText: 'Smart move—uninterrupted seniors become great mentors!',
         },
         focus_own_desk: {
-          label: '“Nijer keyboard chupchap set kore onar focus match koro.”',
+          label: '“Set up your own keyboard quietly and match their focus.”',
           replyText: 'Calm workspace energy established!',
         },
       },
@@ -926,32 +926,32 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `${c.name}-er important floor rule: ${c.location}-e MD Sir-er glass cabin-er pash diye hatar somoy hate always notebook ba folder rakhba—khali hate relaxed hoye hatba na!`,
+        `Important ${c.name} floor rule: when walking past the MD’s glass cabin in ${c.location}, always carry a notebook or folder—never walk empty-handed looking relaxed!`,
       choices: {
         decoy_folder: {
-          label: '“Desk-e always ekta ‘Urgent Operations’ folder ready rakhbo, Sir!”',
-          replyText: 'Cabin-er pash diye CEO-in-training-er moto hatbo, Sir!',
+          label: '“Keep a clean ‘Urgent Operations’ folder ready on my desk, Sir!”',
+          replyText: 'Walking past the cabin like a CEO-in-training, Sir!',
         },
         nod_hustle: {
-          label: '“Druto hato ar bhab dekhao jeno Q4 KPI niye gobhir chintay acho!”',
-          replyText: 'Busy posture 100% locked in Sir!',
+          label: '“Walk briskly and look deeply focused on Q4 KPIs!”',
+          replyText: 'Busy posture 100% locked in, Sir!',
         },
       },
     },
     d1_intro_21: {
-      title: 'Dhaka Traffic Theke Bachar Secret Goli Shortcut',
-      speakerName: 'Rafiq Mama',
+      title: 'Secret Back-Alley Shortcut Out of Dhaka Traffic',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Mama, ${c.location}-er main road bikale ekdom jam hoye jay! ${c.name}-e join korsen jokhon, amar kachhe rickshaw-r ekta secret goli shortcut achhe—bolbo?`,
+        `Hey, the main road in ${c.location} gets completely jammed every evening! Now that you’ve joined ${c.name}, I know a secret rickshaw back-alley shortcut—want to hear it?`,
       choices: {
         take_shortcut: {
-          label: '“Oboshshoi Mama! Roj bikale Dhaka jam theke 40 minute bachan!”',
-          replyText: 'Ei shortcut toh life-saver Mama, dhonnobad!',
+          label: '“Yes, Rafiq! Save me 40 minutes of Dhaka gridlock every evening!”',
+          replyText: 'This shortcut is a lifesaver, Rafiq—thank you!',
         },
         mark_bus_stop: {
-          label: '“Kachher Metro ba bus drop point-tao dekhay den, Mama!”',
-          replyText: 'Backup route ready thakle monsoon-eo tension nai!',
+          label: '“Also show me the nearest Metro / bus drop point, Rafiq!”',
+          replyText: 'With a backup route ready, even monsoon rain won’t stress me!',
         },
       },
     },
@@ -960,32 +960,32 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `${c.name}-e ${c.department}-er Day 1 communication rule: amake CC-te na rekhe kokhono external ${c.sector} email pathaba na—ar Reply All chapar age doshbar dekhba!`,
+        `Day 1 ${c.department} communication rule at ${c.name}: never send external ${c.sector} emails without keeping me in CC—and watch carefully before hitting Reply All!`,
       choices: {
         cc_always: {
-          label: '“Send chapar age To, CC ar attachment duibar check korbo, Sir!”',
+          label: '“Double-check To, CC, and attachments twice before hitting Send, Sir!”',
           replyText: 'Zero Reply-All disasters on my watch, Sir!',
         },
         save_draft_check: {
-          label: '“Age draft korbo, 30 second thamabo, tarpor recipient verify korbo.”',
+          label: '“I will draft first, wait 30 seconds, then verify recipients.”',
           replyText: 'Safe & calm workflow, Sir!',
         },
       },
     },
     d1_intro_23: {
       title: 'Buzzword Probation KPI Sheet',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `Tomar ${c.name} (${c.department}) KPI form-e sign koro! Top goals: "Ownership", "Synergy", "Proactive Agility", ar "5 PM-er por Zero Pending Files".`,
+        `Please sign your ${c.name} (${c.department}) KPI form! Top goals: "Ownership", "Synergy", "Proactive Agility", and "Zero Pending Files After 5 PM".`,
       choices: {
         sign_enthusiastic: {
-          label: '“Utsaho niye sign koro: ‘Synergy + Ownership amar middle name!’”',
-          replyText: 'Full corporate spirit niye sign korlam, Apa!',
+          label: '“Sign enthusiastically: ‘Synergy + Ownership is my middle name!’”',
+          replyText: 'Signed with full corporate spirit!',
         },
         ask_metric: {
-          label: '“Neatly sign koro ar bhodrobhabe jiggesh koro promotion-e kon kaaj beshi count hoy.”',
-          replyText: 'Clear KPI bujhe niye sign korlam Apa!',
+          label: '“Sign neatly & ask politely which tasks count most toward promotion.”',
+          replyText: 'Clear KPIs understood and signed!',
         },
       },
     },
@@ -994,134 +994,134 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `Kamrul Sir ${c.name}-e ${c.sector}-er ${c.department}-er "quick 5-minute" history bojhate whiteboard tanshen. Ekhon 68 minute cholche ar uni 12 no. box aklen.`,
+        `Kamrul Sir pulled up a whiteboard at ${c.name} for a "quick 5-minute" history of ${c.department} in ${c.sector}. It is now minute 68 and he just drew Box #12.`,
       choices: {
         nod_fascinated: {
-          label: '“Bolo ‘Ki inspiring growth journey, Sir!’ ar mon diye matha naro.”',
-          replyText: 'Sir mohakhushi hoye finally sesh korlen!',
+          label: '“Say ‘What an inspiring growth journey, Sir!’ and nod intently.”',
+          replyText: 'Sir looked thrilled and finally wrapped up!',
         },
         quiet_notes: {
-          label: '“Sundor kore process box ako jate ghum na ashe ar engaged lage.”',
-          replyText: 'Whiteboard diagram complete—asol kaajer jonno ready!',
+          label: '“Sketch neat process boxes so you stay awake & look engaged.”',
+          replyText: 'Whiteboard diagram complete—ready for real work!',
         },
       },
     },
     d1_intro_25: {
-      title: 'Birthday & bKash Chanda Tracker Signup',
-      speakerName: 'Nusrat Apa',
+      title: 'Birthday & bKash Gift Pool Signup',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.name}-e welcome! ${c.department} sheet-e tomar birthday date likhe dao jate amader "Voluntary Birthday Cake & Farewell Gift" rotation-e add korte pari.`,
+        `Welcome to ${c.name}! Drop your birthday date in the ${c.department} sheet so we can add you to our "Voluntary Birthday Cake & Farewell Gift" rotation.`,
       choices: {
         cheerful_add: {
-          label: '“Hashimukhe date likho—team celebration-ei toh mood bhalo thake!”',
-          replyText: 'Date likhe disi Apa—cake-er din miss hobe na!',
+          label: '“Add my date cheerfully—team celebrations keep spirits high!”',
+          replyText: 'Date added—never missing cake day!',
         },
         budget_aware: {
-          label: '“Bhodrobhabe date likho ar mone mone bKash wallet budget kosho.”',
-          replyText: 'Wallet safety-o rakhbo, team-er satheo thakbo!',
+          label: '“Add date politely while silently budgeting your bKash wallet.”',
+          replyText: 'Keeping my wallet safe while staying a team player!',
         },
       },
     },
     d1_intro_26: {
-      title: 'Hele Pora Office Chair Negotiation',
-      speakerName: 'Rafiq Mama',
+      title: 'Leaning Office Chair Negotiation',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Mama, ${c.department} desk-e apnar chair-ta ektu bame hele thake! ${c.name}-er store room-e ekta bhalo cushioned swivel chair achhe—change kore dibo?`,
+        `Hey, your chair at the ${c.department} desk leans a little to the left! There’s a nicely cushioned swivel chair in the ${c.name} storeroom—want me to swap it?`,
       choices: {
         swap_chair: {
-          label: '“Oboshshoi Mama! Day 1-ei amar komor-ta bachan please!”',
-          replyText: 'Smooth swivel chair set! Komor beche gelo Mama!',
+          label: '“Oh yes, Rafiq! Please save my lower back on Day 1!”',
+          replyText: 'Smooth swivel chair installed—my lower back is saved!',
         },
         share_credit: {
-          label: '“Swap koro ar Mama-ke purono chair-ta chupchap shorate help koro.”',
-          replyText: 'Rafiq Mama haslen: "Ekdom bhodro manush!"',
+          label: '“Swap it & help Rafiq roll the old one out quietly.”',
+          replyText: 'Rafiq smiled: "What a polite person!"',
         },
       },
     },
     d1_intro_27: {
-      title: 'Former Staff-er Jonno Desk Intercom Bajchhe',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Desk Intercom Ringing for Former Staff',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `Ring-ring! Tomar notun ${c.name} desk-er intercom onno floor theke bar bar bajchhe—sobai ${c.department}-er ager loktake khujchhe je last Thursday resign dise.`,
+        `Ring-ring! The intercom on your new ${c.name} desk keeps ringing from other floors asking for the previous ${c.department} person who resigned last Thursday.`,
       choices: {
         polite_redirect: {
-          label: '“Smartly answer dao: ‘New joiner bolchi—kivabe help korte pari?’”',
-          replyText: 'Day 1 thekei professional caller impression locked in!',
+          label: '“Answer crisply: ‘New joiner here—how can I assist you today?’”',
+          replyText: 'Professional caller impression locked in from Day 1!',
         },
         log_caller: {
-          label: '“Sticky note-e message likhe Sajid Bhaiya-r sathe check koro.”',
-          replyText: 'Kono follow-up miss hoy nai—Sajid Bhaiya thumbs up dilen!',
+          label: '“Take a neat sticky note message & check with Sajid.”',
+          replyText: 'No missed follow-ups—Sajid gave a thumbs up!',
         },
       },
     },
     d1_intro_28: {
-      title: 'Load-Shedding & IPS Ctrl+S Drill',
-      speakerName: 'Sajid Bhaiya',
+      title: 'Load-Shedding & Power Backup Ctrl+S Drill',
+      speakerName: 'Sajid',
       speakerRole: 'Senior Team Lead',
       buildText: (c) =>
-        `Blink! ${c.name}-er generator on howar age ${c.location}-er current 2 second-er jonno flicker korlo. ${c.department}-e proti 90 second-e Ctrl+S chapa muscle memory!`,
+        `Blink! The ${c.location} power grid just flickered for 2 seconds while ${c.name}’s generator kicked in. In ${c.department}, pressing Ctrl+S every 90 seconds is muscle memory!`,
       choices: {
         autosave_on: {
-          label: '“AutoSave on koro ar nervous pianist-er moto Ctrl+S chapo!”',
-          replyText: 'Ekta cell-o harabe na load-shedding-e!',
+          label: '“Turn on AutoSave AND tap Ctrl+S like a nervous pianist!”',
+          replyText: 'Not losing a single cell to a power outage!',
         },
         check_ups: {
-          label: '“Battery backup check koro ar backup hishebe mobile hotspot ready rakho.”',
+          label: '“Check battery backup & keep mobile hotspot ready just in case.”',
           replyText: 'Backup ready—zero outage panic!',
         },
       },
     },
     d1_intro_29: {
-      title: '14-Floor Lift-e Leadership-er Sathe Small Talk',
+      title: '14-Floor Elevator Small Talk with Leadership',
       speakerName: 'Kamrul Sir',
       speakerRole: 'Department Head',
       buildText: (c) =>
-        `Tumi ${c.name}-er ${c.location} lift-e uthe dekhla MD Sir ar Kamrul Sir thik tomar pashei ${c.department}-e jachhen. Awkward 20-second silence!`,
+        `You step into the ${c.location} elevator at ${c.name} and realize the MD & Kamrul Sir are standing right beside you heading up to ${c.department}. Awkward 20-second silence!`,
       choices: {
         polite_salam: {
-          label: '“Confident-ly bolo ‘Assalamu Alaikum Sir, Day 1 niye khub excited!’”',
-          replyText: 'MD Sir warmly matha narlen: "Welcome aboard!"',
+          label: '“Offer a confident ‘Good morning, Sir—excited for Day 1!’”',
+          replyText: 'The MD nodded warmly: "Welcome aboard!"',
         },
         hold_door_button: {
-          label: '“Politely onader floor button chepe smoothly pashe shore darao.”',
+          label: '“Politely press their floor button & step back smoothly.”',
           replyText: 'Effortless corporate etiquette!',
         },
       },
     },
     d1_intro_30: {
       title: 'Payroll Bank Account & 14 Passport Photos',
-      speakerName: 'Nusrat Apa',
+      speakerName: 'Ms. Nusrat',
       speakerRole: 'HR & People Lead',
       buildText: (c) =>
-        `${c.department}-er jonno ${c.name}-er last onboarding checklist: NID photocopy, TIN certificate, nominee form, ar payroll-er jonno blue background-er aro 4 copy passport photo!`,
+        `Last ${c.name} onboarding checklist for ${c.department}: NID photocopy, TIN certificate, nominee form, and 4 more passport-size photos with blue background for payroll!`,
       choices: {
         folder_ready: {
-          label: '“Age thekei shajano clear file-ta hate tule dao—sob copy attached!”',
-          replyText: 'Nusrat Apa khushi hoye bollen: "Most organized Day 1 hire ever!"',
+          label: '“Hand over your pre-sorted clear file—all copies already attached!”',
+          replyText: 'Ms. Nusrat beamed: "Most organized Day 1 hire ever!"',
         },
         confirm_payday: {
-          label: '“Form joma dao ar bhodrobhabe salary cycle date-ta confirm koro.”',
+          label: '“Submit forms & politely confirm salary cycle date.”',
           replyText: 'Salary cycle clear, file complete!',
         },
       },
     },
     d1_intro_31: {
-      title: 'Tong-er Dokan Day 1 Unofficial Briefing',
-      speakerName: 'Rafiq Mama',
+      title: 'Street Tea Stall Day 1 Unofficial Briefing',
+      speakerName: 'Rafiq',
       speakerRole: 'Office Peon',
       buildText: (c) =>
-        `Nicher tong-e eshe ${c.name}-er asol golpo shunle: ${c.department}-e ke boss-er favorite, kon senior credit ney, ar kon time-e Kamrul Sir round dey!`,
+        `Down at the corner tea stall, you hear the real story about ${c.name}: who the boss favors in ${c.department}, which senior takes the credit, and what time Kamrul Sir does his floor rounds!`,
       choices: {
         listen_memorize: {
-          label: '“Chupchap shono, wise-ly matha naro, ar office-er cha-er proshongsha koro!”',
-          replyText: 'Tong-e chup kore shona-i best strategy!',
+          label: '“Listen silently, nod wisely, and praise the office tea!”',
+          replyText: 'Listening quietly at the tea stall is the best strategy!',
         },
         head_up_early: {
-          label: '“Sobaike thanks diye 3 minute agei upore desk-e uthe jao.”',
-          replyText: 'Intel nilam, ekhon sharp desk-e boshlam!',
+          label: '“Thank everyone & head back upstairs 3 minutes early.”',
+          replyText: 'Got the intel—now back at my desk nice and sharp!',
         },
       },
     },
@@ -1132,20 +1132,20 @@ export const DAY1_INTRO_TRANSLATIONS: Record<
       buildText: (c) => {
         const tierNote =
           c.cultureTier === 'heaven'
-            ? 'Ekhane sobai asolei ekjon arekjonke support kore—Health regen bhalo ar deadline-o tolerant, tobe 5 PM discipline ekhono matter kore!'
+            ? 'People actually support each other here—great Health regen & patient deadlines, though 5 PM discipline still matters!'
             : c.cultureTier === 'hell'
-            ? 'Eta ekta pressure-cooker Hell tower: desk alert khub fast bare ar late overtime-e extra Sanity kome!'
-            : 'Senior-der desk-e yellow (!) ar red (!!) alert-e chokh rakhba—Boss Favor-er jonno 6:00 PM-er age submit korba!';
-        return `${c.name} (${c.sector})-e ${c.department}-er final briefing: ${tierNote} First shift-e clock-in korte ready?`;
+            ? 'This is a pressure-cooker Hell tower: desk alerts escalate FAST and late overtime drains extra Sanity!'
+            : 'Watch your seniors’ desks for yellow (!) and red (!!) alerts—submit before 6:00 PM for Boss Favor!';
+        return `Final ${c.department} briefing at ${c.name} (${c.sector}): ${tierNote} Ready to clock in on your first shift?`;
       },
       choices: {
         early_submissions: {
-          label: '“Ready Sir! Early submissions ar zero task bombs!”',
-          replyText: '6:00 PM-er agei sob submit korbo Sir!',
+          label: '“Ready Sir! Early submissions & zero task bombs!”',
+          replyText: 'I’ll submit everything before 6:00 PM, Sir!',
         },
         pace_sanity: {
-          label: '“Locked in Sir! Health ar Politics duitai balanced rakhbo!”',
-          replyText: 'Game plan ready—cholo survive kori ar upore uthi!',
+          label: '“Locked in Sir! Keeping Health & Politics balanced too!”',
+          replyText: 'Game plan ready—let’s survive & climb!',
         },
       },
     },

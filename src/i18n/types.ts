@@ -25,7 +25,7 @@ export interface EndingTranslation {
 }
 
 export interface ChoiceTranslation {
-  label: string;
+  label?: string;
   hint?: string;
   replyText?: string;
 }
@@ -33,19 +33,19 @@ export interface ChoiceTranslation {
 export interface DialogueNodeTranslation {
   speakerName?: string;
   speakerRole?: string;
-  text: string;
+  text?: string;
   choices?: Record<string, ChoiceTranslation>;
 }
 
 export interface ScenarioTranslation {
-  title: string;
+  title?: string;
   nodes: Record<string, DialogueNodeTranslation>;
 }
 
 export interface CompanyTranslation {
   name?: string;
-  location: string;
-  department: string;
-  tagline: string;
+  location?: string;
+  department?: string;
+  tagline?: string;
   introNodes?: Record<string, DialogueNodeTranslation>;
 }

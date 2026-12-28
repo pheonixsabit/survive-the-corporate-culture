@@ -17,9 +17,27 @@ import { ENDING_TRANSLATIONS } from './data/endings';
 import {
   COMPANY_TRANSLATIONS,
   INTERVIEW_NODE_TRANSLATIONS,
+  STANDARD_EN_INTRO_NODES,
 } from './data/companiesAndInterviews';
 import { DAY1_INTRO_TRANSLATIONS } from './data/introEvents';
 import { SCENARIO_TRANSLATIONS } from './data/scenarios';
+
+function mergeNodeTranslations(
+  base: DialogueNodeTranslation | undefined,
+  override: DialogueNodeTranslation | undefined
+): DialogueNodeTranslation | undefined {
+  if (!base) return override;
+  if (!override) return base;
+  return {
+    speakerName: override.speakerName ?? base.speakerName,
+    speakerRole: override.speakerRole ?? base.speakerRole,
+    text: override.text ?? base.text,
+    choices:
+      base.choices || override.choices
+        ? { ...(base.choices ?? {}), ...(override.choices ?? {}) }
+        : undefined,
+  };
+}
 
 function applyNodeTranslation(
   node: DialogueNode,
@@ -30,13 +48,13 @@ function applyNodeTranslation(
     ...node,
     speakerName: tr.speakerName ?? node.speakerName,
     speakerRole: tr.speakerRole ?? node.speakerRole,
-    text: tr.text,
+    text: tr.text ?? node.text,
     choices: node.choices.map((choice) => {
       const cTr = tr.choices?.[choice.id];
       if (!cTr) return choice;
       return {
         ...choice,
-        label: cTr.label,
+        label: cTr.label ?? choice.label,
         hint: cTr.hint ?? choice.hint,
         replyText: cTr.replyText ?? choice.replyText,
       };
@@ -45,8 +63,9 @@ function applyNodeTranslation(
 }
 
 export function localizeRank(rank: Rank, lang: Language): Rank {
-  if (lang === 'en') return rank;
-  const title = RANK_TITLES[lang][rank.index];
+  // Both 'banglish' (original) and 'en' use the pure-English rank titles in src/data/ranks.ts
+  if (lang !== 'bn') return rank;
+  const title = RANK_TITLES.bn[rank.index];
   return title ? { ...rank, title } : rank;
 }
 
@@ -55,14 +74,14 @@ export function localizeRankTitle(
   ranks: Rank[],
   lang: Language
 ): string | undefined {
-  if (!rankTitle || lang === 'en') return rankTitle;
+  if (!rankTitle || lang !== 'bn') return rankTitle;
   const found = ranks.find((r) => r.title === rankTitle);
   if (!found) return rankTitle;
-  return RANK_TITLES[lang][found.index] ?? rankTitle;
+  return RANK_TITLES.bn[found.index] ?? rankTitle;
 }
 
 export function localizeTask(task: NormalTask, lang: Language): NormalTask {
-  if (lang === 'en') return task;
+  if (lang === 'banglish') return task;
   const tr = NORMAL_TASK_TRANSLATIONS[lang][task.id];
   if (!tr) return task;
   return {
@@ -73,15 +92,15 @@ export function localizeTask(task: NormalTask, lang: Language): NormalTask {
 }
 
 export function localizeEnding(ending: Ending, lang: Language): Ending {
-  if (lang === 'en') return ending;
+  if (lang === 'banglish') return ending;
   const tr = ENDING_TRANSLATIONS[lang][ending.id];
   if (!tr) return ending;
   return {
     ...ending,
-    title: tr.title,
-    subtitle: tr.subtitle,
-    description: tr.description,
-    survivalTip: tr.survivalTip,
+    title: tr.title ?? ending.title,
+    subtitle: tr.subtitle ?? ending.subtitle,
+    description: tr.description ?? ending.description,
+    survivalTip: tr.survivalTip ?? ending.survivalTip,
     facedCharacter: tr.facedCharacter ?? ending.facedCharacter,
     easterEggHint: tr.easterEggHint ?? ending.easterEggHint,
   };
@@ -91,18 +110,26 @@ export function localizeCompany(
   company: CompanyProfile,
   lang: Language
 ): CompanyProfile {
-  if (lang === 'en') return company;
+  if (lang === 'banglish') return company;
   const tr = COMPANY_TRANSLATIONS[lang][company.id];
-  if (!tr) return company;
+  const isCustomIntro =
+    company.id === 'co_chayapoth_heaven' || company.id === 'co_kironmala_hell';
   return {
     ...company,
-    name: tr.name ?? company.name,
-    location: tr.location,
-    department: tr.department,
-    tagline: tr.tagline,
-    introNodes: company.introNodes.map((node) =>
-      applyNodeTranslation(node, tr.introNodes?.[node.id])
-    ),
+    name: tr?.name ?? company.name,
+    location: tr?.location ?? company.location,
+    department: tr?.department ?? company.department,
+    tagline: tr?.tagline ?? company.tagline,
+    introNodes: company.introNodes.map((node) => {
+      const nodeTr =
+        lang === 'en'
+          ? mergeNodeTranslations(
+              isCustomIntro ? undefined : STANDARD_EN_INTRO_NODES[node.id],
+              tr?.introNodes?.[node.id]
+            )
+          : tr?.introNodes?.[node.id];
+      return applyNodeTranslation(node, nodeTr);
+    }),
   };
 }
 
@@ -110,7 +137,7 @@ export function localizeInterviewNode(
   node: DialogueNode,
   lang: Language
 ): DialogueNode {
-  if (lang === 'en') return node;
+  if (lang === 'banglish') return node;
   const tr = INTERVIEW_NODE_TRANSLATIONS[lang][node.id];
   return applyNodeTranslation(node, tr);
 }
@@ -120,7 +147,7 @@ export function localizeScenario(
   lang: Language,
   company?: CompanyProfile
 ): Scenario {
-  if (lang === 'en') return scenario;
+  if (lang === 'banglish') return scenario;
 
   // 1. Dynamic Day 1 Intro scenarios: id format `intro_${company.id}_${first.id}_${second.id}`
   if (scenario.id.startsWith('intro_') && company) {
@@ -161,7 +188,7 @@ export function localizeScenario(
             if (!cTr) return choice;
             return {
               ...choice,
-              label: cTr.label,
+              label: cTr.label ?? choice.label,
               hint: cTr.hint ?? choice.hint,
               replyText: cTr.replyText ?? choice.replyText,
             };
@@ -177,10 +204,19 @@ export function localizeScenario(
 
     // Fallback: company-specific static introNodes
     const coTr = COMPANY_TRANSLATIONS[lang][company.id];
-    if (coTr?.introNodes) {
+    const isCustomIntro =
+      company.id === 'co_chayapoth_heaven' || company.id === 'co_kironmala_hell';
+    if (coTr?.introNodes || (lang === 'en' && !isCustomIntro)) {
       const newNodes: Record<string, DialogueNode> = {};
       for (const [nodeKey, node] of Object.entries(scenario.nodes)) {
-        newNodes[nodeKey] = applyNodeTranslation(node, coTr.introNodes[nodeKey]);
+        const nodeTr =
+          lang === 'en'
+            ? mergeNodeTranslations(
+                isCustomIntro ? undefined : STANDARD_EN_INTRO_NODES[nodeKey],
+                coTr?.introNodes?.[nodeKey]
+              )
+            : coTr?.introNodes?.[nodeKey];
+        newNodes[nodeKey] = applyNodeTranslation(node, nodeTr);
       }
       return {
         ...scenario,
@@ -190,21 +226,23 @@ export function localizeScenario(
     }
   }
 
-  // 2. Easter egg scenarios
-  const eeTr = EASTER_EGG_SCENARIO_TRANSLATIONS[lang][scenario.id];
-  if (eeTr) {
-    const newNodes: Record<string, DialogueNode> = {};
-    for (const [nodeKey, node] of Object.entries(scenario.nodes)) {
-      newNodes[nodeKey] = applyNodeTranslation(node, eeTr.nodes[nodeKey]);
+  // 2. Easter egg scenarios (source data in src/data/easterEggEvents.ts is already pure English)
+  if (lang === 'bn') {
+    const eeTr = EASTER_EGG_SCENARIO_TRANSLATIONS.bn[scenario.id];
+    if (eeTr) {
+      const newNodes: Record<string, DialogueNode> = {};
+      for (const [nodeKey, node] of Object.entries(scenario.nodes)) {
+        newNodes[nodeKey] = applyNodeTranslation(node, eeTr.nodes[nodeKey]);
+      }
+      return {
+        ...scenario,
+        title: eeTr.title ?? scenario.title,
+        nodes: newNodes,
+      };
     }
-    return {
-      ...scenario,
-      title: eeTr.title,
-      nodes: newNodes,
-    };
   }
 
-  // 3. Regular office scenarios
+  // 3. Regular office scenarios, 5/6 PM twists, and interview scenario
   const scTr = SCENARIO_TRANSLATIONS[lang][scenario.id];
   if (scTr) {
     const newNodes: Record<string, DialogueNode> = {};
@@ -213,7 +251,7 @@ export function localizeScenario(
     }
     return {
       ...scenario,
-      title: scTr.title,
+      title: scTr.title ?? scenario.title,
       nodes: newNodes,
     };
   }

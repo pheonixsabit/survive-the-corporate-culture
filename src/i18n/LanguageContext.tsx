@@ -10,14 +10,14 @@ function isValidLanguage(value: string | null): value is Language {
 }
 
 function loadSavedLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'banglish';
   try {
     const raw = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (isValidLanguage(raw)) return raw;
   } catch {
     // Ignore storage errors
   }
-  return 'en';
+  return 'banglish';
 }
 
 interface LanguageContextValue {
@@ -27,9 +27,9 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: 'en',
+  lang: 'banglish',
   setLang: () => {},
-  t: UI_STRINGS.en,
+  t: UI_STRINGS.banglish,
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

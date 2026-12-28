@@ -1,10 +1,10 @@
 import type { EndingTranslation } from '../types';
 import type { EndingId } from '../../types/game';
 
-export const ENDING_TRANSLATIONS: Record<
-  'bn' | 'banglish',
-  Record<EndingId, EndingTranslation>
-> = {
+export const ENDING_TRANSLATIONS: {
+  bn: Record<EndingId, EndingTranslation>;
+  en: Partial<Record<EndingId, Partial<EndingTranslation>>>;
+} = {
   bn: {
     ending_1: {
       title: 'ঢাকার জ্যাম ও বায়োমেট্রিক পাঞ্চ',
@@ -307,306 +307,142 @@ export const ENDING_TRANSLATIONS: Record<
       easterEggHint: 'সিক্রেট: পজিশন ব্যাজে ছয়টি পাথর, অথবা ৫০% ব্যালেন্স',
     },
   },
-  banglish: {
+  en: {
     ending_1: {
-      title: 'Dhaka Traffic & Biometric Punch',
-      subtitle: '9:04 AM-e Bijoy Sarani, 9:05 AM-e Show-Cause',
-      description:
-        'Shokal 7:15-e Mirpur theke ber hoye Farmgate-e 90 minute-er jam thele 6 tola shiri dour diye uthle—kintu 9:03 AM-e ghame bheja thumb biometric machine nilo na. Kamrul Sir bollen "lack of ownership", ar lunch-er agei HR tomar termination ready kore fello.',
       survivalTip:
-        '3 ghonta age ber hou, Rafiq Mama-ke agei set kore rakho, ba fingerprint scanner-er jonno pocket-e dry tissue rakho.',
-      facedCharacter: 'Kamrul Sir',
+        'Leave 3 hours early, bribe Rafiq for a heads-up, or carry dry tissue for the fingerprint scanner.',
     },
     ending_2: {
-      title: '11:30 PM WhatsApp "Urgent Deck" Burnout',
-      subtitle: '"Bhai, just 2-ta slide, shokal 8-tay client call"',
+      subtitle: '"Just 2 slides, please—client call at 8 AM"',
       description:
-        'Raat 11:42-e thanda bhuna khichuri khawar shomoy 14th "Pls do the needful asap" WhatsApp ping ashar por tomar shesh neuron-tao chire gelo. Subject-e "Peace out" likhe 1-line resignation mail pathaye office group block kore dile.',
-      survivalTip:
-        'Read receipts off na kore raat 9-tar por kokhono WhatsApp khulba na.',
-      facedCharacter: 'Kamrul Sir',
+        'After the 14th "Pls do the needful asap" WhatsApp ping at 11:42 PM while you were eating cold rice-and-lentil stew, your last neuron snapped. You sent a 1-line resignation email with "Peace out" in the subject line and blocked the office group.',
     },
     ending_3: {
-      title: 'The "Bhaiya / Sir" Ego Clash',
-      subtitle: 'MD-er samne ek VP-ke "Bhaiya" deke felle',
+      title: 'The "Brother / Sir" Ego Clash',
+      subtitle: 'You called a VP "brother" in front of the MD',
       description:
-        'Bangladesh corporate culture-e shombodhon manei minefield. Boardroom townhall-e bhul kore Kamrul Sir-ke "Kamrul Bhaiya" bole felle. Puro room pin-drop silent, AC jeno 10 degree beshi thanda hoye gelo, ar bikel 4-tay Nusrat Apa hate severance letter dhoraye dilen.',
+        'In corporate hierarchy, titles are a minefield. You accidentally addressed Kamrul Sir by a casual nickname during a boardroom townhall. The room went dead silent, the AC felt 10 degrees colder, and by 4 PM Nusrat handed you a severance letter.',
       survivalTip:
-        'Doubt thaklei tomar 2 grade upor-er shobai "Sir" ba "Apa"—bhuleo "Bhaiya" na.',
-      facedCharacter: 'Kamrul Sir',
+        'When in doubt, everyone two grades above you is "Sir" or "Ma\'am"—never casual.',
     },
     ending_4: {
-      title: 'Tong-er Dokan & Office Politics Scapegoat',
-      subtitle: 'Cha-er dokan-er kotha kokhono cha-er dokan-e thake na',
+      title: 'Roadside Tea Stall & Office Politics Scapegoat',
       description:
-        'Nicher tong-e ৳10-er doodh cha ar Benson hate management-er upor jhal jharchile. Unluckily, Sajid Bhaiya-er cousin-er bondhu thik tomar pechonei daraye chilo. Pordin shokalei Q3-er missed KPI-er official scapegoat hoye gele.',
+        'You vented about management over a ৳10 cup of milk tea and a cigarette at the downstairs tea stall. Unfortunately, Sajid’s cousin’s friend was standing right behind you. By next morning, you were officially the scapegoat for Q3’s missed KPI.',
       survivalTip:
-        'Tong-er dokan-e shudhu company-er proshongsha koro naile cricket niye kotha bolo.',
-      facedCharacter: 'Sajid Bhaiya',
+        'At the downstairs tea stall, only praise the company or talk about cricket.',
+      facedCharacter: 'Sajid',
     },
     ending_5: {
-      title: 'The 3% Increment & Eid Bonus Illusion',
-      subtitle: 'Inflation: 10%. Appraisal: "Market kharap, bhai."',
-      description:
-        'Shara bochor week-e 60 ghonta khatar por HR hate dilo ৳950 increment-er chithi, ar bollo Eid bonus "performance-er sathe adjust" hobe. Dhaka basha bhara dewar por wallet zero, tumi freelancing korte ber hoye gele.',
-      survivalTip:
-        'Appraisal season-er agei ekta side-hustle ba emergency bKash backup jomaye rakho.',
-      facedCharacter: 'Nusrat Apa',
+      subtitle: 'Inflation: 10%. Appraisal: "Market is tough, friend."',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_6: {
-      title: 'Chotu Syndrome / Personal Errands Refusal',
-      subtitle: '"Amar bashar Wi-Fi bill-ta diye asho toh"',
-      description:
-        'Tumi bhodrobhabe Kamrul Sir-ke mone koraye dile je unar meyer school admission form ana ar DESCO bill dewa tomar JD-te nai. Uni 5 second takaye theke bollen, "Attitude problem." HR sathe sathei agree korlo.',
+      title: 'Errand-Boy Syndrome / Personal Errands Refusal',
+      subtitle: '"Go pay my home Wi-Fi bill on your way back"',
       survivalTip:
-        'Personal kaj smartly Rafiq Mama-ke pass kore dao, naile hashi mukhe rickshaw bhara bill kore dao.',
-      facedCharacter: 'Kamrul Sir',
+        'Either delegate personal errands smoothly to Rafiq or smile and expense the rickshaw fare.',
     },
     ending_7: {
-      title: 'No-Leave Culture & Dengue Medical Proof',
-      subtitle: '"Platelet 45,000? Tobuo ki Zoom-e join korte parba?"',
       description:
-        '103°F jor ar dengue NS1 positive report niye hospital bed-e shuye acho, emon shomoy Nusrat Apa 2 diner sick leave approve korte saline hate live selfie chailen. Tumi hospital band chire resignation likhe beche thakakei choose korle.',
-      survivalTip:
-        'Sanity zero-er upore rakho ar shottikar-er oshusthotar jonno kokhono sorry bolo na.',
-      facedCharacter: 'Nusrat Apa',
+        'Lying on a hospital bed with 103°F fever and a dengue NS1 positive report, Nusrat asked for a live selfie with your IV drip to approve 2 days of sick leave. You ripped off the hospital band, drafted your resignation, and chose survival.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_8: {
-      title: 'The Credit-Stealer Presentation PIP',
-      subtitle: 'Slide tomar, gola Sajid Bhaiya-er, ar PIP tomar kopale',
+      subtitle: 'Your slides, Sajid’s voice, your PIP',
       description:
-        'Raat 3-ta porjonto jege 40-slide strategy deck banale. Sajid Bhaiya cover theke tomar naam muche MD-er samne present kore standing ovation pelen—tarpor Kamrul Sir-ke bollen tomar "raw data-y formatting error chilo". 30-day PIP-te welcome.',
-      survivalTip:
-        'Protita draft-e boss-ke CC rakho ar meeting-er 5 minute ag porjonto deck-e watermark diye rakho.',
-      facedCharacter: 'Sajid Bhaiya',
+        'You stayed up until 3 AM building the 40-slide strategy deck. Sajid removed your name from the cover, presented it to the MD, and got a standing ovation—then told Kamrul Sir your "raw data had formatting errors." Welcome to a 30-day PIP.',
+      facedCharacter: 'Sajid',
     },
     ending_9: {
-      title: 'Monsoon / Hartal Mandatory Office Absconding',
-      subtitle: 'Dhanmondi-te komor-shoman pani kono valid excuse na',
-      description:
-        'Mirpur-e hatu-shoman pani ar hothat blockade-e rastay ektao CNG nai dekhe tumi WFH chaile. Management declare korlo "WFH suspended", ar dui din pori tomake Absconding mark kore dilo.',
-      survivalTip:
-        'Nouka nao, Pathao bike expense koro, ba Gulshan-er kachakachi kono colleague-er bashay theke jao.',
-      facedCharacter: 'Dhaka Commute',
+      title: 'Monsoon / Strike Mandatory Office Absconding',
     },
     ending_10: {
-      title: 'Notice Period & NOC Hostage',
-      subtitle: '90-day notice period vs. new offer letter',
       description:
-        'Finally Gulshan-er ek MNC-te bhalo offer pele, kintu Nusrat Apa 90-day notice clause dekhaye bollen—3-jon intern train na korle ar shesh masher salary na charle Release Letter & NOC diben na. Tobuo tumi ber hoye ele—finally free.',
-      survivalTip:
-        'Hate NOC ar experience letter na pawa porjonto notun company-er naam bhuleo bolo na.',
-      facedCharacter: 'Nusrat Apa',
+        'You finally landed a better offer at a Gulshan MNC, but Nusrat invoked the 90-day notice clause and refused to issue your Release Letter & NOC unless you trained three interns and forfeited your final month’s salary. You walked away anyway—free at last.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_11: {
-      title: 'Culture Mismatch — Forced Out',
-      subtitle: '"Culture alignment" niye HR & Leadership-er sathe direct clash',
       description:
-        'Ekta picnic skip korle shudhu HR-er khocha khete hoto—kintu jor kore "team-spirit" natok niye tumi direct Nusrat Apa ar Kamrul Sir-er mukhomukhi hoye gele. Leadership tomake "culture mismatch" tag diye biday kore dilo.',
-      survivalTip:
-        'Corporate culture speech-e bhodrobhabe matha naro—lorai bachiye rakho ashol salary ar leave-er jonno.',
-      facedCharacter: 'Nusrat Apa & Kamrul Sir',
+        'Skipping a single picnic only gets you a sarcastic HR remark—but when you directly confronted Nusrat and Kamrul Sir over forced "team-spirit" theatrics, leadership branded you a "culture mismatch" and forced you out.',
+      facedCharacter: 'Nusrat (HR) & Kamrul Sir',
     },
     ending_12: {
-      title: 'The "Wrong WhatsApp Group" Disaster',
-      subtitle: 'Pathanor kotha "Tong Boys"-e, chole gelo "Official Management Group"-e',
+      subtitle: 'Meant for "Tea Stall Boys", sent to "Official Management Group"',
       description:
-        'Kamrul Sir-er tie ar Sajid Bhaiya-er PowerPoint skill niye hashi sticker shoho jhajhalo Banglish rant likhe friends group-er bodole Official Company Group-e send kore dile. GP data buffer koray "Delete for Everyone" fail korlo. 7 minute-ei terminated.',
-      survivalTip:
-        'Duita alada WhatsApp theme use koro, ba kono chat app-ei boss-er naam type koro na.',
-      facedCharacter: 'Kamrul Sir',
+        'You typed a fiery rant with a crying-laughing sticker mocking Kamrul Sir’s tie and Sajid’s PowerPoint skills—and hit Send in the Official Company Group instead of your friends’ chat. "Delete for Everyone" failed because your mobile data buffered. Terminated in 7 minutes.',
     },
     ending_13: {
-      title: 'The "16°C AC & Dress Code Police" Clash',
-      subtitle: 'Gulshan-e hoodie pora = "Lack of Corporate Decorum"',
       description:
-        'Office AC cold storage-er moto 16°C-e cholchilo, tai shirt-er upor ekta clean dark hoodie porechile. Nusrat Apa 2014 Dress Code Manual ber korlen, Kamrul Sir bollen tomake "unprofessional" lagche, ar tea break-er agei dorja dekhaye dewa holo.',
-      survivalTip:
-        'AC-er thanda theke bachte chair-er pechone shobshomoy ekta formal blazer jhulaye rakho.',
-      facedCharacter: 'Nusrat Apa',
+        'The office AC was blasting at 16°C like a cold storage unit, so you wore a clean dark hoodie over your shirt. Nusrat cited the 2014 Dress Code Manual, Kamrul Sir said you looked "unprofessional," and you were shown the door before tea break.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_14: {
-      title: 'The "CCTV Break-Time Audit"',
-      subtitle: 'Tong-e 14 minute = HR-e 40 minute-er interrogation',
+      subtitle: '14 minutes at the tea stall = 40-minute HR interrogation',
       description:
-        'HR lobby elevator-er CCTV footage tene timestamped spreadsheet pathalo: "Tea break: 11:12 AM to 11:26 AM (4 mins over)." Factory machine-er moto proti minute gona hochhe bujhe tumi Nusrat Apa-er desk-e ID card rekhe ber hoye ele.',
-      survivalTip:
-        'CCTV camera-er shamne diye jawar shomoy hate ekta notepad rakho, jeno dekhe mone hoy "urgent client call".',
-      facedCharacter: 'Nusrat Apa',
+        'HR pulled CCTV footage from the lobby elevator and sent you a timestamped spreadsheet: "Tea break: 11:12 AM to 11:26 AM (4 mins over)." Realizing you were being timed like a factory floor machine, you dropped your ID card on Nusrat’s desk and walked out.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_15: {
-      title: 'The "MD\'s Bhaipo (Nepotism)" Replacement',
-      subtitle: 'North South theke asha nijer replacement-ke nijei train korle',
+      title: 'The "MD\'s Nephew (Nepotism)" Replacement',
       description:
-        'Kamrul Sir tomake dui shopta dhore fresh graduate MD-er bhaipo-ke "mentor" korte bollen. Day 15-e HR bollo "role redundancy restructuring", tomar desk ar KPI shorashori bhaipo-ke diye tomake good luck janalo.',
-      survivalTip:
-        '"Visiting trainee"-er jonno nijer secret Excel macro-er 100% documentation kokhono likhe diyo na.',
-      facedCharacter: 'MD Saheb',
-    },
-    ending_16: {
-      title: 'The "Load-Shedding & Hotspot Blame"',
-      subtitle: 'Mohammadpur-e DESCO outage tomar personal failure',
-      description:
-        'Shondhay 3 ghontar load-shedding ar broadband fiber cut howay foreign client-er live demo-er majhe mobile hotspot drop korlo. Kamrul Sir chillaye bollen, "Serious professional hole dual-ISP ar IPS backup rakho na keno?"—tarpor "reliability issues"-e terminated.',
-      survivalTip:
-        '20,000mAh power bank ar emergency data pack shoho duita SIM shobshomoy ready rakho.',
-      facedCharacter: 'Kamrul Sir',
+        'Kamrul Sir asked you to "mentor" the MD’s nephew fresh out of university for two weeks. On day 15, HR called it "role redundancy restructuring," handed your exact desk and KPIs to the nephew, and wished you luck.',
+      facedCharacter: 'Managing Director',
     },
     ending_17: {
-      title: 'The "WFH Webcam Surveillance" Burnout',
-      subtitle: '"Work from home"-e tana 8 ghonta live Zoom camera mandatory',
-      description:
-        'Management finally WFH dilo—shortho holo 9 AM to 6 PM unmuted mic ar webcam mukher dike tak kore Zoom call-e thakte hobe. 3 minute-er washroom break-er jonno boka khawar por tumi laptop chirotore bondho kore dile.',
-      survivalTip:
-        'WFH-e jodi live CCTV lage, tar cheye office-e giye free AC khawai bhalo.',
-      facedCharacter: 'Sajid Bhaiya',
+      facedCharacter: 'Sajid',
     },
     ending_18: {
-      title: 'The "Mandatory Office Chanda" Drain',
-      subtitle: 'MD birthday, Boss anniversary, HR farewell, Iftar party...',
+      title: 'The "Mandatory Office Collection" Drain',
       description:
-        'Proti week-ei Nusrat Apa-er kach theke notun "voluntary" ৳1,500 bKash chanda tracker ashto. Boss-er wedding anniversary, Sajid Bhaiya-er baby shower ar 3-ta farewell cake-er pechone ordhek salary ure gelo. bKash balance bachate sheshmesh resign dile.',
+        'Every week brought a new "voluntary" ৳1,500 bKash contribution tracker from Nusrat. Between Boss’s wedding anniversary, Sajid’s baby shower, and 3 farewell cakes, half your salary vanished into office gifts. You resigned to protect your bKash balance.',
       survivalTip:
-        'Main savings alada bank account-e rakho ar chanda chaile bolo "bKash limit sesh".',
-      facedCharacter: 'Nusrat Apa',
+        'Always keep your main savings in a separate bank account and claim "my bKash limit is maxed out."',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_19: {
-      title: 'The "Promised Yesterday" Client Launch Crash',
-      subtitle: 'Sales 3 masher feature 2 diner deadline-e sell kore esheche',
       description:
-        'Sajid Bhaiya tomake na janayei Wednesday 5 PM-e bollen Friday-te client-ke full portal launch promise kora ache. MD-er shamne untested demo live crash korle Sajid tomar dike angul tule bollen, "Technical team-er execution issue." Dosh porlo tomar ghare.',
-      survivalTip:
-        'Ek line kaj dhorar agei impossible deadline-er shob risk email-e likhe janaye rakho.',
-      facedCharacter: 'Sajid Bhaiya',
+        'Sajid promised a client a full portal launch by Friday without telling you until Wednesday 5 PM. When the untested demo crashed live in front of the MD, Sajid pointed at you and said, "Execution issue on the technical team’s side." You took the fall.',
+      facedCharacter: 'Sajid',
     },
     ending_20: {
-      title: 'The "Infinite Probation Extension" Loop',
-      subtitle: '3 masher probation period-er 15th month',
       description:
-        'Offer letter-e 3 mash por confirmation ar salary review lekha chilo. Athocho proti quarter-e Nusrat Apa heshe bolten, "Management tomar leadership maturity aro 3 mash dekhte chay." Probation extension #5-e tumi finally hete ber hoye ele.',
-      survivalTip:
-        '6 masher moddhe confirmation na hole sathe sathe onno jaygay interview dewa shuru koro.',
-      facedCharacter: 'Nusrat Apa',
+        'Your offer letter promised confirmation and a salary review after 3 months. Yet every quarter, Nusrat smiled and said, "Management wants to observe your leadership maturity for 3 more months." On probation extension #5, you finally walked out.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_21: {
-      title: 'The "Eid Ticket & Leave Rejection" Trap',
-      subtitle: '3 week age Shohoz-e bus ticket ketecho; Chand Raat-e HR leave cancel korlo',
+      subtitle: 'Bought your bus ticket 3 weeks ago; HR cancelled leave on Eid Eve',
       description:
-        'Shokal 6-tay online queue-te boshe Eid-e Bogura jawar Hanif Enterprise AC ticket ketechile. Jatra-er ager raate Nusrat Apa-er message: "Urgent client audit—shob Eid leave cancelled." Kamrul Sir-er spreadsheet-er cheye Amma-er biryani choose kore spot-ei resign dile.',
-      survivalTip:
-        'Non-refundable bus ba train ticket katar age HR-er stamp shoho kagoje Eid leave sign koraye nao.',
-      facedCharacter: 'Nusrat Apa',
+        'You queued online at 6 AM to grab a Hanif Enterprise AC ticket to Bogura for Eid. On the night before your journey, Nusrat messaged: "Urgent client audit—all Eid leave cancelled." You chose Mom’s biryani over Kamrul Sir’s spreadsheet and resigned on the spot.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_22: {
-      title: 'The "Surprise Client Floor Inspection"',
-      subtitle: 'Desk-e ekta khali plastic cha-er cup nosto korlo "brand image"',
       description:
-        'Ek European buyer na janayei 5th floor-e chole elen. Unluckily, tomar keyboard-er pashei Rafiq Mama-er adha-khawa doodh cha-er cup ar singara-er kagoj chilo. Kamrul Sir "sloppy housekeeping"-er dosh diye tomar contract cancel korlen.',
+        'A European buyer walked onto the 5th floor unannounced. Unfortunately, Rafiq’s half-empty milk tea cup and a crumpled samosa wrapper were sitting next to your keyboard. Kamrul Sir blamed you for "sloppy housekeeping" and terminated your contract.',
       survivalTip:
-        '0.5 second-e snacks ar cha-er cup lukanor jonno desk-e shobshomoy ekta clean folder rakho.',
-      facedCharacter: 'Client / Auditor',
+        'Keep a decoy clean folder on your desk to hide snacks and tea cups within 0.5 seconds.',
     },
     ending_23: {
-      title: 'The "Shared Excel #REF! Scapegoat"',
-      subtitle: 'Tab delete korlen Sajid Bhaiya; "Last Modified"-e naam uthlo tomar',
-      description:
-        'Keu ekjon shared Master Sheet-er Q4 revenue formula muche 400 cell `#REF!` banaye diyeche. 2 minute por tumi ekta number dekhte file-ta kholay Excel-e Last Modified-e tomar naam dekhalo. Kamrul Sir Version History-er kono kothai shunte chailen na.',
-      survivalTip:
-        'Timestamped local backup save na kore kokhono company-er shared Excel sheet khulba na.',
-      facedCharacter: 'Sajid Bhaiya',
-    },
-    ending_24: {
-      title: 'The "VIP Protocol 4-Hour Dhaka Gridlock"',
-      subtitle: 'Banani jam-e 0% battery ar phone-e Kamrul Sir-er chillachilli',
-      description:
-        'VIP movement-e Airport Road tana 4 ghonta bondho. Kakoli-te dom-bondho local bus-e 2% battery niye boshe acho, ar phone-e Kamrul Sir chillachhen "Gulshan venue-te ekhono pouchao ni keno?"—tumi shanto bhabe resignation text pathaye bus theke neme hete bashay cholle.',
-      survivalTip:
-        'Cross-city client errand-e raji howar age Dhaka traffic alert group check kore nao.',
-      facedCharacter: 'Dhaka Commute',
+      subtitle: 'Sajid deleted a tab; your name was on "Last Modified"',
+      facedCharacter: 'Sajid',
     },
     ending_25: {
-      title: 'The "LinkedIn \'Open To Work\' Snitch"',
-      subtitle: '12 minute-ei HR-er burner account-e dhora porlo tomar green banner',
       description:
-        'Tumi bhebechile silently LinkedIn-e "Open to Work (Recruiters Only)" on korecho. Kintu Nusrat Apa-er cousin ek recruitment agency-te kaj kore—screenshot niye shoja Kamrul Sir-ke forward korlo. Lunch-er agei "lack of loyalty"-te HR-e dak porlo.',
-      survivalTip:
-        'Dhaka corporate-e chakri kora obosthay kokhono public green #OpenToWork frame use koro na.',
-      facedCharacter: 'Nusrat Apa',
+        'You quietly turned on LinkedIn’s "Open to Work (Recruiters Only)"—or so you thought. Nusrat’s cousin works at a recruitment agency, took a screenshot, and forwarded it to Kamrul Sir. You were summoned to HR for "lack of loyalty" before lunch.',
+      facedCharacter: 'Nusrat (HR)',
     },
     ending_26: {
-      title: 'Interview Not Passed',
-      subtitle: 'Biometric thumb scan-er agei rejected',
       description:
-        'Level 0 Dhaka job interview-te tumi fair pay, strict 9-to-5 ar work-life balance cheye felle. Nusrat Apa bhodro hashi diye tomar CV folder bondho korlen, Kamrul Sir note newa thamalen, ar security guard tomake lift porjonto egiye dilo.',
-      survivalTip:
-        'Dhaka corporate interview-te offer letter hate na pawa porjonto "we are a family" ar "flexible hours"-e utshaho niye matha naro.',
-      facedCharacter: 'Interview Panel',
+        'You asked for fair pay, strict 9-to-5 hours, or work-life balance during the Level 0 Dhaka job interview. Nusrat closed your CV folder with a polite smile, Kamrul Sir stopped taking notes, and the security guard escorted you back to the elevator.',
     },
     ending_27: {
-      title: 'Three Strikes & Out',
-      subtitle: 'Tana 3 bar promotion fail — 4th appraisal-e terminated',
       description:
-        'Tana tinbar appraisal reject howar por HR-er dhoirjo shesh hoye gelo. 4th promotion attempt-ei Kamrul Sir tomar file-e "Zero Growth Potential" stamp mere dilen, ar Nusrat Apa hate dhoraye dilen one-way exit clearance.',
-      survivalTip:
-        'Attempt Promotion press korar age Sanity, Politics ar Boss Favor barao—ba aro Office Diary entry unlock koro.',
-      facedCharacter: 'Kamrul Sir',
-    },
-    ending_28: {
-      title: 'Fired from Intern Position',
-      subtitle: '৳8,000-er Intern desk-eo tikte parle na',
-      description:
-        'Intern theke Contractual howar first promotion attempt-ei fail korle. Kamrul Sir bollen tumi "corporate hustle-er jonno enough hungry na", ar management tomar internship ar renew korlo na.',
-      survivalTip:
-        'First promotion try korar age desk task ar senior conversation diye Promotion Chance 60%-er upore tolo.',
-      facedCharacter: 'Kamrul Sir',
-    },
-    ending_29: {
-      title: 'Neglect of Duty (Task Bomb)',
-      subtitle: 'Senior-er urgent !! task ignore korle jotokkhon na sheta explode holo',
-      description:
-        'Tumi onno kaje busy chile, ar edike ek senior-er desk yellow theke red hoye sheshe ticking bomb hoye gelo. Deadline bomb-ta floor-e phate porar sathe sathei Kamrul Sir gross neglect of duty-te tomake spot fire korlen.',
-      survivalTip:
-        'Yellow ! ba red !! alert dekhalei bomb howar agei oi desk-e click koro.',
-      facedCharacter: 'Senior Team',
+        'After three consecutive rejected appraisals, HR finally ran out of patience. On your fourth promotion attempt, Kamrul Sir stamped your file "Zero Growth Potential" and Nusrat handed you a one-way exit clearance.',
     },
     ending_30: {
-      title: 'Caught in Part-Time Job (Against Company Policy)',
-      subtitle: 'Beshi side hustle ar office time-e moonlighting',
       description:
-        'Dhaka inflation-e tikte giye eker por ek part-time gig nichhile. Unluckily, tomar klanto chokh, IT Wi-Fi log ar leaked ek side-client invoice HR-er nojore porlo—strict no-moonlighting policy bhangar daye Nusrat Apa sathe sathe terminate korlen.',
-      survivalTip:
-        'Part-time job beshi spam koro na—protita side hustle company policy-te dhora porar risk baray.',
-      facedCharacter: 'Nusrat Apa',
-    },
-    ending_31: {
-      title: 'Harassment by Manager',
-      subtitle: 'Opoman, bhoybhiti ba chup thakar jonno kono paycheck-i jothesto na.',
-      description:
-        'Shuru hoyechilo late shift-e demeaning comment diye, erpor office hour-er baire intrusive message ar prochhonno humki je tomar annual appraisal tomar chup thakar upor nirbhor korche. Revenue-ana ek manager-ke bachate jokhon senior leadership puro bishoyta eriye gelo, tokhon tumi protita screenshot ar message save kore nijer dignity-er jonno nijer shorthotei ber hoye ele.',
-      survivalTip:
-        'Date ar screenshot shoho protita incident document koro, bishwosto manush-ke janao, ar mone rakho: workplace harassment kokhonoi employee-er dosh na. Unsafe environment chere asha self-respect-er porichoy.',
-      facedCharacter: 'Senior Management',
-      easterEggHint: 'Secret: Late-hour office boundary encounter',
-    },
-    ending_32: {
-      title: 'Fired for Being Sick',
-      subtitle: 'Shottikar-er medical emergency theke recover korar shomoy-ei terminated.',
-      description:
-        'Shopta-er por shopta klanti-kor overtime-er por tomar shorir sheshmesh bhenge porlo. Agei team-ke janano ar strict bed rest lekha valid doctor prescription submit korar poreo management tomar oshusthotake "unreliable attendance" bole uraye dilo ar shustho hoye desk-e ferar agei termination notice dhoraye dilo.',
-      survivalTip:
-        'Kono company tomar shasther malik na. Medical leave request ar approval-er written record rakho, labor rights jano, ar recovery-ke priority dao—chakri abar pawa jay, shorir na.',
-      facedCharacter: 'HR & Management',
-      easterEggHint: 'Secret: Dangerously low Health niyeo kaj chaliye jawa',
-    },
-    ending_33: {
-      title: 'Thanos Snapped: Position Dusted',
-      subtitle: '"Sir, amar bhalo lagche na..." — Org chart-er 50% ek nimishei gayeb.',
-      description:
-        'Urgent global town hall-er majhpothe Chairman hate pore nilen 6-ta KPI gem boshano chokchoke Golden Synergy Gauntlet. "Perfectly balanced, jemon shob quarterly budget howa uchit," fishfish kore bolei dilen ek snap. Office-er ordhek chair, tomar office mug, laptop ar tomar puro job title golden cosmic dhuloy miliye gelo.',
-      survivalTip:
-        'Cosmic restructuring-o randomly 50% headcount-e hit kore—Resistance Log high rakho ar CV-ta prithibir baire backup kore rakho.',
-      facedCharacter: 'The Chairman (Gauntlet Mode)',
-      easterEggHint: 'Secret: Position badge-e 6-ta stone, ba 50% balance',
+        'To survive Dhaka inflation, you kept taking part-time gigs after part-time gigs. Unfortunately, your exhausted eyes, IT Wi-Fi logs, and a leaked side-client invoice caught HR’s attention—Nusrat terminated you immediately for violating the strict no-moonlighting company policy.',
+      facedCharacter: 'Nusrat (HR)',
     },
   },
 };
